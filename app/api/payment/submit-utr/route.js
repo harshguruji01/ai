@@ -3,7 +3,7 @@ import { getAuthenticatedUser } from '@/lib/auth';
 import { getPlanDetails } from '@/lib/payment/pricing';
 import { PaymentRepository } from '@/lib/payment/repository';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { sendHostingerEmail } from '@/lib/mail';
+import { createCustomerNotification, sendIdempotentEmail } from '@/lib/payment/notifications';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -108,33 +108,44 @@ export async function POST(request) {
       metadata: { orderId, email, planId: order.plan_id, amount }
     });
 
-    // Notify Admin (best-effort; DB record is preserved even if SMTP fails)
-    let emailSent = false;
-    try {
-      await sendHostingerEmail({
-        to: ADMIN_NOTIFY_EMAIL,
-        subject: `New GuruAI Payment Verification Request – ${orderId}`,
-        html: `
-          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#0b1020;color:#f1f5f9;border-radius:12px;">
-            <h2 style="color:#38bdf8;margin-top:0;">New GuruAI Payment Verification Request</h2>
-            <p>A new GuruAI premium plan purchase is awaiting manual verification.</p>
-            <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
-              <tr><td style="padding:6px 0;color:#94a3b8;">Order ID:</td><td><strong>${orderId}</strong></td></tr>
-              <tr><td style="padding:6px 0;color:#94a3b8;">Customer Email:</td><td>${email}</td></tr>
-              <tr><td style="padding:6px 0;color:#94a3b8;">Selected Plan:</td><td>${plan?.name || order.plan_id}</td></tr>
-              <tr><td style="padding:6px 0;color:#94a3b8;">Amount:</td><td>₹${amount}</td></tr>
-              <tr><td style="padding:6px 0;color:#94a3b8;">Submitted UTR:</td><td><strong style="color:#fbbf24;">${normalizedUtr}</strong></td></tr>
-              <tr><td style="padding:6px 0;color:#94a3b8;">Status:</td><td>UNDER REVIEW</td></tr>
-            </table>
-            <p>Please open your administration dashboard, verify the UTR against official merchant bank/UPI records, and approve or reject the purchase.</p>
-            <a href="https://admin.webguruji.online/" style="display:inline-block;padding:10px 18px;background:#38bdf8;color:#070911;font-weight:bold;text-decoration:none;border-radius:8px;">Open Admin Dashboard</a>
-          </div>
-        `
-      });
-      emailSent = true;
-    } catch (mailErr) {
-      console.warn('Admin notification email failed:', mailErr.message);
-    }
+    // Record customer notification
+    await createCustomerNotification({
+      userId: order.user_id,
+      userEmail: email,
+      orderId,
+      title: 'UTR Submitted & Under Review',
+      message: `Your UTR (${normalizedUtr}) for ${plan?.name || order.plan_id} (₹${amount}) has been submitted. Our admin team is verifying your transaction.`,
+      type: 'info',
+      destinationUrl: `/dashboard?tab=purchases&orderId=${encodeURIComponent(orderId)}`
+    });
+
+    // Notify Admin idempotently
+    const adminHtml = `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#0b1020;color:#f1f5f9;border-radius:12px;">
+        <h2 style="color:#38bdf8;margin-top:0;">New GuruAI Payment Verification Request</h2>
+        <p>A new GuruAI premium plan purchase is awaiting manual verification.</p>
+        <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+          <tr><td style="padding:6px 0;color:#94a3b8;">Order ID:</td><td><strong>${orderId}</strong></td></tr>
+          <tr><td style="padding:6px 0;color:#94a3b8;">Customer Email:</td><td>${email}</td></tr>
+          <tr><td style="padding:6px 0;color:#94a3b8;">Selected Plan:</td><td>${plan?.name || order.plan_id}</td></tr>
+          <tr><td style="padding:6px 0;color:#94a3b8;">Amount:</td><td>₹${amount}</td></tr>
+          <tr><td style="padding:6px 0;color:#94a3b8;">Submitted UTR:</td><td><strong style="color:#fbbf24;">${normalizedUtr}</strong></td></tr>
+          <tr><td style="padding:6px 0;color:#94a3b8;">Status:</td><td>UNDER REVIEW</td></tr>
+        </table>
+        <p>Please open your administration dashboard, verify the UTR against official merchant bank/UPI records, and approve or reject the purchase.</p>
+        <a href="https://admin.webguruji.online/admin-payments.html" style="display:inline-block;padding:10px 18px;background:#38bdf8;color:#070911;font-weight:bold;text-decoration:none;border-radius:8px;">Open Payment Control Center</a>
+      </div>
+    `;
+    const mailRes = await sendIdempotentEmail({
+      idempotencyKey: `admin_utr_${orderId}_${normalizedUtr}`,
+      eventType: 'admin_utr_alert',
+      orderId,
+      recipientEmail: ADMIN_NOTIFY_EMAIL,
+      subject: `New GuruAI Payment Verification Request – ${orderId}`,
+      html: adminHtml,
+      payload: { email, planId: order.plan_id, amount, utr: normalizedUtr }
+    });
+    const emailSent = Boolean(mailRes?.sent);
 
     return NextResponse.json(
       {

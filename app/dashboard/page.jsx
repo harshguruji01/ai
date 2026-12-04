@@ -33,9 +33,19 @@ import {
   Pin,
   Search,
   KeyRound,
-  AlertTriangle
+  AlertTriangle,
+  Bell,
+  CreditCard,
+  Cpu,
+  Crown,
+  Clock
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import {
+  useCustomerPaymentData,
+  CustomerOverviewPaymentWidgets,
+  CustomerPaymentSection
+} from '@/components/CustomerPaymentHub';
 
 export default function DashboardPage() {
   const [supabase] = useState(() => createClient());
@@ -78,6 +88,7 @@ export default function DashboardPage() {
 
   // Profile form
   const [profileForm, setProfileForm] = useState({ fullName: '', username: '' });
+  const { data: paymentData, refresh: refreshPaymentData } = useCustomerPaymentData();
 
   // Initial load
   useEffect(() => {
@@ -530,6 +541,50 @@ export default function DashboardPage() {
           </div>
 
           <div>
+            <div className="px-3 pb-1 text-[10px] font-mono font-semibold tracking-wider text-slate-400 uppercase">GuruAI Billing &amp; Models</div>
+            <ul className="space-y-1">
+              <li>
+                <button onClick={() => { setActiveTab('plans'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'plans' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><Crown className="w-4 h-4" /><span>My Plans</span></div>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { setActiveTab('purchases'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'purchases' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><CreditCard className="w-4 h-4" /><span>My Purchases</span></div>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { setActiveTab('payments'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'payments' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><CreditCard className="w-4 h-4" /><span>Payment History</span></div>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { setActiveTab('pending'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'pending' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><Clock className="w-4 h-4" /><span>Pending Verification</span></div>
+                  {(paymentData?.summary?.pendingPayments || 0) > 0 && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300">{paymentData.summary.pendingPayments}</span>
+                  )}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { setActiveTab('models'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'models' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><Cpu className="w-4 h-4" /><span>My AI Models</span></div>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { setActiveTab('notifications'); setSidebarOpen(false); }} className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition ${activeTab === 'notifications' ? 'bg-indigo-600/20 text-cyan-300 border border-indigo-500/40 font-semibold' : 'text-slate-300 hover:bg-slate-800/60'}`}>
+                  <div className="flex items-center gap-2.5"><Bell className="w-4 h-4" /><span>Notifications</span></div>
+                  {(paymentData?.notifications || []).filter((n) => !n.is_read).length > 0 && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-sky-500/20 text-sky-300">
+                      {(paymentData?.notifications || []).filter((n) => !n.is_read).length}
+                    </span>
+                  )}
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
             <div className="px-3 pb-1 text-[10px] font-mono font-semibold tracking-wider text-slate-400 uppercase">Account</div>
             <ul className="space-y-1">
               <li>
@@ -672,6 +727,9 @@ export default function DashboardPage() {
                 </div>
               </div>
 
+              {/* Live Payment, Active Plan & AI Models Overview */}
+              <CustomerOverviewPaymentWidgets data={paymentData} onNavigate={setActiveTab} />
+
               {/* Live Quota & Allowance (TEST-REQUIRED TEXT PRESERVED) */}
               <div className="rounded-3xl bg-[#0d111d] border border-slate-800 p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
@@ -768,6 +826,10 @@ export default function DashboardPage() {
               </div>
 
             </div>
+          )}
+
+          {['plans', 'purchases', 'payments', 'pending', 'models', 'notifications'].includes(activeTab) && (
+            <CustomerPaymentSection activeTab={activeTab} data={paymentData} onRefresh={refreshPaymentData} />
           )}
 
           {/* TAB: CHATS */}
