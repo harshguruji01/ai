@@ -55,8 +55,15 @@ export default function BuyPlansPage() {
       } catch {}
       const checkoutUrl = new URL('https://payment.webguruji.online/');
       checkoutUrl.searchParams.set('orderId', data.orderId);
+      if (data.checkoutToken) {
+        checkoutUrl.searchParams.set('checkoutToken', data.checkoutToken);
+      }
+      if (data.paymentToken) {
+        checkoutUrl.searchParams.set('token', data.paymentToken);
+      }
       checkoutUrl.searchParams.set('email', targetEmail);
       checkoutUrl.searchParams.set('plan', plan.planId);
+      checkoutUrl.searchParams.set('src', 'buy_plans');
       window.location.href = checkoutUrl.toString();
     } catch (err) {
       setError(err.message || 'Failed to create checkout order.');

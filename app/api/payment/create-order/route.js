@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { getPlanDetails } from '@/lib/payment/pricing';
 import { UpiGatewayProvider } from '@/lib/payment/upi-gateway';
@@ -6,6 +7,17 @@ import { PaymentRepository } from '@/lib/payment/repository';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+function generatePaymentToken(emailStr) {
+  if (!emailStr) return '';
+  let hash = 0;
+  const str = emailStr.toLowerCase().trim() + '::HarshGuruJiPaymentAuth2026';
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return 'hg_token_' + Math.abs(hash).toString(36);
+}
 
 export async function POST(request) {
   try {
@@ -46,8 +58,11 @@ export async function POST(request) {
 
     userEmail = userEmail.toLowerCase().trim();
 
-    // 3. Generate unique order ID
+    // 3. Generate unique order ID & checkout tokens
     const uniqueOrderId = `ord_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+    const checkoutToken = crypto.randomBytes(24).toString('hex');
+    const checkoutTokenHash = crypto.createHash('sha256').update(checkoutToken).digest('hex');
+    const paymentToken = generatePaymentToken(userEmail);
 
     // 4. Request order generation from gateway
     const provider = new UpiGatewayProvider();
@@ -67,7 +82,8 @@ export async function POST(request) {
       gatewayOrderId: gatewayOrder.gatewayOrderId || uniqueOrderId,
       planId: plan.planId,
       amount: plan.priceInr,
-      currency: 'INR'
+      currency: 'INR',
+      checkoutTokenHash
     });
 
     // 6. Return trusted order details to client
@@ -76,6 +92,8 @@ export async function POST(request) {
         success: true,
         orderId: uniqueOrderId,
         gatewayOrderId: gatewayOrder.gatewayOrderId || uniqueOrderId,
+        checkoutToken,
+        paymentToken,
         plan: {
           id: plan.planId,
           name: plan.name,
