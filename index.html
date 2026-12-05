@@ -685,7 +685,7 @@
       function updateMaintenanceUI() {
         const now = Date.now();
         const overlay = document.getElementById('aiMaintenanceOverlay');
-        const isMaintenance = now < MAINTENANCE_EXPIRY;
+        const isMaintenance = false; // Unlocked for public use
 
         if (overlay) {
           if (isMaintenance) {
@@ -714,7 +714,7 @@
       // Force block chat submissions during maintenance
       const originalHandleChatSubmit = window.handleChatSubmit;
       window.handleChatSubmit = function(e) {
-        if (Date.now() < MAINTENANCE_EXPIRY) {
+        if (false) {
           if (e && e.preventDefault) e.preventDefault();
           if (typeof showToast === 'function') {
             showToast('⚠️ AI is paused: maintaining server & training new model until March 1, 2027.', 'warning');
@@ -2213,7 +2213,7 @@
           </button>
         </div>
 
-        <!-- Tier 2: Power Scholar (₹1,299 - Recommended / Best Value) -->
+        <!-- Tier 2: Power Scholar (₹699 - Recommended / Best Value) -->
         <div class="rounded-2xl bg-gradient-to-b from-indigo-950/50 via-slate-950 to-slate-950 border-2 border-indigo-500/70 p-5 sm:p-6 flex flex-col justify-between hover:border-indigo-400 transition relative shadow-2xl shadow-indigo-950/60">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow">
             🔥 Best Value • 3.5x Context
@@ -2221,7 +2221,7 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Power Scholar</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-xs text-cyan-300 font-mono font-bold">₹1,299 / mo</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-xs text-cyan-300 font-mono font-bold">₹699 / mo</span>
             </div>
             <div class="mb-4">
               <div class="text-3xl font-extrabold text-white font-heading">175,000</div>
@@ -2246,18 +2246,18 @@
               </li>
             </ul>
           </div>
-          <button onclick="handlePlanBuy('Power Scholar (₹1,299)', 175000, 1299)"
+          <button onclick="handlePlanBuy('Power Scholar (₹699)', 175000, 699)"
             class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/40 hover:opacity-95 transition flex items-center justify-center gap-1.5">
-            <span>Upgrade to Scholar (₹1,299)</span> ➔
+            <span>Upgrade to Scholar (₹699)</span> ➔
           </button>
         </div>
 
-        <!-- Tier 3: Grandmaster Enterprise (₹2,099) -->
+        <!-- Tier 3: Grandmaster Enterprise (₹999) -->
         <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between hover:border-slate-700 transition relative">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Grandmaster</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-xs text-purple-300 font-mono font-bold">₹2,099 / mo</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-xs text-purple-300 font-mono font-bold">₹999 / mo</span>
             </div>
             <div class="mb-4">
               <div class="text-3xl font-extrabold text-white font-heading">325,000</div>
@@ -2282,9 +2282,9 @@
               </li>
             </ul>
           </div>
-          <button onclick="handlePlanBuy('Grandmaster Enterprise (₹2,099)', 325000, 2099)"
+          <button onclick="handlePlanBuy('Grandmaster Enterprise (₹999)', 325000, 999)"
             class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-            <span>Upgrade to Grandmaster (₹2,099)</span> ➔
+            <span>Upgrade to Grandmaster (₹999)</span> ➔
           </button>
         </div>
 
@@ -2316,14 +2316,14 @@
               </tr>
               <tr class="bg-indigo-950/20">
                 <td class="py-2.5 font-bold text-indigo-300">Power Scholar</td>
-                <td class="py-2.5 font-mono font-bold">₹1,299</td>
+                <td class="py-2.5 font-mono font-bold">₹699</td>
                 <td class="py-2.5 text-cyan-300 font-mono font-bold">175,000</td>
                 <td class="py-2.5 font-mono text-emerald-400 font-bold">$0.85 / 10k</td>
                 <td class="py-2.5 text-emerald-400 font-semibold">+15% Cheaper &amp; 3.5x Context Volume</td>
               </tr>
               <tr>
                 <td class="py-2.5 font-bold text-purple-300">Grandmaster</td>
-                <td class="py-2.5 font-mono font-bold">₹2,099</td>
+                <td class="py-2.5 font-mono font-bold">₹999</td>
                 <td class="py-2.5 text-purple-300 font-mono font-bold">325,000</td>
                 <td class="py-2.5 font-mono text-emerald-400 font-bold">$0.76 / 10k</td>
                 <td class="py-2.5 text-emerald-400 font-semibold">+24% Cheaper &amp; 6.5x Context Volume</td>
@@ -2455,7 +2455,7 @@
         } else {
           showToast('🔒 ' + modelName + ' payment ke baad hi unlock hota hai. Kripya upgrade karein!', 'warning');
           if (typeof openAiPaymentModal === 'function') {
-            openAiPaymentModal(modelId, targetTier === 5 ? 2099 : (targetTier === 4 ? 1299 : 399));
+            openAiPaymentModal(modelId, targetTier === 5 ? 999 : (targetTier === 4 ? 699 : 399));
           } else if (typeof openUpgradeModal === 'function') {
             openUpgradeModal();
           }
@@ -2487,12 +2487,12 @@
       closeUpgradeModal();
       let planId = 'guru-flash-1.3';
       let inr = 399;
-      if (price === 1299 || price === 15 || (typeof planName === 'string' && (planName.includes('Scholar') || planName.includes('1.4') || planName.includes('1299')))) {
+      if (price === 699 || price === 15 || (typeof planName === 'string' && (planName.includes('Scholar') || planName.includes('1.4') || planName.includes('699')))) {
         planId = 'guru-argon-1.4';
-        inr = 1299;
-      } else if (price === 2099 || price === 25 || (typeof planName === 'string' && (planName.includes('Master') || planName.includes('1.5') || planName.includes('2099')))) {
+        inr = 699;
+      } else if (price === 999 || price === 25 || (typeof planName === 'string' && (planName.includes('Master') || planName.includes('1.5') || planName.includes('999')))) {
         planId = 'guru-argon-1.5';
-        inr = 2099;
+        inr = 999;
       }
       if (typeof openAiPaymentModal === 'function') {
         openAiPaymentModal(planId, price);
@@ -5425,7 +5425,7 @@ COMPLETENESS MANDATE:
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="font-bold text-xs text-purple-300 group-hover:text-purple-200 truncate">Guru-Argon 1.4</span>
-                <span class="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">₹1,299</span>
+                <span class="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">₹699</span>
               </div>
               <p class="text-[10px] text-slate-400 truncate">Deep multi-step math logic</p>
             </div>
@@ -5444,7 +5444,7 @@ COMPLETENESS MANDATE:
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="font-bold text-xs text-cyan-300 group-hover:text-cyan-200 truncate">Guru-Argon 1.5</span>
-                <span class="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">₹2,099</span>
+                <span class="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">₹999</span>
               </div>
               <p class="text-[10px] text-slate-400 truncate">Mistral Large 1T Multimodal</p>
             </div>
@@ -5749,30 +5749,30 @@ COMPLETENESS MANDATE:
     'guru-argon-1.4': {
       name: 'Guru-Argon 1.4',
       icon: '💎',
-      badge: 'Pro Premium • ₹1,299',
+      badge: 'Pro Premium • ₹699',
       badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
       desc: 'High-reasoning academic and scientific model designed for complex multi-variable mathematics, competitive code architecture, and deep analysis.',
       context: '128,000 Tokens',
       reasoning: 'Deep Mathematical Logic',
       vision: 'Code & Diagrams',
-      price: '₹1,299 (Pro Plan)',
+      price: '₹699 (Pro Plan)',
       isPremium: true,
       priceVal: 15,
-      planName: 'Pro Premium (₹1,299)'
+      planName: 'Pro Premium (₹699)'
     },
     'guru-argon-1.5': {
       name: 'Guru-Argon 1.5',
       icon: '🚀',
-      badge: 'Power User • ₹2,099',
+      badge: 'Power User • ₹999',
       badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
       desc: 'Top-tier 1-Trillion Parameter Mistral Large A52B model with High Reasoning Effort. Fully multimodal with native image and vision comprehension.',
       context: '128,000 Tokens',
       reasoning: 'Maximum (High Effort 1T)',
       vision: 'Multimodal Vision Active',
-      price: '₹2,099 (Power Plan)',
+      price: '₹999 (Power Plan)',
       isPremium: true,
       priceVal: 25,
-      planName: 'Power User (₹2,099)'
+      planName: 'Power User (₹999)'
     }
   };
 
@@ -6425,7 +6425,7 @@ COMPLETENESS MANDATE:
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 id="payModalModelName" class="font-bold font-heading text-lg text-white">Guru-Argon 1.4</h3>
-            <span id="payModalPriceBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">₹1,299 / mo</span>
+            <span id="payModalPriceBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">₹699 / mo</span>
           </div>
           <p id="payModalContextDesc" class="text-xs text-slate-400">125,000 Token Context Window • High-Speed Reasoning</p>
         </div>
@@ -6534,8 +6534,8 @@ COMPLETENESS MANDATE:
       activeBuyPlanName = m ? m.name : activeBuyModelKey;
 
       let inrPrice = 399;
-      if (priceVal === 1299 || priceVal === 15 || activeBuyModelKey === 'guru-argon-1.4') inrPrice = 1299;
-      else if (priceVal === 2099 || priceVal === 25 || activeBuyModelKey === 'guru-argon-1.5') inrPrice = 2099;
+      if (priceVal === 699 || priceVal === 15 || activeBuyModelKey === 'guru-argon-1.4') inrPrice = 699;
+      else if (priceVal === 999 || priceVal === 25 || activeBuyModelKey === 'guru-argon-1.5') inrPrice = 999;
       else if (priceVal === 399 || priceVal === 5 || activeBuyModelKey === 'guru-flash-1.3') inrPrice = 399;
       activeBuyPrice = inrPrice;
 
@@ -6963,12 +6963,12 @@ COMPLETENESS MANDATE:
     window.handlePlanBuy = function(planName, contextLimit, price) {
       let modelKey = 'guru-flash-1.3';
       let cleanPrice = 399;
-      if (price === 1299 || price === 15 || (typeof planName === 'string' && (planName.includes('Scholar') || planName.includes('1299') || planName.includes('1.4')))) {
+      if (price === 699 || price === 15 || (typeof planName === 'string' && (planName.includes('Scholar') || planName.includes('699') || planName.includes('1.4')))) {
         modelKey = 'guru-argon-1.4';
-        cleanPrice = 1299;
-      } else if (price === 2099 || price === 25 || (typeof planName === 'string' && (planName.includes('Master') || planName.includes('2099') || planName.includes('1.5')))) {
+        cleanPrice = 699;
+      } else if (price === 999 || price === 25 || (typeof planName === 'string' && (planName.includes('Master') || planName.includes('999') || planName.includes('1.5')))) {
         modelKey = 'guru-argon-1.5';
-        cleanPrice = 2099;
+        cleanPrice = 999;
       }
       if (typeof closeUpgradeModal === 'function') closeUpgradeModal();
       openAiPaymentModal(modelKey, cleanPrice);
