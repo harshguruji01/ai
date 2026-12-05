@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search);
+        var redir = p.get('redirect') || p.get('return_to') || p.get('next') || document.referrer || ('https://' + window.location.hostname + '/');
+        if (!redir || redir.indexOf('login.html') !== -1 || redir.indexOf('signup.html') !== -1) {
+          redir = 'https://' + window.location.hostname + '/';
+        }
+        window.location.replace('https://login.webguruji.online/?redirect=' + encodeURIComponent(redir));
+      } catch (e) {
+        window.location.replace('https://login.webguruji.online/');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Sign In to GuruAI — AI Chat & Creative Studio</title>
