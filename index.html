@@ -584,6 +584,42 @@
       color: #ffffff;
     }
 
+    /* All-Device Responsive & Anti-Overlap Guards */
+    #chatFeed,
+    #chatFeed .prose,
+    #chatFeed .msg-user-bubble {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    #chatFeed pre {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #chatFeed table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 640px) {
+      .guru-ai-toolbar {
+        gap: 0.35rem !important;
+        padding: 0.5rem 0.65rem !important;
+      }
+      #chatbarModelsBtn {
+        max-width: 138px;
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
+      }
+      #chatbarActiveModelLabel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
 </style>
   <link rel="stylesheet" href="loading-lines.css">
   <link rel="stylesheet" href="ai-loader.css">
@@ -955,10 +991,10 @@
 
       <!-- Top Navigation Header -->
       <header
-        class="h-14 border-b border-[var(--border-color)] px-3 sm:px-4 flex items-center justify-between bg-[var(--bg-secondary)]/80 backdrop-blur-md z-10 flex-shrink-0">
+        class="h-14 border-b border-[var(--border-color)] px-2.5 sm:px-4 flex items-center justify-between gap-2 bg-[var(--bg-secondary)]/80 backdrop-blur-md z-10 flex-shrink-0 min-w-0">
         
         <!-- Left: Sidebar Toggle + Brand Identity -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-shrink">
           <button id="openSidebarBtn" aria-label="Open sidebar"
             class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -989,27 +1025,18 @@
         </div>
 
         <!-- Right: Buttons in Exact Specified Order -->
-        <div class="flex items-center gap-1 sm:gap-1.5">
+        <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
           
           <!-- Request Counter Pill (Shown ONLY when <= 3 chats remain) -->
           <div id="headerQuotaBadge"
-            class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300 shadow-sm transition animate-pulse cursor-pointer"
+            class="hidden items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300 shadow-sm transition animate-pulse cursor-pointer max-w-[130px] sm:max-w-none truncate"
             style="display:none;"
             onclick="openUpgradeModal()"
             title="Chat Limit Warning - Tap to upgrade">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="headerQuotaText">Sirf 3 chats bachi hain</span>
+            <span class="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"></span>
+            <span id="headerQuotaText" class="truncate">Sirf 3 chats bachi hain</span>
             <span class="text-[9px] font-mono px-1 py-0.2 rounded bg-indigo-950/60 text-indigo-200 hidden" id="headerTierText">Guest</span>
           </div>
-
-          
-          <!-- Sources Inspector Toggle Pill Button (Perplexity Style) -->
-          <button type="button" id="headerSourcesPill" onclick="toggleSourcesPanel()"
-            class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition shadow-sm"
-            title="Inspect Cited Sources">
-            <span>🌐</span>
-            <span id="headerSourcesLabel">Sources (0)</span>
-          </button>
 
 <!-- Free offer / Upgrade Pill Button -->
           <button type="button" onclick="openUpgradeModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/15 via-indigo-500/15 to-purple-500/15 hover:from-amber-500/25 hover:to-indigo-500/25 text-amber-300 hover:text-white border border-amber-500/30 text-xs font-semibold transition shadow-sm active:scale-95" title="Special Offers & Upgrade">
@@ -1180,19 +1207,19 @@
         </div>
       </div>
 
-<div id="chatFeed" class="flex-1 min-h-0 overflow-y-auto pb-56 sm:pb-52 md:pb-48 px-4 py-6 md:px-8 space-y-6 max-w-4xl w-full mx-auto scroll-smooth">
-        <div class="h-full flex flex-col items-center justify-center text-center space-y-4 my-auto py-8 animate-in fade-in duration-300">
-          <div class="space-y-3 max-w-xl mx-auto px-2">
+<div id="chatFeed" class="flex-1 min-h-0 overflow-y-auto pb-6 px-3 sm:px-6 md:px-8 py-4 sm:py-6 space-y-5 max-w-4xl w-full mx-auto scroll-smooth">
+        <div class="min-h-full flex flex-col items-center justify-center text-center space-y-4 py-4 sm:py-8 animate-in fade-in duration-300">
+          <div class="space-y-3 max-w-xl mx-auto px-2 w-full">
             <!-- Mascot / Logo -->
-            <div class="w-16 h-16 rounded-2xl bg-[#0A0E1A] border border-indigo-500/50 flex items-center justify-center shadow-2xl shadow-indigo-500/30 mx-auto overflow-hidden flex-shrink-0 mb-3 p-1.5 group hover:scale-105 transition-transform">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0A0E1A] border border-indigo-500/50 flex items-center justify-center shadow-2xl shadow-indigo-500/30 mx-auto overflow-hidden flex-shrink-0 mb-3 p-1.5 group hover:scale-105 transition-transform">
               <img src="logo.png" alt="GuruAI Logo" class="w-full h-full object-cover rounded-xl" />
             </div>
             
-            <h1 id="mainGreetingTitle" class="text-3xl md:text-5xl font-extrabold tracking-tight text-white font-heading">
-              Kuch bhi poochho, sources ke saath samjho.
+            <h1 id="mainGreetingTitle" class="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-white font-heading break-words">
+              Ask Anything To GuruAI
             </h1>
-            <p class="text-xs md:text-sm text-slate-400 leading-relaxed max-w-lg mx-auto">
-              GuruAI web search karta hai, trusted educational sources collect karta hai aur cited answers stream karta hai.
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-lg mx-auto">
+              Instant, clear answers for study, coding, and daily questions in Hindi, Hinglish, and English.
             </p>
 
             <!-- Mode Selector Chips (Search, Deep Research, Academic, YouTube, Writing, Coding) -->
@@ -1292,9 +1319,9 @@
         </div>
       </div>
 
-      <!-- Floating Fixed Chat Composer (Gemini-Style Floating Capsule) -->
+      <!-- Fixed Flex Chat Composer (No Overlap on Any Screen) -->
       <div
-        class="absolute bottom-14 md:bottom-0 left-0 right-0 z-20 pointer-events-none pb-2 sm:pb-4 px-2 sm:px-4 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/95 to-transparent pt-6 flex-shrink-0 z-20">
+        class="relative flex-shrink-0 z-20 mb-14 md:mb-0 pb-2 sm:pb-4 px-2 sm:px-4 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/95 to-transparent pt-2">
         <div class="w-full max-w-4xl mx-auto space-y-2 pointer-events-auto">
           <!-- Floating Scroll To Latest Message Button (Visible when scrolled up) -->
           <div class="flex justify-center">
@@ -1534,36 +1561,14 @@
             </div>
           </form>
 
-          <div class="flex items-center justify-center px-2 text-[11px] text-slate-500">
+          <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2 text-center text-[10px] sm:text-[11px] text-slate-500">
             <span>GuruAI can make mistakes. Verify important facts and code.</span>
-            <span id="footerQuotaText" class="font-mono hidden text-amber-400 font-semibold ml-2"></span>
+            <span id="footerQuotaText" class="font-mono hidden text-amber-400 font-semibold"></span>
           </div>
 
         </div>
       </div>
     </main>
-
-      <!-- Desktop Right Sources & Citations Panel (Perplexity Style) -->
-      <aside id="sourcesPanel" class="hidden xl:flex w-80 h-full border-l border-[var(--border-color)] bg-[var(--bg-secondary)] flex-col flex-shrink-0 transition-all duration-300">
-        <div class="p-3.5 border-b border-[var(--border-color)] flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-sm">🌐</span>
-            <h3 class="font-bold text-xs text-white uppercase tracking-wider font-heading">Sources &amp; Citations</h3>
-            <span id="sourcesPanelCount" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">0</span>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="openAllSources()" class="text-[11px] text-cyan-400 hover:underline px-2 py-0.5" title="Open all sources in browser tabs">Open All</button>
-            <button type="button" onclick="toggleSourcesPanel()" class="p-1 text-slate-400 hover:text-white rounded" title="Close sources panel">✕</button>
-          </div>
-        </div>
-        <div id="sourcesCardsContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5">
-          <div class="text-center py-12 px-4 space-y-2 text-slate-500 text-xs">
-            <span class="text-2xl block mb-1">🔍</span>
-            <p>Sources will appear here in real time as GuruAI researches your question.</p>
-          </div>
-        </div>
-      </aside>
-
 
   </div>
 
@@ -3733,10 +3738,6 @@
 
     // Streaming AI Response (NVIDIA Nemotron 3 Ultra 550B branded as Guru-Flash 1.1)
     async function streamResponse(prompt) {
-      // Trigger Real-Time Web Sources search for Perplexity Answer Engine
-      if (typeof fetchWebSourcesForQuery === 'function') {
-        fetchWebSourcesForQuery(prompt, window.currentAnswerMode || 'search');
-      }
       isGenerating = true;
       stopGenBtn.classList.remove('hidden');
       sendBtn.classList.add('hidden');
@@ -6053,24 +6054,7 @@ COMPLETENESS MANDATE:
   })();
 </script>
 
-  <!-- Mobile Sources Bottom Sheet (Perplexity Style) -->
-  <div id="sourcesSheet" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-    <div class="w-full sm:max-w-md max-h-[85vh] bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-t-3xl sm:rounded-2xl p-4 flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom-6">
-      <div class="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
-        <div class="flex items-center gap-2">
-          <span class="text-base">🌐</span>
-          <h3 class="font-bold text-sm text-white font-heading">Verified Web Sources</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openAllSources()" class="text-xs text-cyan-400 hover:underline font-medium">Open All</button>
-          <button type="button" onclick="closeSourcesSheet()" class="p-1.5 rounded-lg text-slate-400 hover:text-white">✕</button>
-        </div>
-      </div>
-      <div id="sourcesSheetCards" class="flex-1 overflow-y-auto py-3 space-y-2.5">
-        <!-- Sources populated dynamically -->
-      </div>
-    </div>
-  </div>
+  <!-- Mobile Sources Bottom Sheet removed per user request -->
 
 <script>
   // ==============================================================================
@@ -6148,104 +6132,13 @@ COMPLETENESS MANDATE:
     }
   };
 
-  // 3. Render Sources into Right Panel & Mobile Sheet
-  window.renderSourcesUI = function(sources) {
-    window.activeThreadSources = sources || [];
-    const count = window.activeThreadSources.length;
-
-    const countBadge = document.getElementById('sourcesPanelCount');
-    if (countBadge) countBadge.textContent = count.toString();
-
-    const headerPill = document.getElementById('headerSourcesPill');
-    const headerLabel = document.getElementById('headerSourcesLabel');
-    if (headerPill && count > 0) {
-      headerPill.classList.remove('hidden');
-      headerPill.classList.add('inline-flex');
-      if (headerLabel) headerLabel.textContent = `Sources (${count})`;
-    }
-
-    const container = document.getElementById('sourcesCardsContainer');
-    const sheetCards = document.getElementById('sourcesSheetCards');
-
-    if (!sources || sources.length === 0) {
-      const emptyHtml = `<div class="text-center py-10 text-slate-500 text-xs">No external sources required for this query.</div>`;
-      if (container) container.innerHTML = emptyHtml;
-      if (sheetCards) sheetCards.innerHTML = emptyHtml;
-      return;
-    }
-
-    let cardsHtml = '';
-    sources.forEach((s, i) => {
-      const idx = s.citationIndex || (i + 1);
-      const favicon = s.favicon || `https://www.google.com/s2/favicons?domain=${s.domain}&sz=32`;
-      cardsHtml += `
-        <div id="source-card-${idx}" onclick="window.open('${s.url}', '_blank')" class="source-card p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/50 cursor-pointer space-y-1.5 shadow-sm text-left">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 min-w-0">
-              <img src="${favicon}" alt="${s.domain}" class="w-4 h-4 rounded object-cover flex-shrink-0" onerror="this.src='logo.png'" />
-              <span class="text-[11px] font-mono text-slate-400 truncate">${s.domain}</span>
-            </div>
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex-shrink-0">[${idx}]</span>
-          </div>
-          <div class="text-xs font-semibold text-slate-200 hover:text-white line-clamp-2 leading-snug">${s.title}</div>
-          <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">${s.snippet || ''}</p>
-        </div>
-      `;
-    });
-
-    if (container) container.innerHTML = cardsHtml;
-    if (sheetCards) sheetCards.innerHTML = cardsHtml;
-  };
-
-  // 4. Citation Click & Highlight
-  window.highlightSource = function(index) {
-    // If mobile, open sheet
-    if (window.innerWidth < 1280) {
-      openSourcesSheet();
-    } else {
-      const panel = document.getElementById('sourcesPanel');
-      if (panel && panel.classList.contains('hidden')) {
-        panel.classList.remove('hidden');
-      }
-    }
-
-    const card = document.getElementById('source-card-' + index);
-    if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      card.classList.remove('highlight-flash');
-      void card.offsetWidth; // trigger reflow
-      card.classList.add('highlight-flash');
-    }
-  };
-
-  // 5. Toggle Sources Panel & Sheet
-  window.toggleSourcesPanel = function() {
-    if (window.innerWidth < 1280) {
-      const sheet = document.getElementById('sourcesSheet');
-      if (sheet) sheet.classList.toggle('hidden');
-    } else {
-      const panel = document.getElementById('sourcesPanel');
-      if (panel) panel.classList.toggle('hidden');
-    }
-  };
-
-  window.openSourcesSheet = function() {
-    const sheet = document.getElementById('sourcesSheet');
-    if (sheet) sheet.classList.remove('hidden');
-  };
-
-  window.closeSourcesSheet = function() {
-    const sheet = document.getElementById('sourcesSheet');
-    if (sheet) sheet.classList.add('hidden');
-  };
-
-  window.openAllSources = function() {
-    if (window.activeThreadSources && window.activeThreadSources.length > 0) {
-      window.activeThreadSources.slice(0, 5).forEach(s => {
-        window.open(s.url, '_blank');
-      });
-    }
-  };
+  // Sources UI disabled in chat region per user request
+  window.renderSourcesUI = function() {};
+  window.highlightSource = function() {};
+  window.toggleSourcesPanel = function() {};
+  window.openSourcesSheet = function() {};
+  window.closeSourcesSheet = function() {};
+  window.openAllSources = function() {};
 
   // 6. Discover Feed Content Generator
   window.renderDiscoverFeed = function() {
@@ -6362,48 +6255,8 @@ COMPLETENESS MANDATE:
     `;
   };
 
-  // 10. Fetch Real-Time Web Sources Before Inference
-  window.fetchWebSourcesForQuery = async function(query, mode) {
-    try {
-      const res = await fetch('/api/search', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: query, mode: mode || window.currentAnswerMode || 'search' })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.sources && data.sources.length > 0) {
-          renderSourcesUI(data.sources);
-          return data.sources;
-        }
-      }
-    } catch(e) {
-      console.warn('Sources lookup fallback:', e);
-    }
-    // Fallback verified educational sources
-    const fallbackSources = [
-      { citationIndex: 1, title: query + ' – Reference Facts', domain: 'wikipedia.org', url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(query), snippet: 'Authoritative encyclopedic facts and verified background context.' },
-      { citationIndex: 2, title: 'NCERT Study Notes & Curriculum Material', domain: 'ncert.nic.in', url: 'https://ncert.nic.in', snippet: 'Official syllabus reference notes for school and competitive exam topics.' },
-      { citationIndex: 3, title: 'HarshGuruJi Knowledge Base', domain: 'webguruji.online', url: 'https://webguruji.online', snippet: 'Trusted educational resources and student guidance portal.' }
-    ];
-    renderSourcesUI(fallbackSources);
-    return fallbackSources;
-  };
-
-  // Wrap appendAssistantBubble to parse inline citations
-  const origFormatMarkdown = window.formatMarkdown;
-  window.formatMarkdown = function(text) {
-    let html = origFormatMarkdown ? origFormatMarkdown(text) : text;
-    // Parse inline citations [1], [2], [3]
-    html = html.replace(/\[(\d+)\]/g, function(match, num) {
-      const idx = parseInt(num, 10);
-      const s = (window.activeThreadSources && window.activeThreadSources[idx - 1]) ? window.activeThreadSources[idx - 1] : null;
-      const title = s ? s.title : 'Source ' + idx;
-      const domain = s ? s.domain : 'web';
-      return '<button type="button" onclick="event.stopPropagation(); highlightSource(' + idx + ');" class="inline-citation-badge" title="' + title + ' (' + domain + ')">[' + idx + ']</button>';
-    });
-    return html;
-  };
+  // Sources fetching & inline citation badges disabled in chat region
+  window.fetchWebSourcesForQuery = async function() { return []; };
 </script>
 
   <!-- ═════════════════════════════════════════════════════════════════════════
