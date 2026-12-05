@@ -4,13 +4,20 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
+    "url": "https://ai.webguruji.online",
     "androidScheme": "https",
-    "cleartext": true
+    "cleartext": true,
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "ai.webguruji.online",
+      "login.webguruji.online",
+      "payment.webguruji.online",
+      "*.webguruji.online"
+    ]
   },
   "android": {
     "allowMixedContent": true,
     "captureInput": true,
-    "webContentsDebuggingEnabled": true
+    "webContentsDebuggingEnabled": false
   }
 }
-

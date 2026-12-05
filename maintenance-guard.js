@@ -1,6 +1,7 @@
 /* ==========================================================================
  * HarshGuruJi Ecosystem 24-Hour Page Maintenance Guard
- * Checks Admin Panel 24h Shutdown status and displays Maintenance Screen.
+ * Checks Admin Panel 24h Shutdown status (initial + 30s live polling)
+ * and displays/removes Maintenance Screen across Web, Android, and Desktop.
  * ========================================================================== */
 (function () {
   'use strict';
@@ -8,6 +9,8 @@
   var SUPABASE_REST = 'https://wumdbpyhpblvgjttsbpv.supabase.co/rest/v1/user_ai_limits?email=eq.admin_page_maintenance%40webguruji.online&select=plan_name';
   var SUPABASE_KEY = 'sb_publishable_xLqKY9N62MXb6ELG-5trig_RlJs_n-l';
   var STORAGE_KEY = 'hg_page_maintenance';
+  var POLL_INTERVAL_MS = 30000;
+  var activeTimer = null;
 
   function getCachedMap() {
     try {
@@ -44,10 +47,39 @@
     return null;
   }
 
+  function clearMaintenanceOverlay() {
+    if (activeTimer) {
+      clearInterval(activeTimer);
+      activeTimer = null;
+    }
+    var existing = document.getElementById('hg-maintenance-overlay');
+    if (existing) existing.remove();
+    if (document.body) document.body.style.overflow = '';
+    notifyDesktop(false, null);
+  }
+
+  function notifyDesktop(isLocked, entry) {
+    try {
+      if (window.guruAiDesktop && typeof window.guruAiDesktop.reportMaintenance === 'function') {
+        window.guruAiDesktop.reportMaintenance({ isLocked: !!isLocked, entry: entry || null });
+      }
+      window.dispatchEvent(new CustomEvent('guruai:maintenance-state', {
+        detail: { isLocked: !!isLocked, entry: entry || null }
+      }));
+    } catch (e) {}
+  }
+
   function renderMaintenanceOverlay(entry) {
-    if (document.getElementById('hg-maintenance-overlay')) return;
+    notifyDesktop(true, entry);
+    var existing = document.getElementById('hg-maintenance-overlay');
+    if (existing) {
+      existing.setAttribute('data-until', String(entry.shutdown_until));
+      return;
+    }
+
     var overlay = document.createElement('div');
     overlay.id = 'hg-maintenance-overlay';
+    overlay.setAttribute('data-until', String(entry.shutdown_until));
     overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0a0e0b;color:#e7eee9;display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;text-align:center;';
 
     overlay.innerHTML =
@@ -67,7 +99,8 @@
       document.body.style.overflow = 'hidden';
       document.body.appendChild(overlay);
       var tick = function () {
-        var rem = Math.max(0, Number(entry.shutdown_until) - Date.now());
+        var until = Number(overlay.getAttribute('data-until') || entry.shutdown_until);
+        var rem = Math.max(0, until - Date.now());
         var hrs = Math.floor(rem / 3600000);
         var mins = Math.floor((rem % 3600000) / 60000);
         var secs = Math.floor((rem % 60000) / 1000);
@@ -76,13 +109,12 @@
           el.textContent = String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
         }
         if (rem <= 0) {
-          overlay.remove();
-          document.body.style.overflow = '';
-          clearInterval(iv);
+          clearMaintenanceOverlay();
         }
       };
       tick();
-      var iv = setInterval(tick, 1000);
+      if (activeTimer) clearInterval(activeTimer);
+      activeTimer = setInterval(tick, 1000);
     };
 
     if (document.body) mount();
@@ -93,29 +125,42 @@
   var curHost = (window.location.hostname || '').toLowerCase();
   if (curHost === 'admin.webguruji.online') return;
 
+  function checkLiveMaintenance() {
+    try {
+      fetch(SUPABASE_REST + '&_t=' + Date.now(), {
+        cache: 'no-store',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rows) {
+          if (rows && rows[0] && rows[0].plan_name) {
+            var map = JSON.parse(rows[0].plan_name) || {};
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+            var hit = matchShutdownEntry(map);
+            if (hit) {
+              renderMaintenanceOverlay(hit);
+            } else {
+              clearMaintenanceOverlay();
+            }
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   // 1. Instant local/cookie check
   var localEntry = matchShutdownEntry(getCachedMap());
   if (localEntry) {
     renderMaintenanceOverlay(localEntry);
   }
 
-  // 2. Live Supabase check
-  try {
-    fetch(SUPABASE_REST, {
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY
-      }
-    })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rows) {
-        if (rows && rows[0] && rows[0].plan_name) {
-          var map = JSON.parse(rows[0].plan_name) || {};
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
-          var hit = matchShutdownEntry(map);
-          if (hit) renderMaintenanceOverlay(hit);
-        }
-      })
-      .catch(function () {});
-  } catch (e) {}
+  // 2. Immediate + periodic 30s live Supabase check (keeps web, Android & Desktop in sync)
+  checkLiveMaintenance();
+  setInterval(checkLiveMaintenance, POLL_INTERVAL_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkLiveMaintenance();
+  });
 })();

@@ -1,0 +1,128 @@
+name: Build Cross-Platform GuruAI Apps (Android, Windows, Linux, macOS)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "electron/**"
+      - "capacitor.config.json"
+      - "android/**"
+      - "package.json"
+      - ".github/workflows/build-apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Build Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p release-assets
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-assets/GuruAI.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guruai-android
+          path: release-assets/GuruAI.apk
+
+  build-windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npx electron-builder --win --x64 --publish never
+      - name: Prepare EXE artifact
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          cp dist-electron/GuruAI.exe release-assets/GuruAI.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guruai-windows
+          path: release-assets/GuruAI.exe
+
+  build-linux:
+    name: Build Linux AppImage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npx electron-builder --linux --x64 --publish never
+      - name: Prepare AppImage artifact
+        run: |
+          mkdir -p release-assets
+          cp dist-electron/GuruAI.AppImage release-assets/GuruAI.AppImage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guruai-linux
+          path: release-assets/GuruAI.AppImage
+
+  build-mac:
+    name: Build macOS DMG
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npx electron-builder --mac --publish never
+      - name: Prepare DMG artifact
+        run: |
+          mkdir -p release-assets
+          DMG_FILE=$(ls dist-electron/*.dmg | head -n 1)
+          cp "$DMG_FILE" release-assets/GuruAI.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guruai-mac
+          path: release-assets/GuruAI.dmg
+
+  publish-release:
+    name: Publish App Binaries to latest-apps Release
+    needs: [build-android, build-windows, build-linux, build-mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Upload to GitHub Release (latest-apps)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apps
+          name: GuruAI Official Apps (Android, Windows, Linux, macOS)
+          files: |
+            artifacts/GuruAI.apk
+            artifacts/GuruAI.exe
+            artifacts/GuruAI.AppImage
+            artifacts/GuruAI.dmg
+          prerelease: false

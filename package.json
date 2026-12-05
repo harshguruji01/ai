@@ -10,7 +10,10 @@
     "lint": "next lint",
     "test": "node tests/run-tests.mjs",
     "desktop": "electron electron/main.cjs",
-    "build:desktop": "electron-builder --win --x64"
+    "build:desktop": "electron-builder --win --x64",
+    "build:win": "electron-builder --win --x64",
+    "build:linux": "electron-builder --linux --x64",
+    "build:mac": "electron-builder --mac"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
@@ -46,23 +49,46 @@
   "build": {
     "appId": "online.webguruji.guruai",
     "productName": "GuruAI",
+    "asar": true,
     "directories": {
       "output": "dist-electron"
     },
     "files": [
       "electron/**/*",
-      "public/**/*"
+      "public/logo.png",
+      "!node_modules/**/*"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
       "icon": "public/logo.png",
-      "artifactName": "GuruAI-Setup.${ext}"
+      "artifactName": "GuruAI.exe"
     },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "public/logo.png",
+      "category": "Utility",
+      "artifactName": "GuruAI.AppImage"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "public/logo.png",
+      "category": "public.app-category.productivity",
+      "artifactName": "GuruAI.dmg"
     }
   }
 }
