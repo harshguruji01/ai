@@ -1,13 +1,14 @@
-name: Build Cross-Platform GuruAI Apps (Android, Windows, Linux, macOS)
+name: Build Lightweight Live-Synced GuruAI Apps (Android, Windows, Linux, macOS)
 
 on:
   push:
     branches: ["main"]
     paths:
-      - "electron/**"
+      - "windows/**"
+      - "GuruAI.app/**"
       - "capacitor.config.json"
       - "android/**"
-      - "package.json"
+      - "public/download/**"
       - ".github/workflows/build-apps.yml"
   workflow_dispatch:
 
@@ -45,69 +46,52 @@ jobs:
           path: release-assets/GuruAI.apk
 
   build-windows:
-    name: Build Windows EXE
+    name: Build Lightweight Windows EXE
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-      - run: npm ci
-      - run: npx electron-builder --win --x64 --publish never
-      - name: Prepare EXE artifact
-        shell: bash
+      - name: Compile Lightweight GuruAI.exe
+        shell: cmd
         run: |
-          mkdir -p release-assets
-          cp dist-electron/GuruAI.exe release-assets/GuruAI.exe
+          mkdir release-assets
+          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /optimize+ /out:release-assets\GuruAI.exe windows\GuruAI.cs
       - uses: actions/upload-artifact@v4
         with:
           name: guruai-windows
           path: release-assets/GuruAI.exe
 
   build-linux:
-    name: Build Linux AppImage
+    name: Build Lightweight Linux AppImage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-      - run: npm ci
-      - run: npx electron-builder --linux --x64 --publish never
-      - name: Prepare AppImage artifact
+      - name: Package Lightweight AppImage
         run: |
           mkdir -p release-assets
-          cp dist-electron/GuruAI.AppImage release-assets/GuruAI.AppImage
+          cp public/download/linux/GuruAI.AppImage release-assets/GuruAI.AppImage
+          chmod +x release-assets/GuruAI.AppImage
       - uses: actions/upload-artifact@v4
         with:
           name: guruai-linux
           path: release-assets/GuruAI.AppImage
 
   build-mac:
-    name: Build macOS DMG
+    name: Build Lightweight macOS DMG
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-      - run: npm ci
-      - run: npx electron-builder --mac --publish never
-      - name: Prepare DMG artifact
+      - name: Package Compressed GuruAI.dmg
         run: |
           mkdir -p release-assets
-          DMG_FILE=$(ls dist-electron/*.dmg | head -n 1)
-          cp "$DMG_FILE" release-assets/GuruAI.dmg
+          chmod +x GuruAI.app/Contents/MacOS/GuruAI
+          hdiutil create -volname "GuruAI" -srcfolder GuruAI.app -ov -format UDZO release-assets/GuruAI.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: guruai-mac
           path: release-assets/GuruAI.dmg
 
   publish-release:
-    name: Publish App Binaries to latest-apps Release
+    name: Publish Compressed Apps to latest-apps Release
     needs: [build-android, build-windows, build-linux, build-mac]
     runs-on: ubuntu-latest
     steps:
@@ -119,7 +103,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apps
-          name: GuruAI Official Apps (Android, Windows, Linux, macOS)
+          name: GuruAI Lightweight Live Apps (Android, Windows, Linux, macOS)
           files: |
             artifacts/GuruAI.apk
             artifacts/GuruAI.exe

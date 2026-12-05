@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# GuruAI Linux Lightweight Live App Launcher by HarshGuruJi
+# ==============================================================================
+URL="https://ai.webguruji.online/"
+PROFILE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/GuruAI/Profile"
+mkdir -p "$PROFILE_DIR"
+
+for BIN in google-chrome chromium chromium-browser microsoft-edge brave-browser; do
+  if command -v "$BIN" >/dev/null 2>&1; then
+    exec "$BIN" --app="$URL" --user-data-dir="$PROFILE_DIR" --no-first-run >/dev/null 2>&1 &
+    exit 0
+  fi
+done
+
+exec xdg-open "$URL" >/dev/null 2>&1 &
