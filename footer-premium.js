@@ -144,6 +144,15 @@ document.addEventListener('DOMContentLoaded', () => {
             <li><a href="${MAIN_SITE}/cookie/" class="dcf-link"><span>Cookies Policy</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
+
+        <div class="dcf-col">
+          <h3 class="dcf-coltitle" style="font-size:inherit;margin:0 0 12px 0;">For Donation</h3>
+          <ul>
+            <li><a href="https://donate.webguruji.online/" class="dcf-link"><span>Support HarshGuruJi</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://donate.webguruji.online/#donate-box" class="dcf-link"><span>Donate via UPI</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://donate.webguruji.online/donation-policy.html" class="dcf-link"><span>Donation Policy</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     `}
