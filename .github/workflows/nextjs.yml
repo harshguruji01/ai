@@ -98,10 +98,11 @@ jobs:
           cp contact.html ./out/contact.html
           cp disclaimer.html ./out/disclaimer.html
           cp download.html ./out/download.html
+          cp buy_plans.html ./out/buy_plans.html
           cp CNAME ./out/CNAME
           touch ./out/.nojekyll
           # Create clean URL mirrors so paths without .html never 404
-          mkdir -p ./out/login ./out/dashboard ./out/admin ./out/privacy ./out/terms ./out/about ./out/contact ./out/disclaimer ./out/download
+          mkdir -p ./out/login ./out/dashboard ./out/admin ./out/privacy ./out/terms ./out/about ./out/contact ./out/disclaimer ./out/download ./out/buy_plans
           cp login.html ./out/login/index.html
           cp dashboard.html ./out/dashboard/index.html
           cp admin.html ./out/admin/index.html
@@ -111,6 +112,7 @@ jobs:
           cp contact.html ./out/contact/index.html
           cp disclaimer.html ./out/disclaimer/index.html
           cp download.html ./out/download/index.html
+          cp buy_plans.html ./out/buy_plans/index.html
           # Populate /download/(OS)/GuruAI(extension) binaries from latest-apps release (with local fallback)
           mkdir -p ./out/download/android ./out/download/windows ./out/download/linux ./out/download/mac
           if [ -f "GuruAI.apk" ]; then cp GuruAI.apk ./out/download/android/GuruAI.apk; fi

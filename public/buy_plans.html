@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-7706204118195419" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuruAI Premium Plans — Upgrade &amp; Checkout | HarshGuruJi</title>
+  <meta name="description" content="Choose a GuruAI Premium Plan (Guru-Flash 1.3 ₹399, Guru-Argon 1.4 ₹699, Guru-Argon 1.5 ₹999) and unlock higher daily chats and context limits." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="canonical" href="https://ai.webguruji.online/buy_plans/" />
+  <meta name="robots" content="index, follow" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-head.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #070911;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-heading { font-family: 'Outfit', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#070911] text-slate-100">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070911]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="/index.html" class="flex items-center gap-2.5 font-bold text-lg text-white">
+        <img src="/logo.png" alt="GuruAI Logo" class="h-9 w-9 rounded-xl border border-indigo-500/40 object-cover" />
+        <span>GuruAI <span class="text-xs font-semibold text-sky-400">by HarshGuruJi</span></span>
+      </a>
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+        <a href="/index.html" class="rounded-lg px-3 py-1.5 text-slate-300 hover:bg-slate-800 hover:text-white transition">Back to Chat</a>
+        <a href="/dashboard.html" class="rounded-lg bg-slate-800 px-3.5 py-1.5 font-semibold text-white hover:bg-slate-700 transition">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Plans Section -->
+  <main class="mx-auto max-w-6xl w-full px-4 py-12 flex-1">
+    <div class="mx-auto max-w-2xl text-center space-y-4">
+      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-semibold text-sky-300">
+        <span>👑 Official GuruAI Premium Plans</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold font-heading tracking-tight text-white">
+        Upgrade Your <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">GuruAI</span> Intelligence
+      </h1>
+      <p class="text-sm text-slate-400 leading-relaxed">
+        Enter your registered email address and pick a plan below. You will be routed directly to our secure UPI &amp; QR checkout gateway.
+      </p>
+
+      <!-- Account Email Input -->
+      <div class="max-w-md mx-auto pt-2 text-left">
+        <label for="buyPlansEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Registered Account Email *</label>
+        <input id="buyPlansEmail" type="email" required placeholder="e.g. student@gmail.com"
+          class="w-full rounded-xl bg-slate-900/90 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        <p id="buyPlansError" class="hidden mt-2 text-xs text-rose-400 font-medium"></p>
+      </div>
+    </div>
+
+    <!-- 3 Plans Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+
+      <!-- Tier 1: Guru-Flash 1.3 -->
+      <div class="rounded-2xl bg-[#0b1020] border border-slate-800 p-6 flex flex-col justify-between hover:border-cyan-500/50 transition shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">⚡ Starter Boost</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-xs text-cyan-300 font-mono font-bold">₹399 / mo</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white font-heading">Guru-Flash 1.3</h2>
+          <p class="text-xs text-slate-400 mt-1 mb-5">Fast thinking model for daily study &amp; coding.</p>
+          <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+            <li>✓ <strong>150 Chats / Day</strong> high-speed quota</li>
+            <li>✓ <strong>64,000 Token</strong> context window</li>
+            <li>✓ Priority reasoning &amp; Hinglish support</li>
+            <li>✓ Instant QR / UPI activation</li>
+          </ul>
+        </div>
+        <button type="button" onclick="proceedToCheckout('guru-flash-1.3', 399, 'Guru-Flash 1.3')"
+          class="w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-lg transition">
+          Select Guru-Flash 1.3 (₹399) →
+        </button>
+      </div>
+
+      <!-- Tier 2: Guru-Argon 1.4 -->
+      <div class="rounded-2xl bg-gradient-to-b from-indigo-950/60 via-[#0b1020] to-[#0b1020] border-2 border-indigo-500/70 p-6 flex flex-col justify-between relative shadow-2xl shadow-indigo-950/50">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow">
+          🔥 Most Popular
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">💎 Power Scholar</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-xs text-cyan-300 font-mono font-bold">₹699 / mo</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white font-heading">Guru-Argon 1.4</h2>
+          <p class="text-xs text-slate-400 mt-1 mb-5">Deep mathematical &amp; competitive coding intelligence.</p>
+          <ul class="space-y-2.5 text-xs text-slate-200 mb-6">
+            <li>✓ <strong>250 Chats / Day</strong> priority quota</li>
+            <li>✓ <strong>175,000 Token</strong> context window</li>
+            <li>✓ Deep STEM, DSA &amp; academic verification</li>
+            <li>✓ Instant QR / UPI activation</li>
+          </ul>
+        </div>
+        <button type="button" onclick="proceedToCheckout('guru-argon-1.4', 699, 'Guru-Argon 1.4')"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 hover:opacity-95 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/30 transition">
+          Upgrade to Argon 1.4 (₹699) →
+        </button>
+      </div>
+
+      <!-- Tier 3: Guru-Argon 1.5 -->
+      <div class="rounded-2xl bg-[#0b1020] border border-slate-800 p-6 flex flex-col justify-between hover:border-purple-500/50 transition shadow-xl">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">🚀 Grandmaster</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-xs text-purple-300 font-mono font-bold">₹999 / mo</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white font-heading">Guru-Argon 1.5</h2>
+          <p class="text-xs text-slate-400 mt-1 mb-5">Flagship 1T multimodal vision &amp; architecture engine.</p>
+          <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+            <li>✓ <strong>350 Chats / Day</strong> maximum quota</li>
+            <li>✓ <strong>325,000 Token</strong> ultra-long context</li>
+            <li>✓ Full multimodal vision &amp; code analysis</li>
+            <li>✓ Instant QR / UPI activation</li>
+          </ul>
+        </div>
+        <button type="button" onclick="proceedToCheckout('guru-argon-1.5', 999, 'Guru-Argon 1.5')"
+          class="w-full py-3 px-4 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-bold text-xs shadow-lg transition">
+          Upgrade to Argon 1.5 (₹999) →
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500">
+    &copy; <span id="yr"></span> HarshGuruJi • <a href="https://webguruji.online" class="text-indigo-400 hover:underline">webguruji.online</a>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function generatePaymentToken(emailStr) {
+      if (!emailStr) return '';
+      let hash = 0;
+      const str = emailStr.toLowerCase().trim() + '::HarshGuruJiPaymentAuth2026';
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'hg_token_' + Math.abs(hash).toString(36);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const emailInput = document.getElementById('buyPlansEmail');
+      try {
+        const stored = localStorage.getItem('guru_ai_verified_email') || localStorage.getItem('guru_ai_last_upgrade_email');
+        if (stored && emailInput && !emailInput.value) emailInput.value = stored;
+      } catch (e) {}
+
+      try {
+        const sb = window.supabaseClient || (window.SUPABASE_URL && window.SUPABASE_ANON_KEY ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null);
+        if (sb) {
+          const { data } = await sb.auth.getUser();
+          if (data && data.user && data.user.email && emailInput) {
+            emailInput.value = data.user.email;
+          }
+        }
+      } catch (e) {}
+    });
+
+    function proceedToCheckout(planId, amount, modelLabel) {
+      const emailInput = document.getElementById('buyPlansEmail');
+      const errEl = document.getElementById('buyPlansError');
+      const email = (emailInput ? emailInput.value : '').trim().toLowerCase();
+
+      if (!email || !email.includes('@') || !email.includes('.')) {
+        if (errEl) {
+          errEl.textContent = 'Please enter a valid email address first.';
+          errEl.classList.remove('hidden');
+        }
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (errEl) errEl.classList.add('hidden');
+
+      try {
+        localStorage.setItem('guru_ai_last_upgrade_email', email);
+        localStorage.setItem('guru_ai_requested_model', modelLabel);
+      } catch (e) {}
+
+      const token = generatePaymentToken(email);
+      const url = new URL('https://payment.webguruji.online/payment.html');
+      url.searchParams.set('email', email);
+      url.searchParams.set('token', token);
+      url.searchParams.set('plan', planId);
+      url.searchParams.set('amount', String(amount));
+      url.searchParams.set('src', 'buy_plans');
+      url.searchParams.set('redirect', 'https://ai.webguruji.online/buy_plans/');
+      window.location.href = url.toString();
+    }
+  </script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>
