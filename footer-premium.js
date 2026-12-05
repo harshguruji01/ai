@@ -1,4 +1,4 @@
-﻿/**
+/**
  * HarshGuruJi Global Premium Footer — Doodle Crew Edition
  * Hand-drawn sketchbook aesthetic with living SVG characters, doodles & full interactive navigation
  */
