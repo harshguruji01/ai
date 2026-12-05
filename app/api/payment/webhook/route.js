@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { UpiGatewayProvider } from '@/lib/payment/upi-gateway';
 import { PaymentRepository } from '@/lib/payment/repository';
 import { getPlanDetails } from '@/lib/payment/pricing';
+import { sendAiUpgradeApprovedEmail } from '@/lib/mail';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -60,6 +61,16 @@ export async function POST(request) {
             durationDays: plan.durationDays,
             sourcePaymentId: paymentId || gatewayOrderId
           });
+
+          if (order.user_email) {
+            sendAiUpgradeApprovedEmail({
+              to: order.user_email,
+              name: order.user_email.split('@')[0],
+              planName: plan.name,
+              chatLimit: plan.dailyRequests || 150,
+              contextLimit: plan.contextLimit || 64000
+            }).catch((mailErr) => console.warn('Webhook purchase email warning:', mailErr?.message));
+          }
         }
       }
     }

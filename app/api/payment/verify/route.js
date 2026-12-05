@@ -4,6 +4,7 @@ import { getPlanDetails } from '@/lib/payment/pricing';
 import { UpiGatewayProvider } from '@/lib/payment/upi-gateway';
 import { PaymentRepository } from '@/lib/payment/repository';
 import { supabaseAdmin } from '@/lib/supabase/admin';
+import { sendAiUpgradeApprovedEmail } from '@/lib/mail';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -160,6 +161,17 @@ export async function POST(request) {
         durationDays: plan.durationDays,
         sourcePaymentId: verifiedPaymentId
       });
+
+      // Send Plan Purchase Confirmation Email to the user (best-effort, non-blocking)
+      if (orderUserEmail) {
+        sendAiUpgradeApprovedEmail({
+          to: orderUserEmail,
+          name: orderUserEmail.split('@')[0],
+          planName: plan.name,
+          chatLimit: plan.dailyRequests || 150,
+          contextLimit: plan.contextLimit || 64000
+        }).catch((mailErr) => console.warn('Plan purchase email warning:', mailErr?.message));
+      }
 
       return NextResponse.json(
         {
