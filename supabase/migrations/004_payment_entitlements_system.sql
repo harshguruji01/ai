@@ -98,18 +98,21 @@ ALTER TABLE public.payment_webhook_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payment_audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- payment_orders RLS: authenticated users can only view their own orders
+DROP POLICY IF EXISTS "Users can view own payment orders" ON public.payment_orders;
 CREATE POLICY "Users can view own payment orders"
     ON public.payment_orders FOR SELECT
     TO authenticated
     USING (auth.uid() = user_id OR auth.jwt() ->> 'email' = user_email);
 
 -- user_entitlements RLS: users can only view their own entitlements
+DROP POLICY IF EXISTS "Users can view own entitlements" ON public.user_entitlements;
 CREATE POLICY "Users can view own entitlements"
     ON public.user_entitlements FOR SELECT
     TO authenticated
     USING (auth.uid() = user_id OR auth.jwt() ->> 'email' = user_email);
 
 -- payment_transactions RLS: users can view transactions for their orders
+DROP POLICY IF EXISTS "Users can view own transactions" ON public.payment_transactions;
 CREATE POLICY "Users can view own transactions"
     ON public.payment_transactions FOR SELECT
     TO authenticated
@@ -119,3 +122,5 @@ CREATE POLICY "Users can view own transactions"
             WHERE user_id = auth.uid() OR user_email = auth.jwt() ->> 'email'
         )
     );
+
+NOTIFY pgrst, 'reload schema';

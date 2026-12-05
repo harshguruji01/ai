@@ -38,3 +38,5 @@ ALTER TABLE public.payment_submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payment_audit_logs
   ADD COLUMN IF NOT EXISTS admin_email TEXT,
   ADD COLUMN IF NOT EXISTS reason TEXT;
+
+NOTIFY pgrst, 'reload schema';

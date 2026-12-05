@@ -47,3 +47,5 @@ CREATE INDEX IF NOT EXISTS idx_email_events_order_id ON public.email_events(orde
 CREATE INDEX IF NOT EXISTS idx_email_events_status ON public.email_events(delivery_status, created_at DESC);
 
 ALTER TABLE public.email_events ENABLE ROW LEVEL SECURITY;
+
+NOTIFY pgrst, 'reload schema';
