@@ -1,0 +1,516 @@
+# PROMPT 2: Transform GuruAI into a Premium, World-Class AI Chatbot Interface
+
+Act as a senior UI/UX architect, frontend engineer, product designer, and interaction designer.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** application into a premium, professional AI chatbot platform with an exceptional user experience inspired by the usability, simplicity, and interaction patterns of ChatGPT and Google Gemini.
+
+Website: https://ai.webguruji.online
+
+IMPORTANT: This is Prompt 2 of a 10-part development series. Continue working inside the existing project created in Prompt 1. Do not create a new project or replace the existing application.
+
+## 1. Primary Objective
+
+Completely redesign the existing GuruAI interface.
+
+The application must look and feel like a professional AI product that users can use every day for:
+- Asking questions.
+- Studying and learning.
+- Programming.
+- Writing and editing.
+- Research.
+- Creative work.
+- Productivity.
+- General daily assistance.
+
+The UI must be visually polished, intuitive, lightweight, and consistent across every page.
+
+Do not modify existing AI logic, API integrations, database functionality, authentication architecture, or message limits.
+
+## 2. Establish a Premium Design System
+
+Create a consistent design system for the entire application.
+
+### Brand Identity
+- Product: GuruAI
+- Developer: HarshGuruJi
+- Tagline: Your Everyday AI Assistant.
+- Logo: Use the existing GuruAI logo.
+- Branding: Consistent logo placement and visual identity.
+
+### Visual Direction
+
+Use a sophisticated combination of:
+- Minimalist layouts.
+- Elegant neutral backgrounds.
+- Subtle borders.
+- Balanced whitespace.
+- Beautiful typography.
+- Carefully designed cards.
+- Smooth transitions.
+- Refined iconography.
+- Professional interactive components.
+
+Avoid excessive gradients, unnecessary glassmorphism, oversized shadows, and distracting animations.
+
+### Design Tokens
+
+Create reusable design tokens for:
+- Primary and secondary colors.
+- Background colors.
+- Surface colors.
+- Text colors.
+- Border colors.
+- Typography.
+- Font sizes.
+- Spacing.
+- Border radius.
+- Shadows.
+- Animation durations.
+- Responsive breakpoints.
+
+Use a consistent font family throughout the application.
+
+## 3. Main Chat Interface Redesign
+
+Completely upgrade the main chatbot page.
+
+### A. Application Header
+
+Create a compact and professional header containing:
+
+Left side:
+- Sidebar toggle.
+- GuruAI logo and name.
+- Current conversation title.
+
+Right side:
+- New Chat action.
+- Theme toggle.
+- User profile menu.
+
+Use appropriate spacing and ensure that the header never overlaps the chat content.
+
+### B. Welcome Screen
+
+When users open a new chat, show a beautiful welcome experience.
+
+Include:
+
+- Personalized greeting.
+- Heading: "How can I help you today?"
+- Supporting description.
+- GuruAI identity.
+- Suggested prompt cards.
+- Main conversation composer.
+
+Suggested categories:
+
+1. Learn Something New.
+2. Write Code.
+3. Solve Problems.
+4. Create Content.
+5. Research Topics.
+6. Plan Your Day.
+
+Each category must have an appropriate icon and useful example prompt.
+
+Clicking a suggested prompt must populate or initiate the chat through the existing chat functionality.
+
+### C. Conversation Interface
+
+Redesign the complete chat conversation layout.
+
+User messages:
+- Clearly distinguish user messages.
+- Use balanced spacing.
+- Support multiline content.
+- Show timestamps where appropriate.
+
+AI messages:
+- Proper Markdown rendering.
+- Headings and paragraphs.
+- Numbered and unordered lists.
+- Tables.
+- Mathematical expressions.
+- Syntax-highlighted code blocks.
+- Inline code.
+- Blockquotes.
+- Links.
+
+Add useful response actions:
+
+- Copy.
+- Regenerate.
+- Helpful / Not Helpful.
+- Share, where supported.
+- Additional response options.
+
+Actions must be properly connected to the existing functionality.
+
+## 4. Advanced Chat Composer Design
+
+The message composer is one of the most important components.
+
+Create a premium, modern, floating-style chat input.
+
+### Composer Components
+
+Include:
+
+- Multiline message input.
+- Send button.
+- Attachment button.
+- File upload interaction where supported.
+- Optional tool selection.
+- Input placeholder.
+- Keyboard shortcuts.
+- Sending and disabled states.
+
+### Required Behavior
+
+- Enter sends a message.
+- Shift + Enter inserts a new line.
+- Send button animates on interaction.
+- Input expands naturally with content.
+- Composer remains visible at the bottom.
+- Long conversations must not cover the composer.
+- Appropriate handling of mobile keyboards.
+- Show a clear sending state.
+- Disable submission when the input is invalid.
+
+When AI is generating a response, show an appropriate Stop Generating control if cancellation is supported.
+
+Do not introduce unsupported attachment or tool features.
+
+## 5. Premium Sidebar Redesign
+
+Create a professional collapsible sidebar.
+
+### Sidebar Header
+- GuruAI logo.
+- Application name.
+- Collapse/expand button.
+
+### Navigation
+
+Include:
+
+- New Chat.
+- Search Chats.
+- Explore.
+- Chat History.
+- Settings.
+- Help & Support.
+
+### Conversation History
+
+Display:
+- Recent conversations.
+- Today.
+- Yesterday.
+- Previous 7 days.
+- Older conversations.
+
+Conversation actions:
+- Open chat.
+- Rename.
+- Delete.
+- More options.
+
+### Sidebar Footer
+
+Include:
+- User profile image.
+- Username.
+- Account information.
+- Settings shortcut.
+- Logout.
+
+### Sidebar Interactions
+
+Implement:
+- Smooth collapse animation.
+- Hover states.
+- Active navigation state.
+- Scrollable history.
+- Responsive mobile drawer.
+- Backdrop when opened on mobile.
+- Keyboard-accessible interactions.
+
+Preserve all existing chat history and conversation data.
+
+## 6. Complete Page-by-Page Visual Redesign
+
+Apply the same design system to ALL existing application routes.
+
+Never focus exclusively on the homepage.
+
+### Authentication
+
+Redesign:
+
+- Login.
+- Signup.
+- Forgot Password.
+- Reset Password.
+
+Use a centered, modern authentication layout with:
+- GuruAI logo.
+- Clear headings.
+- Proper input fields.
+- Password visibility controls.
+- Validation messages.
+- Loading states.
+- Authentication feedback.
+- Responsive spacing.
+
+### Explore Page
+
+Create an attractive AI discovery experience.
+
+Include:
+- Page introduction.
+- Search or discovery area where appropriate.
+- Category cards.
+- AI capabilities.
+- Feature descriptions.
+- Examples of useful prompts.
+
+### User Profile
+
+Improve:
+- Profile image.
+- Username.
+- Email.
+- Account information.
+- Edit profile controls.
+- Account actions.
+
+### Settings
+
+Create a refined settings layout with:
+- Navigation categories.
+- Clear setting groups.
+- Toggles.
+- Dropdowns.
+- Theme selection.
+- Save feedback.
+
+### Help & Support
+
+Redesign:
+- Help Center.
+- FAQ.
+- Contact.
+- Privacy Policy.
+- Terms of Service.
+
+Ensure typography, headings, content width, links, and navigation are consistent.
+
+## 7. Dark Mode and Light Mode
+
+Implement a high-quality theme system.
+
+### Light Mode
+- Clean light background.
+- Dark readable text.
+- Subtle neutral borders.
+- Clearly differentiated cards.
+
+### Dark Mode
+- Deep neutral backgrounds.
+- Comfortable text contrast.
+- Clearly visible interface controls.
+- Proper surface separation.
+
+Requirements:
+- Theme toggle.
+- Persist user preference.
+- Avoid flashing during initial loading.
+- Update every application component.
+- Respect system preference when no preference is saved.
+
+Do not allow different pages to display inconsistent themes.
+
+## 8. Responsive Design — Desktop, Tablet and Android
+
+Make the entire application responsive.
+
+### Desktop
+- Proper sidebar width.
+- Centered conversation area.
+- Comfortable message width.
+- Correct composer positioning.
+- Balanced whitespace.
+- No unnecessary stretching.
+
+### Tablet
+- Compact navigation.
+- Responsive sidebar.
+- Adapted content width.
+- Touch-friendly controls.
+
+### Android / Mobile
+- Mobile drawer navigation.
+- Full-width conversation layout.
+- Compact header.
+- Fixed and responsive composer.
+- Proper message wrapping.
+- Comfortable font sizes.
+- Touch-friendly icon buttons.
+- Correct keyboard behavior.
+- No horizontal overflow.
+
+Test narrow screens as well as large phones.
+
+Never use a desktop layout that simply shrinks to fit mobile.
+
+## 9. Animation and Interaction Design
+
+Implement subtle, professional animations.
+
+Include:
+- Sidebar opening and closing.
+- Dropdown transitions.
+- Button press animations.
+- Card hover effects.
+- Dialog transitions.
+- Theme transitions.
+- Loading indicators.
+- Message appearance.
+- Smooth scrolling.
+
+Animations should be lightweight and should never delay normal interactions.
+
+Respect the user's reduced-motion preference.
+
+Avoid unnecessary animated backgrounds and continuously running effects.
+
+## 10. Micro-Interactions and Empty States
+
+Design proper states for every important component.
+
+Examples:
+
+- No chat history.
+- Empty search results.
+- No notifications.
+- No profile picture.
+- Loading conversations.
+- Uploading files.
+- Failed requests.
+- Network errors.
+- Authentication errors.
+- Empty Explore sections.
+
+Every state should include appropriate visual feedback and a useful next action.
+
+## 11. Design Consistency
+
+Build reusable components for:
+
+- Buttons.
+- Inputs.
+- Dropdowns.
+- Cards.
+- Modal dialogs.
+- Tooltips.
+- Navigation.
+- Sidebar.
+- Message bubbles.
+- Code blocks.
+- Chat composer.
+- Loading indicators.
+- Notification messages.
+
+Avoid duplicate implementations of common UI elements.
+
+Maintain consistent spacing, sizing, typography, and interaction patterns.
+
+## 12. Accessibility and Usability
+
+Follow accessibility best practices.
+
+Implement:
+- Semantic HTML.
+- Accessible button labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Proper color contrast.
+- Screen-reader-friendly labels.
+- Logical heading structure.
+- Accessible dialogs.
+- Reduced-motion support.
+
+Ensure the interface is usable by keyboard and touch.
+
+## 13. Performance Optimization
+
+The redesign must not make GuruAI slow.
+
+Implement:
+- Optimized component rendering.
+- Reusable components.
+- Lazy loading where appropriate.
+- Optimized images.
+- Lightweight animations.
+- Efficient CSS.
+- Proper loading states.
+- Avoid unnecessary re-renders.
+
+Do not introduce large unnecessary UI libraries.
+
+Keep the application compatible with its existing framework and dependencies.
+
+## 14. Important Preservation Rules
+
+These rules are mandatory:
+
+1. Continue in the existing GuruAI project.
+2. Preserve existing project structure wherever practical.
+3. Preserve existing AI APIs and model configuration.
+4. Preserve existing message limits.
+5. Preserve Supabase configuration.
+6. Preserve user accounts.
+7. Preserve chat history and stored conversations.
+8. Preserve existing backend functionality.
+9. Preserve existing environment variables.
+10. Never replace working features with dummy interfaces.
+
+Make frontend changes without unnecessarily modifying backend services.
+
+## 15. Quality Assurance
+
+After implementation, perform a complete visual and functional audit.
+
+Check every route on:
+- Desktop.
+- Tablet.
+- Android mobile.
+
+Verify:
+- No broken navigation.
+- No overlapping content.
+- No overflowing components.
+- No missing buttons.
+- No inconsistent spacing.
+- No unreadable text.
+- No broken dark mode.
+- No console errors.
+- No broken authentication screens.
+- No broken chat composer.
+- No broken conversation history.
+
+Click and test every visible interactive element.
+
+## FINAL EXPECTATION
+
+Transform GuruAI into a premium, polished, professional everyday AI assistant interface.
+
+The final application must have the simplicity and usability expected from leading AI products while maintaining its own unique identity:
+
+**GuruAI — Your Everyday AI Assistant.**
+
+**Developed by HarshGuruJi.**
+
+This is Prompt 2 of 10. Complete the visual redesign without breaking the foundation established in Prompt 1. Keep the project ready for the advanced AI functionality and other upgrades in subsequent prompts.

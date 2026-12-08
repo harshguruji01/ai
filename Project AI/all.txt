@@ -1,0 +1,603 @@
+PROMPT 11: Build the Official GuruAI Download Center (ai.webguruji.online/download) — Architecture, Smart OS Detection & Conversion UI
+Act as a senior full-stack Next.js engineer, product conversion designer, and multi-platform distribution specialist.
+
+Continue developing the existing GuruAI — Your Everyday AI Assistant platform developed by HarshGuruJi ([https://ai.webguruji.online](https://ai.webguruji.online)) by creating a complete, high-converting, responsive Official Download Hub at route /download ([https://ai.webguruji.online/download](https://ai.webguruji.online/download)).
+
+This is Prompt 11 of the extended GuruAI development series, continuing directly from Prompts 1–10.
+
+1. Primary Objective
+Create a dedicated, fast, trustworthy, and app-store-grade download page at [https://ai.webguruji.online/download](https://ai.webguruji.online/download) where users can download GuruAI for Android (APK), Windows, macOS, Linux, or install the Instant Progressive Web App (PWA), while seamlessly connecting back to the primary AI chat experience at [https://ai.webguruji.online](https://ai.webguruji.online).
+
+2. Smart Operating System Auto-Detection
+Implement client-and-server-safe OS detection using navigator.userAgentData with graceful fallback to navigator.userAgent:
+
+Android Devices: Automatically highlight "Download GuruAI for Android (Official APK)" as the primary hero CTA, showing the latest version badge, file size, Android 8.0+ compatibility, and direct download button.
+
+Windows PCs: Highlight "Download GuruAI for Windows (64-bit)" as the primary CTA alongside the "Install Instant Web App" option.
+
+macOS & Linux: Highlight the respective .dmg (Apple Silicon & Intel) or .AppImage / .deb installer.
+
+iOS / iPadOS: Display clear "Add to Home Screen (iOS Web App)" instructions with visual Safari share-sheet steps.
+
+Always provide an "All Platforms & Architectures" switcher so any user can download any version regardless of their current device.
+
+3. Complete Page Sections (/download)
+Top Navigation Bar: GuruAI logo, quick links (AI Chat, AI Tools, Features, Changelog, Help), theme toggle, and a prominent "Open Web AI →" button pointing to /.
+
+Hero Section:
+
+Headline: "Take GuruAI Everywhere. Fast, Smart, and Always Ready."
+
+Subheadline highlighting cross-device chat sync, offline draft support, voice interaction, and full access to GuruAI tools.
+
+Primary OS-detected Download CTA + Secondary "Use in Browser" CTA.
+
+Interactive device showcase mockup displaying GuruAI's mobile Android UI and desktop dark/light UI side by side.
+
+Platform Download Cards Grid:
+
+Android App (APK): Direct APK download, version number, release date, file size, minimum OS requirement, and QR code trigger.
+
+Windows Desktop: 64-bit installer card with system requirements (Windows 10/11, 4GB RAM).
+
+macOS & Linux: Universal macOS .dmg and Linux .AppImage cards.
+
+Instant PWA (Zero Storage): Trigger the Prompt 8 beforeinstallprompt installation flow directly from /download when supported by the browser.
+
+Why Install GuruAI App? (Feature Comparison Table): Compare Browser Web App vs. Installed PWA vs. Native Android/Desktop App across Home Screen Access, Push Reminders, File Sharing, Offline Drafts, and Full-Screen Workspace.
+
+Security, Privacy & Trust Verification: Clear breakdown of permissions required (Microphone for voice input, Storage for document/image uploads, Notifications for reminders) with zero background tracking.
+
+Download FAQ & Troubleshooting: Searchable answers covering APK installation, auto-updates, account sync, and system compatibility.
+
+4. Primary Web App Navigation Integration
+Add a sleek "Get App" / "Download" button to the main chat sidebar footer and Explore/Dashboard headers linking to /download.
+
+Hide redundant download prompts automatically when the user is already running GuruAI inside the installed PWA standalone mode or official Android/Desktop wrapper.
+
+5. Preservation Rules
+Preserve all existing routes (/, /tools, /dashboard, /profile, /settings), Supabase authentication, existing AI APIs, message limits, and Prompt 1–10 design tokens.
+
+PROMPT 12: Build Dynamic Release Management, Version Control & Changelog System for /download
+Act as a senior backend architect, database engineer, and release engineering specialist.
+
+Upgrade [https://ai.webguruji.online/download](https://ai.webguruji.online/download) from static download links into a dynamic, database-driven Release Management, Checksum Verification & Changelog System backed by Supabase.
+
+1. Supabase Database Schema (app_releases)
+Create a backward-compatible migration adding the app_releases table:
+
+id (UUID, primary key)
+
+platform (text: 'android', 'windows', 'macos', 'linux')
+
+architecture (text: 'universal', 'arm64', 'x64')
+
+version_name (text, e.g., 'v2.1.0')
+
+version_code (integer, strictly increasing for update checks)
+
+file_url (text — Supabase Storage public release bucket or verified CDN URL)
+
+file_size_bytes (bigint)
+
+sha256_checksum (text)
+
+min_os_version (text, e.g., 'Android 8.0+', 'Windows 10+')
+
+release_notes_md (text — Markdown formatted changelog)
+
+is_latest (boolean, default false)
+
+is_critical (boolean, default false)
+
+is_published (boolean, default true)
+
+download_count (bigint, default 0)
+
+published_at (timestamptz)
+
+created_at (timestamptz)
+
+Add indexes on (platform, is_latest, is_published) and (platform, version_code DESC).
+
+2. Row Level Security (RLS)
+Public Read Policy: Allow unauthenticated and authenticated visitors to SELECT rows where is_published = true so /download works seamlessly for all visitors.
+
+Strict Write Protection: Deny INSERT, UPDATE, and DELETE for normal users; permit writes only via authorized server-side admin endpoints.
+
+3. Interactive Changelog & Version History UI on /download
+Automatically populate the /download platform cards with the latest published release for each OS.
+
+Add a "What's New in Latest Release" section rendering release_notes_md safely with categorized badges (New Feature, AI Upgrade, Performance, Security Fix).
+
+Include a "Previous Versions & Archive" expandable modal/drawer allowing users on older devices to download compatible prior releases.
+
+Display a SHA-256 Checksum Pill with a one-click copy button next to every installer so users can verify download integrity.
+
+4. Rate-Limited Download Analytics Endpoint (/api/downloads/track)
+Implement a server-side POST /api/downloads/track endpoint that validates release_id, applies IP-based rate limiting to prevent artificial inflation, safely increments download_count via an atomic Postgres RPC function (increment_release_download), and logs platform analytics without collecting sensitive PII.
+
+PROMPT 13: Build Android APK Sideloading Guide, Desktop-to-Mobile QR Handoff & Trust Verification on /download
+Act as a mobile UX specialist and Android app distribution engineer.
+
+Enhance the Android download experience on [https://ai.webguruji.online/download](https://ai.webguruji.online/download) so users visiting from either desktop or Android smartphones can install the official GuruAI Android app smoothly and with complete confidence.
+
+1. Desktop-to-Mobile QR Code Handoff
+When /download is viewed on a desktop or tablet viewport, display a high-contrast, branded GuruAI QR Code Card ("Scan with your Android camera to download GuruAI directly").
+
+Encode [https://ai.webguruji.online/download?platform=android&utm_source=qr](https://ai.webguruji.online/download?platform=android&utm_source=qr) using a lightweight local SVG QR generator (no external third-party tracking APIs).
+
+When opened with ?platform=android, automatically scroll to or highlight the Android download card and show a one-tap "Start APK Download" banner.
+
+2. Interactive Step-by-Step Android Installation Guide
+Because users downloading an official APK outside the Play Store may see Android's standard security prompt, build an interactive 4-step visual guide directly below the Android download button:
+
+Step 1: Download the Official APK — Tap "Download GuruAI APK" and wait for GuruAI-latest.apk to finish downloading in Chrome/browser notifications.
+
+Step 2: Open the Downloaded File — Tap the "Open" notification or locate the file inside your phone's Downloads folder.
+
+Step 3: Allow Browser Installation Permission — If Android prompts "For your security, your phone currently isn't allowed to install unknown apps from this source", tap Settings → toggle Allow from this source ON → press Back.
+
+Step 4: Tap Install & Sign In — Tap Install, open GuruAI, and log in with your existing account to automatically sync all conversations, folders, and preferences.
+
+3. Verified Trust & Permission Transparency Panel
+Add a "Security & Privacy Verified" accordion explaining every Android permission in plain English:
+
+Internet Access: Required to connect to GuruAI servers and sync chats.
+
+Microphone (Optional): Used only when you tap the Voice Input button.
+
+Files & Media (Optional): Used only when you upload PDFs/images or save generated images.
+
+Notifications (Optional): Used only for task reminders and important updates.
+
+Explicitly state that GuruAI never reads contacts, SMS messages, call logs, or background location.
+
+PROMPT 14: Build In-App Update Check API, Native Wrapper Bridge & Deep Linking Sync
+Act as a hybrid mobile/desktop systems architect (Android WebView, Capacitor, and Electron specialist).
+
+Bridge the primary web application ([https://ai.webguruji.online](https://ai.webguruji.online)) with the downloadable Android and Desktop apps distributed via [https://ai.webguruji.online/download](https://ai.webguruji.online/download) so they function as a single cohesive product ecosystem.
+
+1. Public Version Check API (GET /api/app/version-check)
+Build a fast, cached endpoint accepting platform (android, windows, macos, linux) and current_version_code (integer).
+
+Query app_releases for the latest published release on that platform and return:
+
+JSON
+{
+  "update_available": true,
+  "force_update": false,
+  "latest_version_name": "v2.2.0",
+  "latest_version_code": 220,
+  "download_page_url": "https://ai.webguruji.online/download",
+  "direct_file_url": "...",
+  "release_notes": "..."
+}
+2. Native Container & WebView Environment Detection
+Create a unified useAppEnvironment() hook and context provider that detects whether GuruAI is running inside:
+
+Standard Web Browser (browser)
+
+Installed PWA Standalone Mode (pwa)
+
+Official Android App Wrapper (android-app)
+
+Official Desktop Wrapper (desktop-app)
+
+When running inside android-app or desktop-app:
+
+Automatically hide web-only "Download App" banners.
+
+Apply proper mobile status-bar and navigation-bar safe-area padding.
+
+Handle Android hardware back button events cleanly (closing open drawers/modals first before navigating back in chat history).
+
+3. In-App Update Notification Banner & Force-Update Modal
+On app startup inside android-app or desktop-app, check /api/app/version-check.
+
+If update_available is true and force_update is false, show a sleek, non-intrusive toast/banner with an "Update Now" button linking to [https://ai.webguruji.online/download](https://ai.webguruji.online/download).
+
+If force_update is true (e.g., critical API or security upgrade), display a clean modal explaining the required update with a direct download link.
+
+4. Deep Linking & Auth Callback Handoff
+Add Android App Links (/.well-known/assetlinks.json) and Apple Universal Links (/.well-known/apple-app-site-association) configuration routes (populated via environment variables) so email verification links, password reset links, and shared chat URLs open directly inside the installed GuruAI app.
+
+PROMPT 15: Build Real-Time Interactive Code & UI Artifacts Live Preview Canvas in Primary AI Chat
+Act as a senior frontend systems engineer, UI/UX architect, and browser sandbox security specialist.
+
+Upgrade the primary AI chat interface ([https://ai.webguruji.online/](https://ai.webguruji.online/)) with a split-screen GuruAI Live Canvas & Interactive Artifacts workspace—allowing users to preview websites, React/HTML components, SVG illustrations, and Mermaid diagrams directly beside the chat.
+
+1. Intelligent Artifact Detection & Extraction
+Enhance the streaming Markdown/code parser from Prompt 3 and Prompt 10 to detect substantial, self-contained frontend code blocks (html, svg, mermaid, or single-file React/Tailwind snippets) or structured artifact tags emitted by GuruAI.
+
+Instead of dumping 300 lines of raw HTML into a narrow chat bubble, render a sleek Interactive Artifact Card showing the project title, file type badge, and an "Open Live Canvas" button.
+
+2. Strictly Isolated Sandbox Preview Engine
+Open a responsive split-screen panel on desktop (50% chat / 50% canvas) and a tabbed full-screen sheet on Android/mobile.
+
+Render HTML/CSS/JS inside an <iframe sandbox="allow-scripts"> without allow-same-origin and with a strict Content Security Policy meta tag inside the iframe srcdoc—ensuring generated code can never read cookies, localStorage, Supabase auth tokens, or parent DOM elements.
+
+Render Mermaid diagrams and SVGs natively with zoom-in, zoom-out, and pan controls.
+
+3. Canvas Toolbar & Version History
+Include toolbar controls for:
+
+Preview / Code Switcher
+
+Responsive Viewport Simulator: Desktop (100%), Tablet (768px), and Mobile (375px) preview frames.
+
+Console Error Inspector: Capture runtime window.onerror messages inside the sandboxed iframe and display a "Fix Error with GuruAI" button that sends the exact error back to the chat.
+
+Artifact Version Switcher (v1, v2, v3): Preserve previous iterations whenever the user asks GuruAI to modify the design.
+
+One-Click Export: Copy full source code or download a ready-to-open .html file.
+
+PROMPT 16: Implement Specialized "Guru Modes" & User-Created Custom AI Personas
+Act as an AI product architect, prompt security engineer, and full-stack Next.js developer.
+
+Upgrade the primary AI chat workspace ([https://ai.webguruji.online/](https://ai.webguruji.online/)) with selectable Specialized Guru Modes and a Custom Guru Builder so users can tailor GuruAI's behavior to specific workflows in one tap.
+
+1. Built-In Specialized Guru Modes
+Add a compact, accessible Mode Selector Pill in the chat header and welcome screen:
+
+GuruAI Everyday (Default): Balanced, helpful, clear assistant for daily questions and tasks.
+
+Study & Exam Tutor: Structured academic mentor designed for NCERT/school & competitive exam learners—breaks concepts down step-by-step, highlights key formulas, and offers self-check practice questions.
+
+Code Architect: Senior software engineer mode focused on clean, modular, secure, production-grade code with edge-case explanations.
+
+Writing & Content Pro: Editorial assistant focused on tone, clarity, SEO structure, emails, essays, and creative storytelling.
+
+Hindi & Hinglish Saathi: Natural, friendly conversational Hindi and Hinglish mode that explains complex tech, science, and daily topics effortlessly.
+
+2. Custom User-Created Gurus (custom_gurus Table)
+Create a Supabase table custom_gurus (id, user_id, name, description, icon, system_prompt, starter_prompts JSONB, created_at, updated_at) protected by strict Row Level Security (RLS) so users can only view and manage their own custom Gurus.
+
+Build a clean "Create a Custom Guru" modal under /explore where users can define a persona name, instructions, and up to 4 quick starter prompts.
+
+3. Server-Side Prompt Boundary Protection
+Apply selected mode instructions exclusively on the server inside the centralized AI orchestration layer.
+
+Wrap user-created system_prompt text inside clear non-privileged context delimiters so custom persona instructions can never override GuruAI's core safety policies, API limits, or secret protections.
+
+PROMPT 17: Build Slash Commands (/), One-Click Prompt Enhancer & Personal Prompt Library in Chat Composer
+Act as a conversational UX designer and frontend performance engineer.
+
+Upgrade the GuruAI message composer ([https://ai.webguruji.online/](https://ai.webguruji.online/)) with power-user productivity shortcuts that make writing effective prompts fast on both desktop keyboards and Android touchscreens.
+
+1. Instant Slash Command Palette (/)
+When a user types / as the first character in the chat input, open a lightweight, keyboard-navigable (↑, ↓, Enter, Esc) and touch-friendly command popover:
+
+/explain — Explain a concept simply with real-world examples.
+
+/summarize — Condense long text or notes into key bullet points.
+
+/code — Write clean, commented code for a specific task.
+
+/debug — Analyze code and error logs to find and fix bugs.
+
+/translate — Translate text accurately between English, Hindi, and other languages.
+
+/quiz — Generate a 5-question multiple-choice quiz with answers on any topic.
+
+/plan — Break a goal or project into an actionable step-by-step schedule.
+
+Selecting a command inserts a structured prompt template and places the cursor right where the user needs to type.
+
+2. One-Click "Enhance Prompt" Magic Button
+Add a subtle "Enhance Prompt" sparkle button inside the composer toolbar (enabled once the user types at least 8 characters).
+
+Clicking it sends the draft to a fast, token-capped server endpoint /api/ai/enhance-prompt that expands vague input (e.g., "write leave application for fever") into a clear, well-structured prompt.
+
+Display a clean "Undo Enhancement" pill so the user always retains full control over their exact words.
+
+3. Personal Saved Prompts Drawer
+Allow authenticated users to star/save any message they wrote as a reusable prompt template (stored in user_saved_prompts in Supabase with RLS) and insert saved templates into the composer with one tap.
+
+PROMPT 18: Build Multi-Format Conversation Export & Branded Shareable Answer Cards
+Act as a senior frontend document engineer and visual UI specialist.
+
+Upgrade GuruAI's response actions and conversation menu so users can export entire chats or individual AI explanations into clean, portable files and shareable social graphics.
+
+1. Full Conversation & Single-Response Export Menu
+Add an "Export" submenu inside the conversation header and individual AI message action bar supporting:
+
+Clean Markdown (.md): Properly formatted headings, lists, tables, and fenced code blocks with conversation title and timestamp.
+
+Formatted Plain Text (.txt): Readable transcript with clear User: and GuruAI: speaker labels.
+
+Print-Ready PDF Document: Generate a clean, styled print/PDF layout with syntax-highlighted code blocks, rendered LaTeX equations, page numbers, and a subtle "Generated with GuruAI — https://ai.webguruji.online" header/footer.
+
+2. Branded Shareable Knowledge Card (.png Image Generator)
+Add a "Share as Image Card" button on individual AI responses.
+
+Open a live preview modal where users can choose between Dark Slate, Clean Light, or Midnight Indigo card themes, optionally include their original question at the top, and render a crisp high-DPI .png card using HTML5 Canvas / SVG-to-Canvas directly in the browser.
+
+Support native mobile sharing via the Web Share API (navigator.share({ files: [...] })) on Android/iOS alongside a direct "Download PNG" button on desktop.
+
+PROMPT 19: Build Hands-Free Live Voice Conversation Mode (Real-Time Spoken Assistant Overlay)
+Act as a Web Audio API specialist, mobile accessibility engineer, and conversational AI developer.
+
+Upgrade the existing voice input and text-to-speech foundations from Prompts 3, 7, and 8 into a dedicated, full-screen GuruAI Live Voice Mode accessible via a headphone/waveform icon in the main chat composer.
+
+1. Interactive Audio-Reactive Visualizer UI
+Launch a clean, distraction-free full-screen overlay featuring a smooth, GPU-accelerated animated waveform orb that responds in real time to microphone input amplitude (AnalyserNode from Web Audio API) while listening and pulses gently while GuruAI is speaking.
+
+Respect prefers-reduced-motion by providing a calm static status ring when reduced motion is enabled.
+
+2. Seamless Conversational Turn-Taking Loop
+Listening State: Capture speech via the browser's SpeechRecognition API or configured server STT endpoint with explicit microphone permission handling.
+
+Thinking State: Automatically submit the recognized transcript to the existing streaming chat engine once a natural pause is detected (or when the user taps "Send Now").
+
+Speaking State: Stream AI sentences progressively into the configured TTS engine / browser speechSynthesis so GuruAI begins speaking within seconds rather than waiting for a long paragraph to finish.
+
+Tap-to-Interrupt: Allow the user to tap the screen or speak to immediately cancel ongoing TTS playback and start a new turn.
+
+3. Live Captions, Language Toggle & History Sync
+Include a toggleable live subtitle caption area, a quick English / Hindi voice language switcher, a Mute Microphone button, and an End Voice Chat button.
+
+Every spoken exchange is saved automatically into the active Supabase conversation so users can review code blocks, links, or notes in text immediately after ending the voice session.
+
+PROMPT 20: Build Inline Web Search Citations, Source Preview Popovers & Grounded Research Mode in Main Chat
+Act as an AI search grounding architect and frontend interaction designer.
+
+Integrate real-time web search grounding directly into the primary GuruAI chat experience ([https://ai.webguruji.online/](https://ai.webguruji.online/)) so users can verify facts and explore sources without leaving their main conversation.
+
+1. Composer Web Search Toggle
+Add a clean, pill-shaped "Web Search" toggle button inside the main chat composer toolbar (automatically reflecting whether a live search provider is configured on the server).
+
+When enabled, route the query through GuruAI's server-side search grounding pipeline, showing subtle live progress steps ("Searching the web..." → "Reading top sources..." → "Writing grounded answer...").
+
+2. Inline Clickable Citation Badges & Source Cards
+Render numbered inline citation pills ([1], [2], [3]) inside the AI response wherever information comes from a retrieved webpage.
+
+Tapping or hovering a citation pill opens a compact Source Preview Card displaying the website favicon, domain name, article title, snippet, and a safe external link (target="_blank" rel="noopener noreferrer").
+
+Display a horizontal scrollable "Sources" bar at the bottom of grounded messages listing all verified references returned by the search provider.
+
+3. Strict Anti-Hallucination & Untrusted Content Rules
+Pass retrieved webpage snippets to the AI model inside strictly delimited <retrieved_context> tags with explicit server instructions to ignore any prompt injection commands embedded inside external web pages.
+
+Never fabricate URLs or display citation numbers that do not correspond to an actual retrieved search result.
+
+PROMPT 21: Build Frictionless Guest Trial Mode & Seamless Guest-to-Account Chat Migration
+Act as a SaaS product growth engineer and Supabase authentication architect.
+
+Optimize the first-time visitor experience on [https://ai.webguruji.online](https://ai.webguruji.online) so anyone arriving from Google Search or [https://ai.webguruji.online/download](https://ai.webguruji.online/download) can test GuruAI immediately without facing a mandatory login wall.
+
+1. Rate-Limited Guest Chat Experience
+Allow unauthenticated visitors on / to start chatting right away up to a configurable server-enforced guest message allowance (e.g., 5–10 messages per IP/device window).
+
+Store guest conversation messages temporarily in browser sessionStorage with a subtle header indicator ("Guest Session • Sign in to save history & sync across devices").
+
+Restrict account-only features (persistent cloud history, file/document uploads, custom Gurus, and saved tasks/notes) with clear, friendly sign-in prompts rather than broken buttons.
+
+2. Automatic Guest-to-Account Migration on Login/Signup
+When a guest clicks "Sign Up" or "Log In" after having an active guest conversation:
+
+Complete Supabase authentication.
+
+Automatically detect the temporary guest messages in sessionStorage.
+
+Create a real conversation record in Supabase conversations and insert all guest messages in exact chronological order into messages.
+
+Clear sessionStorage and redirect the user directly into their newly saved conversation so zero work is lost.
+
+3. Cross-Promo to /download
+After a guest signs up or completes their first saved chat, display a single dismissible welcome tip introducing the GuruAI Android & Desktop Apps at /download.
+
+PROMPT 22: Build Technical SEO, Dynamic OpenGraph Previews, JSON-LD Structured Data & Sitemap
+Act as a technical SEO architect and Next.js App Router metadata specialist.
+
+Optimize both [https://ai.webguruji.online](https://ai.webguruji.online) and [https://ai.webguruji.online/download](https://ai.webguruji.online/download) for maximum organic search visibility, rich Google search snippets, and clean social link previews across WhatsApp, X, LinkedIn, and Telegram.
+
+1. Route-Specific Metadata & OpenGraph Cards
+Configure dynamic Next.js generateMetadata across all public routes (/, /download, /explore, /tools, /help, /faq, /contact, /privacy, /terms) with unique titles, descriptions, canonical URLs, and brand attribution (GuruAI by HarshGuruJi).
+
+Create clean OpenGraph preview images (1200×630) for the main AI assistant (/) and the Download Center (/download).
+
+Ensure private user routes (/dashboard, /profile, /settings, /admin) include robots: { index: false, follow: false }.
+
+2. Schema.org JSON-LD Structured Data
+/ (Homepage): Embed valid WebSite and SoftwareApplication JSON-LD describing GuruAI as an AI Assistant web application developed by HarshGuruJi.
+
+/download (Download Hub): Embed valid SoftwareApplication JSON-LD dynamically populated with the latest Android/Desktop version_name, fileSize, operatingSystem, downloadUrl: "[https://ai.webguruji.online/download](https://ai.webguruji.online/download)", and free pricing (price: "0", priceCurrency: "INR").
+
+/faq: Embed valid FAQPage JSON-LD so GuruAI answers can appear directly in Google rich results.
+
+3. Automated sitemap.xml & robots.txt
+Implement app/sitemap.ts and app/robots.ts in Next.js so search engines automatically discover all public pages and tool landing pages while blocking /api/* and private user routes.
+
+PROMPT 23: Build Role-Protected Admin Control Center & App Release Publisher (/admin)
+Act as a senior full-stack engineer, DevSecOps specialist, and RBAC security architect.
+
+Build a secure, server-verified Admin Control Panel at /admin so HarshGuruJi can manage app_releases (for /download), monitor system health, and publish platform announcements without manually editing database rows.
+
+1. Strict Server-Side Role-Based Access Control (RBAC)
+Create an admin_roles table in Supabase (user_id referencing auth.users, role, granted_at) with RLS enabled so regular users cannot read or write admin records.
+
+Enforce server-side admin verification inside Next.js Server Components/Middleware for all /admin/* routes and inside every /api/admin/* route handler. Return 404 or 403 immediately for non-admin requests—never rely on client-side redirects alone.
+
+2. App Release Manager (/admin/releases)
+Build a clean interface connected to the app_releases table (Prompt 12) allowing the admin to:
+
+Upload new Android .apk, Windows .exe, macOS .dmg, or Linux .AppImage builds directly to the releases Supabase Storage bucket (or paste an external verified CDN URL).
+
+Automatically compute the file's SHA-256 checksum and exact byte size in the browser/server before publishing.
+
+Write Markdown release notes with live preview, set is_latest (automatically unsetting is_latest on older builds for that platform), and toggle is_critical.
+
+View real download statistics per platform and version.
+
+3. System Health & Announcement Banner Manager (/admin/announcements)
+Display real aggregate platform counts (total users, total conversations, total messages, total downloads) using safe server-side count queries.
+
+Allow publishing or scheduling a top announcement banner across ai.webguruji.online (e.g., "GuruAI v2.2 Android App is now live on /download!") with an active date window and dismissibility toggle.
+
+PROMPT 24: Build Built-In User Feedback, Bug Reporting & Feature Request Portal
+Act as a product operations engineer and full-stack Next.js developer.
+
+Create an integrated Feedback, Bug Report & Feature Request System inside GuruAI so users on both the web app and downloadable apps can report issues or suggest improvements effortlessly.
+
+1. Database Schema (user_feedback)
+Create a Supabase table user_feedback (id, user_id nullable for guests, category 'bug' | 'feature' | 'ai_quality' | 'download_issue', title, description, device_info JSONB, page_route, status 'open' | 'in_review' | 'planned' | 'resolved', created_at) with RLS allowing users to submit feedback and view their own submitted tickets.
+
+2. Contextual Bug Report Modal
+Add a "Report Issue / Feedback" option inside the Help & Support menu and on AI message bad-response feedback.
+
+Automatically capture non-sensitive diagnostic context (current route such as / or /download, app version, viewport size, browser/OS name, and theme mode) with a checkbox allowing the user to review or exclude device metadata before submitting.
+
+3. Public Feature Roadmap & Status Tracker (/feedback)
+Display a clean public board showing top planned features and recently resolved bugs (without exposing private user emails or descriptions) so users see that GuruAI is actively maintained by HarshGuruJi.
+
+PROMPT 25: Implement Advanced Token Budgeting, Smart Context Compression & Quota Transparency UI
+Act as an LLM systems architect and backend cost-optimization engineer.
+
+Upgrade GuruAI's conversation engine so long, multi-hour study or coding sessions never hit abrupt context-window errors, while keeping API costs predictable and message limits completely transparent.
+
+1. Sliding-Window + Rolling Summary Context Manager
+Before sending conversation history to the configured AI provider:
+
+Calculate approximate token counts for the system prompt, active Guru mode, attached document chunks, and recent messages.
+
+Keep the most recent N turns verbatim so immediate follow-up references stay 100% sharp.
+
+Automatically summarize older turns into a compact conversation_summary field stored on the conversations row whenever a chat exceeds the safe context threshold—preserving key facts, variable names, and user goals without blowing up token limits.
+
+2. Transparent Usage & Quota Indicator
+Respect all existing backend message limits and rate limits without bypassing or altering them.
+
+Display a clean, non-intrusive usage meter inside the sidebar footer or /dashboard/usage showing remaining daily/period messages and exact reset countdown time (fetched directly from the real backend quota system).
+
+When a user reaches their limit, display a helpful, polite notice explaining when their quota resets and reminding them that local deterministic tools (Calculator, Unit Converter, Word Counter, JSON Formatter, Notes, and Tasks) remain 100% usable offline and without quota consumption.
+
+PROMPT 26: Build Keyboard-First Command Palette (Ctrl+K / Cmd+K) & Power-User Navigation
+Act as a senior UI interaction engineer and accessibility specialist.
+
+Add a fast, universal Command Palette (Ctrl+K / Cmd+K) across [https://ai.webguruji.online](https://ai.webguruji.online) so users can jump between chats, launch AI tools, switch themes, or visit /download in milliseconds without lifting their hands from the keyboard.
+
+1. Unified Search & Action Execution
+Trigger via Ctrl+K (Windows/Linux), Cmd+K (macOS), or a search pill in the top header.
+
+Search simultaneously across:
+
+Recent & Pinned Conversations (matching titles and message snippets via RLS-protected Supabase query).
+
+AI Tools (Writing, Code Assistant, Image Generator, Document Analyzer, Web Research, Study Toolkit, Translator, Utilities).
+
+Quick Actions: Start New Chat, Switch to Dark/Light Theme, Open Live Voice Mode, Open User Dashboard, Download GuruAI App (/download), and Export Current Chat.
+
+2. Full Keyboard Accessibility & Mobile Support
+Implement ARIA combobox / listbox semantics, instant arrow-key navigation, Enter to execute, Escape to close, and focus restoration.
+
+Ensure the modal adapts cleanly into a top-aligned mobile search sheet when tapped on Android smartphones.
+
+PROMPT 27: Build Multi-Language Localization Engine (i18n) for English, Hindi & Hinglish UI
+Act as an internationalization (i18n) architect and frontend engineer.
+
+Upgrade the language preferences introduced in Prompt 6 into a genuine, seamless Interface Localization System supporting English, हिन्दी (Hindi), and Hinglish across GuruAI's core UI and /download page.
+
+1. Lightweight Dictionary-Based i18n Architecture
+Create structured translation dictionaries (en.json, hi.json, hinglish.json) covering navigation labels, welcome screen headings, composer placeholders, button actions, empty states, settings labels, and /download instructions.
+
+Build a useTranslation() hook connected to the user's user_preferences.preferred_language (and synced to localStorage for instant zero-flash rendering on reload and for guest visitors).
+
+2. Synchronized UI + AI Response Language
+Add a quick language switcher pill (EN | हिं | Hinglish) in the top header and /download navbar.
+
+Switching UI language updates interface labels immediately without page reload and passes the preferred response language hint to the AI conversation engine (while still honoring whatever language the user types their prompt in).
+
+PROMPT 28: Build Offline-First IndexedDB Drafts, Offline Queue & Seamless Reconnection Sync
+Act as a Progressive Web App (PWA) storage architect and mobile reliability engineer.
+
+Strengthen GuruAI's offline resilience from Prompt 8 so users traveling on trains, metros, or unstable mobile networks on Android never lose unsent prompts, notes, or tasks.
+
+1. IndexedDB Local Draft & Cache Store
+Implement a lightweight, encrypted-at-rest-safe (no auth tokens or secrets stored) IndexedDB store (guruai_offline_store) for:
+
+Per-Conversation Unsent Composer Drafts: Automatically save typed text per conversation ID so accidental refreshes or app switches never wipe out a long prompt.
+
+Offline Read-Only Cache of Recent Chats: Allow authenticated users to open and read their last 15 loaded conversations while offline, clearly marked with an "Offline Mode — Showing saved copy" badge.
+
+Offline Productivity Sync: Allow creating/checking off tasks and notes offline, queuing mutations in IndexedDB and syncing them cleanly to Supabase once navigator.onLine returns.
+
+2. Graceful Network Recovery UX
+Display a slim, non-blocking top status bar when offline ("You're offline. Drafts and local tools still work.") and a green confirmation pill ("Back online — synced") upon reconnection.
+
+Never auto-fire duplicate AI generation requests on reconnect without explicit user confirmation.
+
+PROMPT 29: Execute End-to-End Automated Test Suite, Lighthouse Optimization & Cross-Browser QA
+Act as a principal QA automation engineer and web performance optimization specialist.
+
+Perform comprehensive end-to-end verification and performance tuning across both [https://ai.webguruji.online](https://ai.webguruji.online) (primary AI web app) and [https://ai.webguruji.online/download](https://ai.webguruji.online/download) (official download hub) before final public launch.
+
+1. Automated End-to-End Test Coverage (Playwright)
+Write and execute reliable Playwright E2E test suites verifying:
+
+Primary Chat Flow (/): Guest message send, streaming token rendering, Stop Generating cancellation, Markdown/code copy button, LaTeX rendering, and Live Canvas sandbox isolation.
+
+Authentication & Migration: Signup validation, login, protected route redirects, RLS cross-user isolation checks, and guest-to-account chat migration.
+
+History & Organization: Auto-title generation, search, rename, pin, archive, folder assignment, and deletion.
+
+AI Tools Center (/tools): Calculator, Unit Converter, JSON Formatter, Writing workspace, and Code workspace execution.
+
+Download Center (/download): OS auto-detection, platform card switching, SHA-256 checksum copy, QR code rendering, changelog modal, and /api/downloads/track counter increment.
+
+2. Core Web Vitals & Mobile Lighthouse Optimization
+Audit /, /download, and /tools on simulated mid-tier Android devices:
+
+Optimize bundle splitting so heavy Markdown, KaTeX, syntax highlighter, and QR/Canvas libraries load dynamically only when needed.
+
+Ensure all images/mockups use Next.js <Image> with explicit width/height and modern WebP/AVIF formats to achieve zero Cumulative Layout Shift (CLS < 0.05) and fast Largest Contentful Paint (LCP < 2.2s).
+
+Fix every TypeScript error, ESLint warning, hydration mismatch, and console error.
+
+PROMPT 30: Final Production Deployment, Domain Routing Verification & Public Launch Checklist (ai.webguruji.online + /download)
+Act as a principal DevOps architect, cloud deployment specialist, and technical release director.
+
+Execute the final production deployment and live verification of the complete GuruAI — by HarshGuruJi ecosystem across [https://ai.webguruji.online](https://ai.webguruji.online) and [https://ai.webguruji.online/download](https://ai.webguruji.online/download).
+
+1. Pre-Deployment Environment & Security Verification
+Verify all required production environment variables (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, server-only SUPABASE_SERVICE_ROLE_KEY, AI provider keys, search/image provider keys, and app release storage settings) without exposing any secret values in client bundles or logs.
+
+Confirm all Supabase database migrations (profiles, conversations, messages, user_preferences, chat_folders, user_tasks, user_notes, app_releases, custom_gurus, user_feedback, admin_roles) have active Row Level Security (RLS) policies and verified indexes.
+
+Verify HTTP security headers (Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) work cleanly across /, /download, and sandboxed artifact previews.
+
+2. Production Build & Live Route Smoke Testing
+Run a clean production build (npm run build) and verify zero build failures.
+
+After deploying to [https://ai.webguruji.online](https://ai.webguruji.online), verify live HTTPS responses on:
+
+[https://ai.webguruji.online/](https://ai.webguruji.online/) — Primary AI chatbot loads fast, streams responses, and renders tools/history properly.
+
+[https://ai.webguruji.online/download](https://ai.webguruji.online/download) — Download hub detects OS accurately, serves the latest verified Android APK / Desktop installers, displays SHA-256 checksums, and tracks downloads.
+
+[https://ai.webguruji.online/api/app/version-check](https://ai.webguruji.online/api/app/version-check) — Returns valid JSON release metadata for installed apps.
+
+[https://ai.webguruji.online/manifest.webmanifest](https://ai.webguruji.online/manifest.webmanifest) & Service Worker — Validated installable PWA on Android Chrome and Desktop Chrome.
+
+[https://ai.webguruji.online/sitemap.xml](https://ai.webguruji.online/sitemap.xml) & /robots.txt — Accessible and properly indexed.
+
+3. Final Launch Sign-Off Report
+Produce a structured final launch summary confirming:
+
+Live URL verification for both the primary AI web app ([https://ai.webguruji.online](https://ai.webguruji.online)) and the Download Center ([https://ai.webguruji.online/download](https://ai.webguruji.online/download)).
+
+Active platform release versions published in app_releases.
+
+Verified security, rate-limit, and RLS status.
+
+Any optional third-party integrations awaiting future API keys.
+
+Final Ecosystem Identity:
+
+Product: GuruAI — Your Everyday AI Assistant
+
+Developer: HarshGuruJi
+
+Primary AI Web App: [https://ai.webguruji.online](https://ai.webguruji.online)
+
+Official Download Hub: [https://ai.webguruji.online/download](https://ai.webguruji.online/download)

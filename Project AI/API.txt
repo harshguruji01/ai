@@ -1,0 +1,136 @@
+---------------------------------------------------------API 1---------------------------------------------------------
+
+import requests
+
+invoke_url = "https://integrate.api.nvidia.com/v1/chat/completions"
+stream = True
+
+headers = {
+    "Authorization": "Bearer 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",
+    "Accept": "text/event-stream" if stream else "application/json",
+}
+
+payload = {
+  "model": "nvidia/nemotron-3.5-bolt-e4b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Which number is larger, 9.11 or 9.8?"
+    }
+  ],
+  "temperature": 1,
+  "top_p": 0.95,
+  "max_tokens": 1024,
+  "seed": 42,
+  "stream": stream,
+  "parallel_tool_calls": True,
+  "chat_template_kwargs": {
+    "enable_thinking": True
+  }
+}
+
+response = requests.post(invoke_url, headers=headers, json=payload, stream=stream)
+if stream:
+    for line in response.iter_lines():
+        if line:
+            print(line.decode("utf-8"))
+else:
+    print(response.json())
+
+
+
+
+---------------------------------------------------------API 2---------------------------------------------------------
+
+
+from openai import OpenAI
+
+client = OpenAI(
+  base_url = "https://integrate.api.nvidia.com/v1",
+  api_key = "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"
+)
+
+
+completion = client.chat.completions.create(
+  model="nvidia/nemotron-3.5-lightning-30b-a3b",
+  messages=[{"role":"user","content":"Write a limerick about the wonders of GPU computing."}],
+  temperature=1,
+  top_p=0.95,
+  max_tokens=16384,
+  extra_body={"chat_template_kwargs":{"enable_thinking":True},"reasoning_budget":16384},
+  stream=True
+)
+
+for chunk in completion:
+  if not chunk.choices:
+    continue
+  reasoning = getattr(chunk.choices[0].delta, "reasoning_content", None)
+  if reasoning:
+    print(reasoning, end="")
+  if chunk.choices[0].delta.content is not None:
+    print(chunk.choices[0].delta.content, end="")
+
+
+
+---------------------------------------------------------API 3---------------------------------------------------------
+
+
+from openai import OpenAI
+
+client = OpenAI(
+  base_url = "https://integrate.api.nvidia.com/v1",
+  api_key = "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"
+)
+
+
+completion = client.chat.completions.create(
+  model="nvidia/nemotron-3-ultra-550b-a55b",
+  messages=[{"role":"user","content":"Write a limerick about the wonders of GPU computing."}],
+  temperature=1,
+  top_p=0.95,
+  max_tokens=16384,
+  extra_body={"chat_template_kwargs":{"enable_thinking":True}},
+  stream=True
+)
+
+for chunk in completion:
+  if not chunk.choices:
+    continue
+  reasoning = getattr(chunk.choices[0].delta, "reasoning_content", None)
+  if reasoning:
+    print(reasoning, end="")
+  if chunk.choices[0].delta.content is not None:
+    print(chunk.choices[0].delta.content, end="")
+
+
+
+------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NOTICE:::
+API 1 model name renamed as Guru-Flash 1(Daily Use for everyuser)(unlocked in all user's)
+API 2 model name as Ali baba (premium model 399rs)
+API 3 model name as Signature(Premium model 999rs)
+
+model 1 is for unlimited use by all users 
+model 2 is unlimited use by premium users who unlocked 399rs
+model 3 is unlimited use by premium users who unlocked 999rs
+
+
+if user unlock model 2nd then he/she is able to use both model model1 as well as model2 not able to use model3 in 399rs premium
+if user unlock model 3rd then he/she is able to use both model model1 as well as model3 but not able to use model 2 in 999rs premium.

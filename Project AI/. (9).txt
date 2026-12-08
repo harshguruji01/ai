@@ -1,0 +1,1341 @@
+# PROMPT 9: Complete GuruAI Security Audit, Backend Hardening, API Protection, Database Optimization and Production Reliability Engineering
+
+Act as a senior application security engineer, DevSecOps architect, backend engineer, database security specialist, cloud infrastructure engineer, and production reliability specialist.
+
+Perform a comprehensive security audit and engineering upgrade of the existing:
+
+**GuruAI — Your Everyday AI Assistant.**  
+**Developed by HarshGuruJi.**
+
+Website: https://ai.webguruji.online
+
+This is Prompt 9 of a 10-part development series.
+
+IMPORTANT: Continue working inside the existing GuruAI project established in Prompts 1–8.
+
+Do not create a new project, replace existing AI providers, reset the database, or remove existing functionality.
+
+Your primary responsibility is to identify security weaknesses, fix confirmed problems, improve backend performance, protect user data, and prepare GuruAI for reliable production operation.
+
+# 1. PRIMARY OBJECTIVE
+
+Perform a complete technical and security assessment of GuruAI.
+
+The final system must have:
+
+- Secure authentication.
+- Strong authorization.
+- Protected API endpoints.
+- Secure AI provider integrations.
+- Proper Supabase database permissions.
+- Strict Row Level Security.
+- Safe file handling.
+- API abuse prevention.
+- Reliable usage-limit enforcement.
+- Protected user conversations.
+- Secure session management.
+- Database performance optimization.
+- Proper error handling.
+- Monitoring and logging.
+- Backup and recovery procedures.
+- Production deployment readiness.
+
+Do not simply add security-related UI components.
+
+Implement actual backend security controls.
+
+Security must be enforced on the server and database, not merely through frontend validation.
+
+# 2. COMPLETE PROJECT AND SECURITY AUDIT
+
+Before making modifications, inspect the entire existing GuruAI architecture.
+
+Review:
+
+### Frontend
+- Next.js application.
+- React components.
+- Routing.
+- Client-side authentication state.
+- Forms and input validation.
+- File upload interfaces.
+- AI tool interfaces.
+- External links.
+- Browser storage usage.
+- PWA caching configuration.
+
+### Backend
+- API routes.
+- Server-side actions.
+- Authentication middleware.
+- Authorization checks.
+- AI request handlers.
+- File processing endpoints.
+- Tool execution endpoints.
+- Notification endpoints.
+- Database operations.
+
+### Infrastructure
+- Supabase configuration.
+- Database schema.
+- Row Level Security policies.
+- Storage buckets.
+- Environment variables.
+- Deployment configuration.
+- Build configuration.
+- Logging and monitoring.
+- Existing backups.
+
+### External Integrations
+- AI providers.
+- Image-generation providers.
+- Vision services.
+- Web-search services.
+- Email providers.
+- Push notification services.
+- Other configured external APIs.
+
+Identify all critical security boundaries.
+
+Do not assume existing features are secure merely because they work.
+
+# 3. CREATE A SECURITY THREAT MODEL
+
+Develop a threat model for GuruAI.
+
+Identify the assets that require protection:
+
+- User accounts.
+- Authentication sessions.
+- User profiles.
+- Private conversations.
+- AI-generated responses.
+- Uploaded documents.
+- Generated images.
+- User preferences.
+- Saved notes.
+- Tasks.
+- Push subscriptions.
+- API credentials.
+- Usage records.
+- Administrative functionality.
+
+Identify possible attack surfaces:
+
+- Public application routes.
+- Authenticated application routes.
+- API endpoints.
+- Authentication callbacks.
+- File uploads.
+- AI tool execution.
+- Document processing.
+- External content retrieval.
+- Database queries.
+- Storage access.
+- PWA service worker.
+- Notification endpoints.
+
+For every identified risk, document:
+
+- Affected component.
+- Potential impact.
+- Likelihood.
+- Severity.
+- Existing protection.
+- Required corrective action.
+- Verification method.
+
+Prioritize vulnerabilities according to actual risk.
+
+Use a practical severity classification:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+- Informational.
+
+Do not invent vulnerabilities. Findings must be supported by code inspection, configuration review, or authorized testing.
+
+# 4. API SECURITY HARDENING
+
+Audit every server-side API endpoint.
+
+Create a complete API inventory.
+
+For each endpoint, document:
+
+- Route.
+- HTTP method.
+- Authentication requirement.
+- Authorization requirement.
+- Accepted input.
+- Output.
+- Rate-limit policy.
+- External services used.
+- Sensitive data handled.
+
+### Required Security Controls
+
+Implement:
+
+1. Server-side authentication verification.
+2. Authorization checks.
+3. Request body validation.
+4. Schema-based input validation.
+5. Request-size limits.
+6. Content-type validation.
+7. Safe error handling.
+8. Rate limiting.
+9. Request timeouts.
+10. Secure response headers.
+11. Duplicate request protection where appropriate.
+12. Proper HTTP status codes.
+
+Never assume that a hidden frontend button or protected page makes an API endpoint secure.
+
+Every sensitive operation must verify authorization independently.
+
+### Input Validation
+
+Use a consistent validation approach for all API requests.
+
+Validate:
+
+- Data types.
+- String lengths.
+- Required properties.
+- Numeric ranges.
+- File metadata.
+- Identifier formats.
+- Allowed enum values.
+- Request size.
+
+Reject malformed and unauthorized requests safely.
+
+Do not pass arbitrary user input directly into privileged database operations or external service commands.
+
+# 5. AI API AND SECRET MANAGEMENT SECURITY
+
+Protect all AI provider credentials.
+
+Audit:
+
+- Existing API keys.
+- Model configuration.
+- Provider endpoints.
+- Server-side request handling.
+- Environment variables.
+- Build-time configuration.
+- Deployment secrets.
+- Frontend bundles.
+- Error messages and logs.
+
+### Mandatory Requirements
+
+- Keep all private API keys on the server.
+- Never include secret keys in client-side JavaScript.
+- Never expose secrets through public environment variables.
+- Never return provider credentials through API responses.
+- Never log complete authentication tokens.
+- Never print secret values during the audit.
+- Keep production and development credentials separate.
+
+### Secret Management
+
+Use secure environment configuration.
+
+Create or update a documented environment variable inventory.
+
+For every variable, specify:
+
+- Name.
+- Purpose.
+- Required or optional.
+- Server-side or public.
+- Which integration uses it.
+
+Never include actual secret values in documentation.
+
+If a credential is confirmed exposed, create a remediation plan and rotate it using the provider's supported procedure.
+
+Do not blindly rotate working production credentials without planning service continuity.
+
+### AI Provider Reliability
+
+Implement:
+
+- Provider timeout handling.
+- Safe error normalization.
+- Request cancellation where supported.
+- Controlled retry behavior.
+- Provider availability checks.
+- Response validation.
+- Usage tracking.
+- Failure logging.
+
+Do not claim that provider failover exists unless a genuine alternative provider is configured and tested.
+
+# 6. SUPABASE AUTHENTICATION SECURITY
+
+Perform a complete review of the existing Supabase authentication system.
+
+Audit:
+
+- Signup.
+- Login.
+- Email verification.
+- Password recovery.
+- OAuth callbacks.
+- Session refresh.
+- Logout.
+- Account deletion.
+- Protected routes.
+- Authentication redirects.
+
+### Required Improvements
+
+- Verify identities server-side.
+- Follow recommended Supabase SSR patterns for the existing Next.js version.
+- Secure authentication callbacks.
+- Validate redirect destinations.
+- Prevent unauthorized account modifications.
+- Handle expired sessions correctly.
+- Avoid exposing tokens in URLs or logs unnecessarily.
+- Protect sensitive account operations with reauthentication where appropriate.
+- Handle session revocation correctly.
+
+### Session Security
+
+Review:
+
+- Cookie configuration.
+- Secure attributes.
+- HttpOnly handling where applicable.
+- SameSite policy.
+- Token refresh behavior.
+- Logout behavior.
+- Session expiration.
+- Cross-device session controls.
+
+Do not manually store authentication tokens in unsafe browser-accessible storage.
+
+Never create a custom authentication mechanism that bypasses Supabase Auth.
+
+# 7. SUPABASE DATABASE SECURITY AND RLS AUDIT
+
+This is one of the highest-priority tasks.
+
+Audit every existing table, view, function, and relevant storage policy.
+
+Review:
+
+- profiles.
+- conversations.
+- messages.
+- user_preferences.
+- chat_folders.
+- user_tasks.
+- user_notes.
+- notifications.
+- generated_assets.
+- usage records.
+- Other existing user-owned tables.
+
+Only inspect tables that actually exist.
+
+### Row Level Security
+
+Verify that RLS is enabled wherever private user data requires it.
+
+Implement appropriate ownership policies.
+
+Required security principles:
+
+- Users must only access their own private conversations.
+- Users must only modify their own messages.
+- Users must only access their own account preferences.
+- Users must only manage their own notes and tasks.
+- Users must only access their own uploaded assets.
+- Users must not access another user's private notifications.
+- Users must not modify another user's usage records.
+- Users must not impersonate other users by changing client-supplied IDs.
+
+Use authenticated identity and correct ownership relationships.
+
+Never trust a client-provided `user_id` as proof of ownership.
+
+### Database Function Security
+
+Audit:
+
+- Stored procedures.
+- Database functions.
+- Views.
+- Triggers.
+- Security-definer functions.
+- Privileged operations.
+
+Review execution privileges and search paths.
+
+Ensure privileged functions validate the caller and cannot be used to bypass intended authorization.
+
+### Database Integrity
+
+Enforce where appropriate:
+
+- Foreign keys.
+- Unique constraints.
+- NOT NULL constraints.
+- Check constraints.
+- Referential integrity.
+- Appropriate indexes.
+
+Never disable RLS just to make a feature work.
+
+# 8. SUPABASE STORAGE SECURITY
+
+Audit every storage bucket.
+
+Review:
+
+- Public and private access.
+- Upload permissions.
+- Download permissions.
+- File ownership.
+- Storage paths.
+- Replacement permissions.
+- Deletion permissions.
+- Signed URL expiration.
+
+### File Storage Rules
+
+Users must only manage files they are authorized to access.
+
+Validate ownership at the database and backend levels.
+
+Use private buckets for documents and sensitive files.
+
+Use public buckets only for resources intentionally designed for public access.
+
+Never assume that a difficult-to-guess file URL is sufficient access protection.
+
+### Signed URLs
+
+Where private file access requires signed URLs:
+
+- Generate them through authorized server-side operations.
+- Use appropriately short expiration periods.
+- Validate file ownership first.
+- Avoid logging complete signed URLs.
+- Never expose service-role credentials.
+
+# 9. RATE LIMITING AND API ABUSE PREVENTION
+
+Build a reliable rate-limiting system.
+
+Protect expensive endpoints such as:
+
+- AI message generation.
+- Image generation.
+- Image analysis.
+- Document processing.
+- Web research.
+- Voice processing.
+- Authentication requests.
+- File uploads.
+- Other resource-intensive operations.
+
+### Rate Limiting Requirements
+
+Implement configurable limits based on relevant factors:
+
+- Authenticated user.
+- Endpoint.
+- Request type.
+- Time window.
+- Provider quota.
+- Existing plan or usage policy.
+
+Where appropriate, introduce IP-based protection for unauthenticated or public routes.
+
+Use a reliable distributed rate-limiting implementation suitable for the existing hosting architecture.
+
+Do not rely on in-memory counters in a multi-instance production environment.
+
+### Abuse Prevention
+
+Implement:
+
+- Request deduplication.
+- Concurrent request limits where appropriate.
+- Request timeouts.
+- Upload quotas.
+- Controlled retry logic.
+- Abuse monitoring.
+- Clear HTTP 429 handling.
+
+### Critical Preservation Rule
+
+Do not change or bypass GuruAI's existing message limits.
+
+Do not silently increase, remove, or reset limits.
+
+Enforce existing limits on the server so that modifying frontend code cannot bypass them.
+
+Never block normal legitimate users through excessively aggressive controls.
+
+# 10. AI TOOL EXECUTION SECURITY
+
+Audit all tools created in Prompt 7.
+
+Review:
+
+- Tool registry.
+- Tool schemas.
+- Tool input validation.
+- Server-side handlers.
+- Provider connections.
+- Permissions.
+- Execution timeouts.
+- Logging.
+
+### Tool Security Rules
+
+- Every tool must have an explicit input schema.
+- Every tool must enforce authentication where required.
+- Every operation must validate user ownership.
+- Tools must only receive the minimum required permissions.
+- Tools must not access unrestricted database operations.
+- Tools must not access secret environment variables.
+- Tools must not have unrestricted filesystem access.
+- Tools must not execute arbitrary server commands.
+
+### Code Execution Safety
+
+If GuruAI contains a code execution feature:
+
+- Run code only inside a properly isolated sandbox.
+- Apply CPU limits.
+- Apply memory limits.
+- Apply execution time limits.
+- Restrict filesystem access.
+- Restrict network access.
+- Prevent access to application secrets.
+- Enforce request quotas.
+
+Never execute arbitrary user-generated code directly inside the main application server process.
+
+If no secure sandbox exists, disable code execution while keeping code generation and explanation features available.
+
+# 11. PROMPT INJECTION AND AI CONTENT SECURITY
+
+Strengthen the security of all AI workflows.
+
+Potential untrusted sources:
+
+- User messages.
+- Uploaded PDFs.
+- Uploaded documents.
+- External webpages.
+- Search results.
+- Generated code.
+- Imported data.
+- Shared content.
+
+### Protection Requirements
+
+- Protect privileged system instructions.
+- Treat user-provided content as untrusted.
+- Treat external retrieved content as untrusted.
+- Treat document instructions as data rather than privileged commands.
+- Separate trusted application instructions from retrieved content.
+- Validate proposed tool actions.
+- Require authorization before consequential operations.
+- Prevent unauthorized tool execution.
+
+Do not rely exclusively on a prompt instruction to protect backend resources.
+
+All sensitive operations must be independently authorized by application code.
+
+### Output Security
+
+Implement:
+
+- Safe Markdown rendering.
+- HTML sanitization.
+- Safe link handling.
+- Safe file previews.
+- Proper code-block escaping.
+- External content validation.
+
+Never render arbitrary AI-generated HTML as trusted executable application content.
+
+# 12. FILE UPLOAD AND DOCUMENT PROCESSING SECURITY
+
+Audit file processing from upload to deletion.
+
+Applicable formats depend on actual implementation:
+
+- PDF.
+- DOCX.
+- TXT.
+- CSV.
+- Images.
+- Other supported formats.
+
+### Upload Validation
+
+Validate:
+
+- File extension.
+- MIME type.
+- Actual file signature where applicable.
+- File size.
+- Upload destination.
+- User ownership.
+- Allowed processing format.
+
+Do not trust browser-provided MIME metadata alone.
+
+### Document Processing
+
+Implement:
+
+- Secure parsing.
+- Processing limits.
+- Timeout handling.
+- Memory limits.
+- Malformed-file handling.
+- Temporary storage management.
+- Error handling.
+- Safe cleanup.
+
+Never execute uploaded documents or embedded macros.
+
+Reject unsupported files safely.
+
+Where feasible, use isolated document-processing infrastructure.
+
+### Data Retention
+
+Define sensible retention rules for:
+
+- Uploaded documents.
+- Temporary extracted text.
+- Generated images.
+- Temporary processing files.
+- Failed upload records.
+
+Delete temporary data according to the defined policy.
+
+Do not accidentally delete user-owned assets that are still required.
+
+# 13. APPLICATION SECURITY HEADERS AND WEB PROTECTION
+
+Audit the application's HTTP security configuration.
+
+Implement appropriate security headers.
+
+Review:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+- Frame protection through CSP or compatible headers.
+
+### CSP Requirements
+
+Create a Content Security Policy compatible with the actual application.
+
+Account for:
+
+- Existing AI providers.
+- Supabase endpoints.
+- Required image sources.
+- Fonts.
+- External integrations.
+- Streaming connections.
+- PWA resources.
+
+Avoid blindly applying a policy that breaks working functionality.
+
+Prefer a staged CSP rollout, starting with report-only validation when appropriate.
+
+### Other Protections
+
+Review:
+
+- Cross-Site Scripting.
+- Cross-Site Request Forgery.
+- Open Redirects.
+- Clickjacking.
+- Insecure Direct Object References.
+- Insecure file access.
+- Unvalidated external URLs.
+- Unsafe dynamic rendering.
+
+Use the correct defense for each actual attack surface.
+
+# 14. ADMINISTRATIVE SECURITY
+
+If GuruAI includes an administration panel, audit it separately.
+
+Implement:
+
+- Role-based authorization.
+- Server-side role verification.
+- Admin-only API protection.
+- Protected administrative routes.
+- Sensitive action confirmation.
+- Audit logging.
+- Secure account management.
+
+Never rely on a frontend `isAdmin` flag or hidden navigation link for authorization.
+
+Do not allow users to grant themselves administrative privileges.
+
+Use an explicit trusted role-management process.
+
+Ensure administrative actions are restricted to authorized administrators.
+
+# 15. DATABASE PERFORMANCE OPTIMIZATION
+
+Improve database performance without changing application behavior.
+
+### Audit
+
+Review:
+
+- Frequently executed queries.
+- Slow queries.
+- Missing indexes.
+- Duplicate queries.
+- Unnecessary joins.
+- Large table scans.
+- Excessive database round trips.
+- Repeated conversation history retrieval.
+- Usage aggregation queries.
+
+### Optimization
+
+Implement where beneficial:
+
+- Appropriate B-tree indexes.
+- Composite indexes.
+- Partial indexes.
+- Efficient pagination.
+- Cursor-based pagination.
+- Selective column retrieval.
+- Optimized joins.
+- Efficient aggregate queries.
+
+Use query plans to validate important optimizations.
+
+Do not add indexes blindly.
+
+Avoid introducing expensive database triggers for frequently executed operations without measuring their impact.
+
+### Query Safety
+
+Use parameterized queries or safe Supabase query builders.
+
+Never concatenate untrusted input into raw SQL.
+
+Review any raw SQL functions for injection risks.
+
+# 16. BACKEND PERFORMANCE AND RESOURCE MANAGEMENT
+
+Optimize the existing backend.
+
+Implement:
+
+- Efficient request handling.
+- Controlled concurrency.
+- Proper timeouts.
+- Streaming response handling.
+- Request cancellation.
+- Efficient database connections.
+- Suitable caching.
+- Controlled external API calls.
+- Resource limits.
+
+Avoid unbounded background operations.
+
+Avoid unlimited parallel AI requests.
+
+Do not introduce complex infrastructure unless the current workload and architecture justify it.
+
+### Caching Rules
+
+Cache only appropriate data.
+
+Public static resources may be cached.
+
+Private user-specific content must use correctly scoped authorization-aware caching.
+
+Never create shared caches that can return one user's private data to another user.
+
+# 17. AI USAGE TRACKING AND COST CONTROL
+
+Build accurate server-side usage tracking.
+
+Where supported by the current provider, track:
+
+- User ID.
+- Provider.
+- Model.
+- Request type.
+- Request timestamp.
+- Token usage.
+- Generation status.
+- Error status.
+- Relevant quota consumption.
+
+Do not store secrets or complete sensitive message contents unnecessarily in usage records.
+
+### Cost Optimization
+
+Implement:
+
+- Appropriate generation limits.
+- Input-size validation.
+- Context-window control.
+- Request deduplication.
+- Cancellation handling.
+- Efficient document processing.
+- Local deterministic calculations where possible.
+- Provider quota awareness.
+
+Do not generate duplicate billable requests because of frontend retries.
+
+Do not falsely record failed requests as completed operations.
+
+Preserve current pricing, quota, and message-limit configurations.
+
+# 18. LOGGING, MONITORING AND ERROR TRACKING
+
+Create an appropriate production observability system.
+
+### Application Monitoring
+
+Track:
+
+- Application errors.
+- API failures.
+- Database failures.
+- Authentication failures.
+- Provider availability.
+- AI generation failures.
+- File-processing failures.
+- Request latency.
+- Rate-limit events.
+
+### Structured Logging
+
+Use structured logs with useful metadata.
+
+Where appropriate, record:
+
+- Timestamp.
+- Request identifier.
+- Endpoint.
+- HTTP status.
+- Response duration.
+- User identifier in an appropriately protected form.
+- Error category.
+- Provider or service name.
+
+Never log:
+
+- Passwords.
+- Full authentication tokens.
+- API secrets.
+- Service-role keys.
+- Complete signed URLs.
+- Sensitive personal data unnecessarily.
+
+### Error Tracking
+
+Integrate an existing or appropriately configured error-monitoring service if available.
+
+Otherwise, implement reliable application-level logging with a clear production monitoring strategy.
+
+Do not claim an external monitoring provider is connected unless it has actually been configured.
+
+# 19. BACKUP AND DISASTER RECOVERY
+
+Create a proper backup and recovery strategy.
+
+### Database Backups
+
+Review available Supabase backup capabilities and the configured service plan.
+
+Document:
+
+- Backup availability.
+- Backup frequency.
+- Retention period.
+- Backup ownership.
+- Recovery procedure.
+- Restoration limitations.
+
+Never claim that automated backups exist without verifying the actual provider configuration.
+
+### Recovery Testing
+
+Where supported, perform a controlled restoration test using a safe environment.
+
+Verify:
+
+- Database structure.
+- User profiles.
+- Conversations.
+- Messages.
+- Preferences.
+- Related metadata.
+
+Ensure restoration procedures do not accidentally overwrite newer production data.
+
+### File Backups
+
+Document recovery options for important user-generated assets stored in object storage.
+
+Preserve relationships between database references and actual stored files.
+
+# 20. PRODUCTION DEPLOYMENT HARDENING
+
+Review the production deployment configuration.
+
+Audit:
+
+- Environment variables.
+- Build settings.
+- Runtime settings.
+- HTTPS.
+- Domain configuration.
+- CORS rules.
+- API routes.
+- Deployment secrets.
+- Database connectivity.
+- Service worker configuration.
+- PWA manifest.
+- External provider connectivity.
+
+### Deployment Requirements
+
+- Separate development and production configurations.
+- Never expose server-side secrets.
+- Validate environment variables during startup.
+- Fail safely when required configuration is missing.
+- Avoid destructive automatic database migrations.
+- Ensure production builds are reproducible.
+- Keep error responses free of internal stack traces.
+
+Use the existing hosting infrastructure unless a documented technical requirement justifies changing it.
+
+Do not migrate providers or infrastructure without authorization.
+
+# 21. DEPENDENCY AND SOFTWARE SUPPLY-CHAIN SECURITY
+
+Audit application dependencies.
+
+Review:
+
+- Next.js.
+- React.
+- Supabase SDK.
+- Authentication libraries.
+- File-processing libraries.
+- Markdown renderer.
+- Syntax-highlighting libraries.
+- PWA packages.
+- Other third-party dependencies.
+
+### Requirements
+
+- Identify outdated dependencies.
+- Identify known vulnerabilities.
+- Remove unused packages where safe.
+- Prefer maintained dependencies.
+- Review package permissions and behavior.
+- Inspect dependency lockfiles.
+- Avoid unnecessary package additions.
+
+Do not blindly update every package to its latest version.
+
+Use compatible, supported releases.
+
+Test the complete application after dependency changes.
+
+Never claim dependencies are vulnerability-free simply because an automated scan reports no findings.
+
+# 22. PRODUCTION READINESS AND RELIABILITY
+
+Review major application reliability scenarios.
+
+### AI Provider Failure
+
+If an AI provider becomes unavailable:
+
+- Return a clear error.
+- Preserve user input.
+- Avoid duplicate generation requests.
+- Avoid misleading responses.
+- Provide a retry action.
+
+### Database Failure
+
+If Supabase is unavailable:
+
+- Handle errors safely.
+- Avoid corrupting conversation data.
+- Avoid false save-success messages.
+- Preserve recoverable unsaved input.
+
+### File Processing Failure
+
+If a document parser fails:
+
+- Preserve the original user file according to the retention policy.
+- Show a clear error.
+- Clean temporary processing data.
+- Allow safe retry where appropriate.
+
+### Network Failure
+
+- Preserve drafts.
+- Display connection status.
+- Prevent duplicate submissions.
+- Resume supported operations safely.
+
+### System Availability
+
+Avoid single points of failure where practical.
+
+Do not introduce unnecessary fallback services or untested failover mechanisms.
+
+# 23. SECURITY TESTING AND VALIDATION
+
+Perform controlled security testing only against the authorized GuruAI application and its configured test environment.
+
+Do not perform destructive production testing.
+
+Use staging environments and test accounts wherever possible.
+
+### Authentication Tests
+
+- Unauthenticated private-route access.
+- Expired sessions.
+- Invalid callback.
+- Invalid recovery flow.
+- Unauthorized account modifications.
+
+### Authorization Tests
+
+Test access controls between at least two independent test accounts.
+
+Verify that Account A cannot access, edit, or delete Account B's:
+
+- Conversations.
+- Messages.
+- Notes.
+- Tasks.
+- Uploaded documents.
+- Generated images.
+- Preferences.
+- Notifications.
+
+### API Tests
+
+- Invalid request body.
+- Oversized request.
+- Unsupported content type.
+- Missing authentication.
+- Insufficient authorization.
+- Rate-limit enforcement.
+- Repeated submission.
+- Timeout behavior.
+
+### Database Tests
+
+- RLS policies.
+- User ownership.
+- Foreign keys.
+- Unique constraints.
+- Privileged function execution.
+- Storage access policies.
+
+### File Tests
+
+- Unsupported file type.
+- Invalid file signature.
+- Oversized file.
+- Malformed document.
+- Unauthorized file access.
+- Unauthorized deletion.
+
+### AI Security Tests
+
+- Prompt injection attempts.
+- Untrusted external webpage content.
+- Malicious document instructions.
+- Unauthorized tool requests.
+- Secret disclosure attempts.
+- Unsafe Markdown rendering.
+
+### Infrastructure Tests
+
+- HTTPS behavior.
+- Security headers.
+- CSP compatibility.
+- Environment variable exposure.
+- Production error messages.
+- Dependency vulnerability scanning.
+
+Document test results and fix confirmed vulnerabilities.
+
+# 24. SECURITY DOCUMENTATION
+
+Create a professional internal security documentation section.
+
+Include:
+
+### A. Security Architecture
+
+Explain the authentication, authorization, database, storage, and API security architecture.
+
+### B. Environment Configuration
+
+Document required environment variable names without revealing actual values.
+
+### C. Database Security
+
+Document:
+
+- Existing tables.
+- Ownership model.
+- RLS policies.
+- Storage access.
+- Security-sensitive functions.
+
+### D. Incident Response
+
+Define a process for:
+
+- Suspected credential exposure.
+- Unauthorized account access.
+- Data leakage.
+- Provider outage.
+- Database incident.
+- Malicious file upload.
+
+Include containment, investigation, recovery, and verification steps.
+
+### E. Backup and Recovery
+
+Document the actual backup and recovery procedures.
+
+### F. Deployment Checklist
+
+Document the steps required to safely deploy security-related updates.
+
+Never publish confidential internal documentation to an unauthenticated public route.
+
+# 25. SAFE IMPLEMENTATION AND DATABASE MIGRATION RULES
+
+Security improvements must not destroy existing data.
+
+Before changing database structures:
+
+1. Inspect the existing schema.
+2. Identify dependencies.
+3. Document the intended modification.
+4. Use version-controlled migrations.
+5. Preserve existing records.
+6. Verify constraints and relationships.
+7. Test in staging.
+8. Confirm rollback procedures where practical.
+
+Do not:
+
+- Drop existing tables unnecessarily.
+- Reset the production database.
+- Delete existing users.
+- Remove existing conversations.
+- Disable RLS.
+- Replace production credentials blindly.
+- Change authentication providers.
+- Modify message limits.
+- Remove working API integrations.
+
+If a serious issue requires a potentially breaking migration, document the impact and use a safe staged migration strategy.
+
+# 26. PERFORMANCE AND SECURITY REGRESSION TESTING
+
+After implementing security improvements, retest the complete GuruAI application.
+
+Verify that:
+
+- Login still works.
+- Signup still works.
+- Email verification still works.
+- Password recovery still works.
+- AI conversations still work.
+- Streaming still works.
+- Stop generation still works.
+- Chat history still loads.
+- Conversation management still works.
+- Dashboard still works.
+- User preferences still save.
+- AI tools still work.
+- Image generation still works where configured.
+- Document processing still works where configured.
+- PWA installation still works.
+- Mobile notifications still work where configured.
+- Existing message limits remain unchanged.
+
+A security improvement must not silently break a working feature.
+
+# 27. SECURITY FINDINGS AND REMEDIATION REPORT
+
+At the end of the audit, produce a professional report.
+
+Include:
+
+### Executive Summary
+
+- Overall assessment.
+- Major risks.
+- Confirmed vulnerabilities.
+- Important improvements.
+
+### Findings Table
+
+For every finding:
+
+- Finding ID.
+- Affected component.
+- Severity.
+- Description.
+- Evidence.
+- Impact.
+- Recommended solution.
+- Implemented fix.
+- Verification result.
+
+### Implementation Status
+
+Classify each issue as:
+
+- Fixed and verified.
+- Fixed but verification pending.
+- Partially mitigated.
+- Not fixed.
+- Not applicable.
+
+Do not mark an issue as fixed just because code was modified.
+
+A fix requires appropriate verification.
+
+### Performance Report
+
+Include:
+
+- Important database improvements.
+- API response behavior.
+- Relevant performance findings.
+- Remaining bottlenecks.
+
+### Operational Readiness
+
+Include:
+
+- Backup status.
+- Monitoring status.
+- Deployment status.
+- Dependency audit status.
+- Recovery readiness.
+
+Never invent scan results, test results, backup configurations, or security certifications.
+
+# 28. FINAL PRIORITY ORDER
+
+Execute implementation in this order:
+
+### Phase 1 — Critical Security
+- Exposed secret audit.
+- Authentication security.
+- API authorization.
+- RLS verification.
+- Storage security.
+- Admin authorization.
+
+### Phase 2 — Abuse Prevention
+- Rate limiting.
+- Usage enforcement.
+- Input validation.
+- File validation.
+- AI tool isolation.
+- Prompt injection protections.
+
+### Phase 3 — Reliability
+- Error handling.
+- Database optimization.
+- Request cancellation.
+- Logging.
+- Monitoring.
+- Provider failure handling.
+
+### Phase 4 — Production Hardening
+- HTTP security headers.
+- Dependency audit.
+- Backup verification.
+- Recovery documentation.
+- Deployment configuration.
+- Security regression testing.
+
+Do not postpone critical vulnerabilities merely to finish lower-priority optimizations.
+
+# 29. FINAL PRESERVATION REQUIREMENTS
+
+These requirements are mandatory:
+
+1. Keep the application named GuruAI.
+2. Maintain HarshGuruJi branding.
+3. Continue using the existing project.
+4. Preserve existing user accounts.
+5. Preserve existing Supabase configuration.
+6. Preserve all existing conversation records.
+7. Preserve existing AI APIs.
+8. Preserve existing AI model configuration.
+9. Preserve existing image-generation integration.
+10. Preserve existing message limits.
+11. Preserve existing authentication functionality.
+12. Preserve the Prompt 1–8 implementations.
+13. Never expose secret credentials.
+14. Never disable security controls to make features work.
+15. Never delete production data unnecessarily.
+16. Never report unverified security improvements as complete.
+
+# FINAL EXPECTATION
+
+Transform GuruAI into a hardened, reliable, maintainable, and production-ready AI platform.
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+The completed application must have properly implemented authentication security, database authorization, API protection, safe file handling, reliable AI integrations, efficient backend operations, accurate usage enforcement, monitoring, and recovery procedures.
+
+Prioritize actual verified security improvements over cosmetic security features.
+
+Do not merely produce a security report. Inspect the code, fix confirmed issues, run appropriate tests, and document anything that remains unresolved.
+
+This is Prompt 9 of the 10-part GuruAI development series.
+
+Keep the application fully functional and ready for the final stage:
+
+**Prompt 10 — Complete End-to-End Testing, Final Bug Fixing, Production Deployment and GuruAI Launch.**

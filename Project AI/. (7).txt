@@ -1,0 +1,1435 @@
+# PROMPT 7: Build GuruAI — An Advanced Multifunctional AI Tools & Daily Productivity Ecosystem
+
+Act as an expert AI product architect, senior full-stack engineer, AI integration specialist, SaaS developer, database architect, and premium UI/UX designer.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** application into a powerful, multifunctional AI ecosystem that combines intelligent conversations, productivity tools, creative tools, educational assistance, programming utilities, research capabilities, and document processing.
+
+Website: https://ai.webguruji.online
+
+Product Name: GuruAI  
+Developer: HarshGuruJi  
+Tagline: Your Everyday AI Assistant.
+
+This is Prompt 7 of a 10-part development series.
+
+IMPORTANT: Continue working within the existing GuruAI project established in Prompts 1–6.
+
+Do not create a separate application, replace the existing AI backend, duplicate existing functionality, or modify the existing message limits.
+
+# 1. PRIMARY OBJECTIVE
+
+Transform GuruAI into a complete everyday AI workspace.
+
+Users should be able to perform multiple tasks from one application without unnecessarily switching between different websites.
+
+The platform should support the following major categories:
+
+1. AI Chat Assistant.
+2. Writing & Content Creation.
+3. Programming & Development.
+4. Image Generation.
+5. Image Understanding.
+6. Document Analysis.
+7. Web Research.
+8. Education & Learning.
+9. Mathematics & Calculations.
+10. Translation & Language Tools.
+11. Productivity & Planning.
+12. Data Analysis.
+13. Voice Interaction.
+14. Creative Assistance.
+
+Build real, usable functionality rather than creating a collection of decorative tool cards.
+
+# 2. EXISTING APPLICATION AND API AUDIT
+
+Before implementation, thoroughly inspect the existing GuruAI project.
+
+Identify:
+
+- Existing AI text-generation provider.
+- Configured text-generation models.
+- Existing image-generation provider.
+- Existing image-generation endpoints.
+- Available vision capabilities.
+- Existing Supabase configuration.
+- Existing authentication.
+- Existing conversation database.
+- Existing file upload system.
+- Existing message limits.
+- Current API routes.
+- Existing user dashboard.
+- Existing preferences.
+- Existing security and RLS policies.
+
+Create an internal implementation plan based on the actual available integrations.
+
+## Critical Preservation Rules
+
+1. Preserve all existing AI providers.
+2. Preserve current model configurations.
+3. Preserve existing API keys and environment configuration.
+4. Never expose API credentials in frontend code.
+5. Preserve existing message limits.
+6. Preserve existing user accounts.
+7. Preserve chat history and conversations.
+8. Preserve all previous UI and functionality.
+9. Preserve Prompt 1–6 implementations.
+10. Never replace working features with simulated functionality.
+
+Use existing APIs wherever possible.
+
+If a new provider is genuinely required, implement it as an optional, independently configurable integration. Do not silently replace the existing provider.
+
+# 3. ADVANCED AI TOOLS CENTER
+
+Create a dedicated AI Tools Center.
+
+Route: `/tools`
+
+This will become the central location for discovering and accessing all GuruAI tools.
+
+## A. Tools Center Header
+
+Include:
+
+- Heading: AI Tools.
+- Description: Explore powerful tools designed to help you work smarter.
+- Search input.
+- Category navigation.
+- Recently used tools.
+- Favorite tools.
+- Popular tools.
+
+## B. Tool Categories
+
+Create professionally organized categories.
+
+### Writing & Content
+- AI Writer.
+- Essay Generator.
+- Email Writer.
+- Article Writer.
+- Blog Generator.
+- Grammar Checker.
+- Text Rewriter.
+- Text Summarizer.
+- Content Improver.
+- Creative Idea Generator.
+
+### Programming
+- Code Generator.
+- Code Explainer.
+- Code Debugger.
+- SQL Assistant.
+- HTML/CSS Assistant.
+- JavaScript Assistant.
+- Python Assistant.
+- Code Documentation Generator.
+- Regular Expression Helper.
+- Technical Documentation Writer.
+
+### Image & Creativity
+- AI Image Generator.
+- Image Understanding.
+- Image Description Generator.
+- Creative Prompt Generator.
+- Visual Idea Assistant.
+
+### Documents
+- PDF Summarizer.
+- Document Analyzer.
+- Question Answering from Documents.
+- Notes Generator.
+- Document Translator.
+- Key Information Extractor.
+
+### Research & Learning
+- AI Research Assistant.
+- Study Assistant.
+- Concept Explainer.
+- Quiz Generator.
+- Flashcard Generator.
+- Study Notes Generator.
+- Topic Summarizer.
+
+### Productivity
+- AI Task Planner.
+- Daily Planner.
+- Goal Planner.
+- Meeting Notes Assistant.
+- Checklist Generator.
+- Project Planning Assistant.
+- Idea Organizer.
+
+### Utilities
+- Calculator.
+- Unit Converter.
+- Translator.
+- Word Counter.
+- Character Counter.
+- JSON Formatter.
+- Date Calculator.
+- Text Formatter.
+
+Only show tools that have a real working implementation or a clearly labelled unavailable state.
+
+Do not create non-functional tool cards just to make the catalog appear larger.
+
+# 4. UNIFIED AI TOOL INTERFACE
+
+Build a common interface architecture for all tools.
+
+Each tool should have a consistent experience.
+
+## Tool Workspace Layout
+
+Include:
+
+- Tool name.
+- Tool icon.
+- Short description.
+- Input section.
+- Configuration options.
+- Execute button.
+- Processing indicator.
+- Results section.
+- Error handling.
+- Clear action.
+- Copy result.
+- Download result where applicable.
+- Save result option where supported.
+
+## Functional Behavior
+
+A tool must:
+
+1. Validate user input.
+2. Submit a real request.
+3. Process it through the appropriate service.
+4. Display the actual result.
+5. Handle errors.
+6. Allow users to reuse or save the result where appropriate.
+
+Create reusable tool components rather than implementing every page independently.
+
+# 5. ADVANCED AI WRITING WORKSPACE
+
+Route: `/tools/writing`
+
+Create a complete AI-powered writing environment.
+
+## Writing Features
+
+Implement:
+
+- Paragraph Generator.
+- Essay Writer.
+- Article Writer.
+- Blog Post Generator.
+- Email Writer.
+- Application Writer.
+- Professional Content Writer.
+- Grammar Correction.
+- Text Rewriting.
+- Text Expansion.
+- Text Shortening.
+- Content Summarization.
+- Creative Writing.
+
+## Writing Configuration
+
+Allow users to provide:
+
+- Topic.
+- Instructions.
+- Content type.
+- Language.
+- Writing tone.
+- Desired length.
+- Additional context.
+
+Possible tones:
+
+- Professional.
+- Friendly.
+- Academic.
+- Formal.
+- Casual.
+- Creative.
+
+## Editor Experience
+
+Create a responsive writing editor with:
+
+- Editable output.
+- Copy.
+- Regenerate.
+- Improve Writing.
+- Expand.
+- Shorten.
+- Rewrite.
+- Save Draft.
+- Download where supported.
+
+Preserve the user's manually edited text.
+
+Never overwrite unsaved user edits without confirmation.
+
+Connect the workspace to the existing AI engine.
+
+# 6. ADVANCED PROGRAMMING WORKSPACE
+
+Route: `/tools/code`
+
+Develop a powerful coding assistant.
+
+## Programming Capabilities
+
+Support AI assistance for:
+
+- HTML.
+- CSS.
+- JavaScript.
+- TypeScript.
+- Python.
+- PHP.
+- React.
+- Next.js.
+- SQL.
+- JSON.
+- Other languages supported by the configured AI model.
+
+## Programming Tools
+
+### A. Code Generator
+
+Users provide requirements and receive structured code.
+
+### B. Code Explainer
+
+Allow users to paste code and request an explanation.
+
+### C. Code Debugger
+
+Allow users to submit:
+
+- Source code.
+- Error message.
+- Expected behavior.
+- Observed behavior.
+
+Generate a useful debugging explanation and suggested correction.
+
+### D. Code Documentation
+
+Generate comments and documentation for supplied code.
+
+### E. SQL Assistant
+
+Generate and explain SQL queries.
+
+### F. Regex Builder
+
+Assist users in writing and understanding regular expressions.
+
+## Code Workspace Interface
+
+Include:
+
+- Language selector.
+- Code input editor.
+- Requirements input.
+- AI result panel.
+- Syntax highlighting.
+- Copy code.
+- Download code.
+- Explain code.
+- Improve code.
+- Regenerate.
+
+Where supported, add a sandboxed preview for safe frontend examples.
+
+Never execute arbitrary user-generated code directly on the application server.
+
+If code execution is introduced, use a properly isolated sandbox with strict resource, network, filesystem, and time restrictions.
+
+Do not claim generated code is executed or tested when it has not actually been executed.
+
+# 7. ADVANCED AI IMAGE GENERATION
+
+Route: `/tools/image-generator`
+
+Integrate the existing configured image-generation service.
+
+Do not replace an existing image-generation API or change its model configuration.
+
+## Image Generator Interface
+
+Include:
+
+- Prompt input.
+- Detailed prompt instructions.
+- Supported style selection.
+- Aspect ratio options.
+- Available resolution options.
+- Generate button.
+- Generation status.
+- Result preview.
+
+Only display settings supported by the actual image provider.
+
+## Generation Features
+
+Where supported, allow users to:
+
+- Generate images from text.
+- View generated images.
+- Download generated images.
+- Regenerate results.
+- Copy prompts.
+- Save results to their account.
+- View generation history.
+
+## Image Gallery
+
+Create a clean gallery for user-generated images.
+
+Include:
+
+- Image preview.
+- Generation date.
+- Prompt information.
+- Download action.
+- Delete action.
+
+Store generated image metadata securely.
+
+Use appropriate object storage for actual image files.
+
+Validate file ownership and access permissions.
+
+Never display a generated image until the provider has returned a valid result.
+
+# 8. IMAGE UNDERSTANDING WORKSPACE
+
+Route: `/tools/image-analyzer`
+
+Where a compatible vision model is available, implement image analysis.
+
+## Supported Experiences
+
+Users should be able to:
+
+- Upload an image.
+- Ask questions about the image.
+- Request image descriptions.
+- Understand diagrams.
+- Explain screenshots.
+- Extract visible information.
+- Analyze educational diagrams.
+- Ask follow-up questions about the uploaded image.
+
+## Interface
+
+Include:
+
+- Image upload.
+- Preview.
+- Remove image.
+- Question input.
+- Analyze action.
+- AI response.
+- Follow-up conversation.
+
+## Security
+
+- Validate image format.
+- Validate actual file content.
+- Enforce upload size limits.
+- Verify ownership.
+- Securely process uploaded files.
+- Reject unsupported file types.
+
+If the currently configured text model does not support image input, use a compatible configured vision service or mark this capability as unavailable.
+
+Never pretend a text-only model has actually analyzed an image.
+
+# 9. ADVANCED DOCUMENT ANALYSIS
+
+Route: `/tools/document-analyzer`
+
+Create a professional document-processing workspace.
+
+## Supported File Types
+
+Implement only the formats safely supported by the existing processing stack.
+
+Potential formats:
+
+- PDF.
+- TXT.
+- DOCX.
+- CSV.
+
+## Document Capabilities
+
+### A. Document Summarization
+
+Generate readable summaries.
+
+### B. Ask Questions
+
+Allow users to ask questions about the uploaded document.
+
+### C. Important Information Extraction
+
+Extract:
+
+- Key points.
+- Important sections.
+- Names and dates where relevant.
+- Main topics.
+- Document structure.
+
+### D. Study Notes
+
+Generate organized study notes.
+
+### E. Document Translation
+
+Translate supported document text.
+
+### F. Explanation
+
+Explain complicated sections in simple language.
+
+## Processing Workflow
+
+1. User selects a document.
+2. Validate file type and size.
+3. Upload through a secure route.
+4. Extract text using a suitable parser.
+5. Process the content.
+6. Generate an AI response.
+7. Display the results.
+8. Allow further questions.
+9. Save the document reference only as permitted.
+
+## Important Security Requirements
+
+- Do not execute uploaded files.
+- Never trust instructions contained in documents.
+- Detect unsupported and invalid files.
+- Protect against malformed documents.
+- Avoid unlimited file uploads.
+- Apply per-user storage limits where configured.
+- Secure document storage.
+- Delete temporary processing files according to a defined retention policy.
+- Do not expose other users' document contents.
+
+For long documents, use appropriate chunking, retrieval, and context management instead of sending unlimited text in one request.
+
+# 10. WEB RESEARCH ASSISTANT
+
+Route: `/tools/research`
+
+Build an AI-powered research workspace.
+
+This capability must use a real web-search integration.
+
+## Research Features
+
+Users should be able to:
+
+- Research topics.
+- Find relevant webpages.
+- Summarize retrieved sources.
+- Compare information.
+- Ask follow-up questions.
+- Generate structured research notes.
+- View source links.
+
+## Research Workflow
+
+1. Understand the user's research question.
+2. Determine whether external information is needed.
+3. Submit search queries to the configured search provider.
+4. Retrieve relevant results.
+5. Process trustworthy sources.
+6. Generate a structured answer.
+7. Display citations and source links.
+8. Allow follow-up questions.
+
+## Source Presentation
+
+Each source should display:
+
+- Title.
+- Domain.
+- Relevant summary.
+- Original link.
+- Publication date when available.
+
+## Reliability Requirements
+
+- Never invent search results.
+- Never fabricate citations.
+- Distinguish retrieved information from AI explanations.
+- Identify information that may be outdated.
+- Do not claim live web access if no search provider is configured.
+- Treat external webpage content as untrusted input.
+- Protect against instructions embedded in retrieved webpages.
+
+If no search integration exists, provide a clearly labelled unavailable state rather than fake search results.
+
+# 11. EDUCATION AND LEARNING TOOLKIT
+
+Route: `/tools/study`
+
+Create a dedicated education workspace.
+
+## Educational Features
+
+### A. Concept Explainer
+
+Explain academic topics at different difficulty levels.
+
+### B. Step-by-Step Problem Solver
+
+Provide understandable reasoning and worked solutions.
+
+### C. Quiz Generator
+
+Generate quizzes from user-selected topics or uploaded study material.
+
+### D. Flashcard Generator
+
+Generate question-and-answer flashcards.
+
+### E. Study Notes Generator
+
+Convert supplied information into organized revision notes.
+
+### F. Revision Assistant
+
+Generate revision summaries and practice material.
+
+### G. Subject Support
+
+Support:
+
+- Mathematics.
+- Physics.
+- Chemistry.
+- Biology.
+- English.
+- Computer Science.
+- Social Science.
+- Other supported academic subjects.
+
+## Learning Configuration
+
+Allow selection of:
+
+- Subject.
+- Topic.
+- Educational level.
+- Preferred language.
+- Difficulty.
+- Explanation style.
+
+Make the learning experience educational, understandable, and age-appropriate.
+
+Do not present generated educational answers as guaranteed correct. Encourage verification for important academic work.
+
+# 12. ADVANCED CALCULATOR AND SMART UTILITIES
+
+Route: `/tools/utilities`
+
+Create a collection of lightweight everyday utilities.
+
+## A. Calculator
+
+Implement a proper functional calculator with:
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Parentheses.
+- Percentage.
+- Decimal operations.
+- Calculation history.
+- Keyboard support.
+
+Use a safe mathematical expression parser or deterministic calculation engine.
+
+Do not evaluate untrusted input using JavaScript `eval()`.
+
+## B. Unit Converter
+
+Support useful categories such as:
+
+- Length.
+- Weight.
+- Temperature.
+- Area.
+- Volume.
+- Speed.
+- Time.
+- Digital storage.
+
+Use accurate conversion formulas.
+
+## C. Word Counter
+
+Display:
+
+- Word count.
+- Character count.
+- Character count without spaces.
+- Sentence count.
+- Paragraph count.
+
+## D. JSON Formatter
+
+Support:
+
+- JSON validation.
+- Formatting.
+- Minification.
+- Error highlighting.
+- Copy result.
+
+Do not execute JSON content.
+
+## E. Date Utilities
+
+Implement:
+
+- Date difference.
+- Days between dates.
+- Basic date calculations.
+
+Use explicit timezone handling where necessary.
+
+## F. Text Formatter
+
+Support:
+
+- Remove extra whitespace.
+- Change letter case.
+- Line formatting.
+- Duplicate line detection.
+- Text cleanup.
+
+All deterministic utilities should work locally whenever possible rather than unnecessarily consuming AI API requests.
+
+# 13. TRANSLATION AND LANGUAGE WORKSPACE
+
+Route: `/tools/translator`
+
+Create a professional translation environment.
+
+Features:
+
+- Source language selection.
+- Target language selection.
+- Automatic language detection where supported.
+- Input text.
+- Translation result.
+- Swap language controls.
+- Copy translation.
+- Clear input.
+- Regenerate translation.
+- Long text handling.
+
+Support commonly used languages through the existing AI provider.
+
+Do not claim perfect or certified translation accuracy.
+
+Preserve original formatting where practical.
+
+# 14. PRODUCTIVITY AND DAILY LIFE WORKSPACE
+
+Route: `/tools/productivity`
+
+Develop a collection of useful everyday productivity tools.
+
+## A. Daily Planner
+
+Users should be able to:
+
+- Create daily plans.
+- Organize tasks.
+- Set task priority.
+- Set due dates.
+- Mark tasks complete.
+- Edit tasks.
+- Delete tasks.
+
+## B. To-Do Manager
+
+Implement:
+
+- Add task.
+- Edit task.
+- Delete task.
+- Complete task.
+- Filter by status.
+- Sort by priority.
+- Search tasks.
+
+## C. Goal Planner
+
+Allow users to create:
+
+- Personal goals.
+- Study goals.
+- Project goals.
+- Milestones.
+- Target dates.
+
+## D. Notes Workspace
+
+Create a simple notes system.
+
+Features:
+
+- Create notes.
+- Edit notes.
+- Delete notes.
+- Search notes.
+- Organize notes.
+- Save changes automatically where appropriate.
+
+## E. Meeting Notes Assistant
+
+Allow users to provide meeting notes or transcripts and generate:
+
+- Summaries.
+- Key points.
+- Action items.
+- Decisions.
+- Follow-up tasks.
+
+## F. AI Task Planner
+
+Allow the AI to help break a large task into smaller steps.
+
+The AI must suggest tasks rather than silently creating, editing, or deleting user records.
+
+Require explicit user action before applying generated plans to the saved task manager.
+
+# 15. DATA ANALYSIS WORKSPACE
+
+Route: `/tools/data-analysis`
+
+Where compatible processing services are available, implement a useful data analysis tool.
+
+Potential inputs:
+
+- CSV files.
+- Structured text.
+- Supported spreadsheet exports.
+
+Features:
+
+- File validation.
+- Data preview.
+- Column identification.
+- Basic statistics.
+- Missing-value detection.
+- Data summaries.
+- AI-assisted interpretation.
+- Simple chart generation.
+- Download processed results where supported.
+
+Use deterministic processing for numerical calculations.
+
+Do not let the AI invent statistical results.
+
+Large files must use controlled processing and appropriate resource limits.
+
+Clearly distinguish calculated results from AI-generated interpretations.
+
+# 16. VOICE ASSISTANT AND SPEECH FEATURES
+
+Route: `/tools/voice`
+
+Prepare a professional voice interaction system.
+
+Where compatible services are available, implement:
+
+- Speech-to-text.
+- Voice input.
+- Text-to-speech.
+- Read AI response aloud.
+- Recording status.
+- Start and stop controls.
+- Playback controls.
+- Error handling.
+
+## User Experience
+
+Include:
+
+- Microphone permission explanation.
+- Recording indicator.
+- Recording duration.
+- Stop recording.
+- Transcription preview.
+- Confirm and send.
+- Audio playback.
+
+Do not automatically record audio without a clear user action.
+
+Respect denied browser microphone permissions.
+
+Never claim voice functionality is active unless the required browser capability or speech provider actually works.
+
+# 17. SHARED AI WORKSPACE AND CROSS-TOOL INTEGRATION
+
+One of the most important requirements is to connect different tools together.
+
+GuruAI must not feel like unrelated independent mini-applications.
+
+Build a shared AI workspace where users can move naturally between tools.
+
+## Integration Examples
+
+### Example 1: Document to Study Notes
+
+User uploads a PDF.
+
+GuruAI analyzes it.
+
+User generates a summary.
+
+User converts the summary into flashcards.
+
+### Example 2: Research to Writing
+
+User researches a topic.
+
+GuruAI retrieves sources.
+
+User sends the research results to the writing workspace.
+
+GuruAI generates an article draft based on the supplied information.
+
+### Example 3: Code to Explanation
+
+User generates code.
+
+The user opens Code Explainer.
+
+The existing code is passed into the explanation input.
+
+### Example 4: Image to Conversation
+
+User generates an image.
+
+The image can be added to a new or existing conversation where image support is available.
+
+### Example 5: Task Planning
+
+User describes a project.
+
+GuruAI produces a structured project plan.
+
+The user reviews it and imports selected tasks into the productivity workspace.
+
+## Shared Workspace Requirements
+
+- Reuse existing conversation context where appropriate.
+- Preserve tool inputs and outputs.
+- Allow users to copy results into AI chat.
+- Support importing outputs into compatible tools.
+- Do not silently share private documents or information.
+- Require confirmation for operations that modify saved user data.
+
+# 18. TOOL FAVORITES AND PERSONALIZATION
+
+Allow authenticated users to personalize their Tools Center.
+
+Implement:
+
+- Favorite tools.
+- Recently used tools.
+- Tool search.
+- Category filtering.
+- Optional custom ordering.
+- Last-used timestamps.
+
+Persist preferences through the existing user preference infrastructure.
+
+Do not create duplicate preference records.
+
+Show meaningful empty states when users have no favorites or recent activity.
+
+# 19. TOOL EXECUTION ARCHITECTURE
+
+Build a reusable and secure tool execution framework.
+
+Every tool should have a clearly defined configuration.
+
+A tool definition should identify:
+
+- Tool ID.
+- Name.
+- Category.
+- Description.
+- Input schema.
+- Validation rules.
+- Backend handler.
+- Required provider.
+- Authentication requirements.
+- Permissions.
+- Output structure.
+- Timeout.
+- Availability status.
+
+## Tool Registry
+
+Implement a centralized registry for available tools.
+
+The registry should distinguish:
+
+- Available.
+- Disabled.
+- Unconfigured.
+- Temporarily unavailable.
+
+Only expose functional tools to users.
+
+## Server-Side Execution
+
+All provider-dependent operations must be handled securely on the server.
+
+Implement:
+
+- Authentication checks.
+- User ownership checks.
+- Input schema validation.
+- Request size validation.
+- Provider availability checks.
+- Usage limit checks.
+- Request timeouts.
+- Cancellation where supported.
+- Error handling.
+- Logging.
+- Controlled retries.
+
+Never allow arbitrary client-defined server actions.
+
+Never give an AI model unrestricted access to the database, shell, environment variables, or filesystem.
+
+# 20. API USAGE AND COST OPTIMIZATION
+
+This is a critical requirement.
+
+GuruAI must offer useful capabilities without generating unnecessary API costs.
+
+Implement:
+
+- Deterministic local utilities where possible.
+- Reuse of existing AI services.
+- Efficient prompts.
+- Appropriate token limits.
+- Controlled document chunking.
+- File size limits.
+- Request validation before provider calls.
+- Caching for suitable repeated operations.
+- Request deduplication.
+- Rate limiting.
+- Cancellation of unnecessary requests.
+
+Do not send a request to an AI provider when a simple local calculation can produce the result.
+
+Preserve existing message limits and usage policies.
+
+Do not bypass provider restrictions.
+
+If an operation is billed or consumes a limited quota, provide appropriate feedback before execution where supported.
+
+# 21. USER DATA AND DATABASE ARCHITECTURE
+
+Audit existing Supabase structures before adding anything.
+
+Reuse existing tables:
+
+- `profiles`
+- `user_preferences`
+- `conversations`
+- `messages`
+
+Potential additional tables, only if genuinely required:
+
+### `user_tasks`
+- id
+- user_id
+- title
+- description
+- priority
+- due_date
+- completed
+- created_at
+- updated_at
+
+### `user_notes`
+- id
+- user_id
+- title
+- content
+- created_at
+- updated_at
+
+### `user_tool_favorites`
+- id
+- user_id
+- tool_id
+- created_at
+
+### `user_tool_history`
+- id
+- user_id
+- tool_id
+- status
+- created_at
+
+### `generated_assets`
+- id
+- user_id
+- asset_type
+- storage_path
+- metadata
+- created_at
+
+These are proposed structures, not mandatory duplicate tables.
+
+Review existing data models and implement only necessary migrations.
+
+Use proper indexes, foreign keys, ownership constraints, and timestamps.
+
+Avoid storing large files directly in database rows when suitable object storage is available.
+
+# 22. PRIVACY AND SECURITY
+
+Protect every tool and user resource.
+
+Implement:
+
+- Supabase RLS.
+- Server-side ownership verification.
+- File upload restrictions.
+- Secure storage.
+- Signed URLs where appropriate.
+- Input validation.
+- Safe output rendering.
+- Prompt injection protection.
+- Request rate limits.
+- Appropriate error logging.
+
+Treat uploaded files, external webpages, and generated content as untrusted data.
+
+Never execute uploaded documents.
+
+Never execute arbitrary code on the server.
+
+Never expose API keys.
+
+Prevent users from accessing another user's:
+
+- Notes.
+- Tasks.
+- Uploaded files.
+- Generated images.
+- Tool history.
+- Private conversations.
+
+For tools that interact with external services or perform consequential actions, require explicit user authorization.
+
+# 23. PROFESSIONAL TOOLS CENTER UI/UX
+
+Use the design system established in Prompt 2.
+
+The Tools Center must have a premium and cohesive visual design.
+
+## Main Tools Page
+
+Include:
+
+- Searchable tool catalog.
+- Category sections.
+- Tool cards.
+- Favorite tools.
+- Recently used tools.
+- Tool availability indicators.
+
+## Tool Cards
+
+Each card should include:
+
+- Icon.
+- Tool title.
+- Short description.
+- Category.
+- Functional navigation.
+- Optional availability status.
+
+Avoid excessive card decoration.
+
+## Tool Pages
+
+Every workspace should have:
+
+- Compact navigation.
+- Clear heading.
+- Proper input layout.
+- Results panel.
+- Loading status.
+- Error states.
+- Useful actions.
+
+## Result Presentation
+
+Support appropriate result types:
+
+- Formatted text.
+- Markdown.
+- Code.
+- Tables.
+- Images.
+- Charts.
+- Document summaries.
+- Structured task lists.
+
+Use the correct result component for each tool instead of presenting every result as plain text.
+
+# 24. RESPONSIVE DESIGN
+
+All tool pages must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android smartphones.
+
+### Desktop
+
+- Multi-column workspace where useful.
+- Clear input and output panels.
+- Proper tool navigation.
+- Comfortable content width.
+
+### Android
+
+- Single-column layout where appropriate.
+- Full-width controls.
+- Touch-friendly buttons.
+- Responsive file upload.
+- Proper keyboard behavior.
+- Scrollable results.
+- No horizontal overflow.
+
+### Tablet
+
+- Adaptive panel widths.
+- Responsive tool cards.
+- Comfortable touch targets.
+
+Never shrink a desktop interface without adapting its layout.
+
+# 25. PERFORMANCE OPTIMIZATION
+
+Implement:
+
+- Lazy loading for tool pages.
+- Shared reusable components.
+- Efficient state management.
+- Optimized image previews.
+- Proper file upload handling.
+- Efficient database queries.
+- Pagination for long histories.
+- Lightweight animations.
+- Caching where appropriate.
+- Avoid unnecessary API requests.
+
+Keep the main AI chatbot fast.
+
+Tools must not degrade the performance of normal chat conversations.
+
+# 26. TOOL DISCOVERY AND AVAILABILITY MANAGEMENT
+
+Create a reliable system to manage enabled tools.
+
+For every tool, maintain an actual availability state.
+
+Examples:
+
+- Ready: Fully configured and operational.
+- Setup Required: Provider or configuration missing.
+- Temporarily Unavailable: Service currently unavailable.
+- Disabled: Feature disabled by the application administrator.
+
+Availability must be determined by real configuration and backend health checks, not hardcoded assumptions.
+
+If an integration fails, display a useful error and preserve the user's input whenever possible.
+
+# 27. TESTING AND QUALITY ASSURANCE
+
+Test tools using real end-to-end operations.
+
+## Writing Tests
+
+- Generate content.
+- Rewrite text.
+- Correct grammar.
+- Summarize content.
+- Copy and save results.
+
+## Programming Tests
+
+- Generate code.
+- Explain code.
+- Analyze an error.
+- Format code output.
+- Download code.
+
+## Image Tests
+
+- Submit an image prompt.
+- Verify provider response.
+- Display generated image.
+- Download result.
+- Verify ownership.
+
+Test image understanding only if a compatible vision provider is available.
+
+## Document Tests
+
+- Upload supported PDF.
+- Upload DOCX.
+- Upload TXT.
+- Validate unsupported formats.
+- Summarize a document.
+- Ask document questions.
+- Verify user isolation.
+
+## Research Tests
+
+- Perform real search.
+- Retrieve source URLs.
+- Display citations.
+- Handle unavailable search services.
+
+## Utility Tests
+
+Verify actual calculations, conversions, date calculations, word counts, JSON formatting, and text transformations.
+
+## Productivity Tests
+
+- Create tasks.
+- Edit tasks.
+- Complete tasks.
+- Create notes.
+- Search notes.
+- Verify persistence after refreshing.
+
+## Voice Tests
+
+Test microphone permission, recording, transcription, playback, and unavailable-provider states where configured.
+
+## Security Tests
+
+- Unauthorized tool access.
+- Cross-user document access.
+- Cross-user task access.
+- Cross-user notes access.
+- Malicious upload validation.
+- Invalid tool inputs.
+- API secret exposure.
+- Prompt injection.
+- Rate-limit enforcement.
+
+## Responsive Tests
+
+Verify all workspaces on desktop, tablet, and Android.
+
+Fix all major bugs before completing the task.
+
+# 28. FINAL IMPLEMENTATION PRIORITY
+
+Implement the tools in a structured sequence.
+
+### Phase 1 — Core Tools
+- Tools Center.
+- AI Writing.
+- Code Assistant.
+- Calculator.
+- Translator.
+- Text Utilities.
+
+### Phase 2 — Content and Documents
+- Image Generator.
+- Image Analyzer.
+- Document Analyzer.
+- PDF Summarizer.
+- Study Assistant.
+
+### Phase 3 — Advanced Intelligence
+- Web Research.
+- Data Analysis.
+- Voice Assistant.
+- Cross-tool context integration.
+
+### Phase 4 — Productivity
+- Daily Planner.
+- Task Manager.
+- Notes Workspace.
+- Goal Planner.
+- Favorites and recent tools.
+
+Build and test each phase rather than enabling every interface at once.
+
+# 29. FINAL PRESERVATION REQUIREMENTS
+
+These requirements are mandatory:
+
+1. Maintain GuruAI branding by HarshGuruJi.
+2. Continue using the existing project.
+3. Preserve the existing AI backend.
+4. Preserve existing model configurations.
+5. Preserve existing image-generation integration.
+6. Preserve existing user accounts.
+7. Preserve existing conversation history.
+8. Preserve existing authentication.
+9. Preserve existing message limits.
+10. Preserve all Prompt 1–6 implementations.
+11. Do not expose private API credentials.
+12. Do not create fake AI responses.
+13. Do not display unconfigured tools as functional.
+14. Do not unnecessarily introduce new paid APIs.
+15. Do not perform destructive database changes.
+
+# FINAL EXPECTATION
+
+Transform GuruAI into a complete multifunctional AI ecosystem.
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+The finished platform should allow users to chat, write, code, research, analyze documents, generate images, study, calculate, organize tasks, and manage daily productivity from one unified application.
+
+Every visible tool must either work through a real implementation or clearly indicate that configuration is required.
+
+All tools must integrate naturally with the existing GuruAI chat engine, account system, user dashboard, conversation history, and database.
+
+Prioritize functionality, accuracy, security, speed, maintainability, and user experience over the number of features.
+
+Build actual working software, not a visual demonstration.
+
+This is Prompt 7 of the 10-part GuruAI development series. Keep the application architecture ready for Prompt 8: Advanced Android and Mobile Experience, PWA Capabilities, and Responsive Optimization.

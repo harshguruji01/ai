@@ -1,0 +1,689 @@
+# PROMPT 4: Build an Advanced Authentication, User Account and Identity Management System for GuruAI
+
+Act as a senior backend engineer, authentication architect, Supabase specialist, and application security expert.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** application with a complete, secure, production-ready authentication and user management system.
+
+Website: https://ai.webguruji.online
+
+This is Prompt 4 of a 10-part development series.
+
+IMPORTANT: Continue working inside the existing GuruAI project established in Prompts 1, 2, and 3. Do not create another project or replace the existing application architecture.
+
+# 1. PRIMARY OBJECTIVE
+
+Create a professional account management experience that allows users to:
+
+- Create an account.
+- Log in securely.
+- Verify their email address.
+- Recover forgotten passwords.
+- Reset passwords.
+- Manage their profile.
+- Update account information.
+- Manage active sessions.
+- Log out securely.
+- Delete their account.
+- Control privacy and account preferences.
+
+The authentication experience must be simple, responsive, reliable, and secure.
+
+# 2. EXISTING AUTHENTICATION AUDIT
+
+Before implementation, inspect the current project.
+
+Identify:
+
+- Existing Supabase project configuration.
+- Authentication providers.
+- Supabase Auth implementation.
+- Existing profiles table.
+- Existing user identifiers.
+- Existing login and signup pages.
+- Existing session handling.
+- Existing user-specific database records.
+- Existing redirect behavior.
+- Existing Row Level Security policies.
+
+Reuse the existing authentication infrastructure wherever possible.
+
+IMPORTANT PRESERVATION RULES:
+
+- Do not create a second Supabase project.
+- Do not replace existing Supabase credentials.
+- Do not recreate existing users.
+- Do not delete existing profiles.
+- Do not break existing login sessions unnecessarily.
+- Do not disconnect chat history from existing user IDs.
+- Do not change existing AI APIs or model configuration.
+
+Use migrations and backward-compatible changes when database modifications are required.
+
+# 3. COMPLETE AUTHENTICATION ROUTES
+
+Implement and properly connect the following pages:
+
+1. `/login`
+2. `/signup`
+3. `/forgot-password`
+4. `/reset-password`
+5. `/verify-email`
+6. `/auth/callback`
+7. `/profile`
+8. `/account`
+9. `/settings/security`
+
+All routes must have functional navigation, validation, loading states, and error handling.
+
+Do not leave incomplete authentication pages.
+
+# 4. USER REGISTRATION SYSTEM
+
+Create an advanced signup experience.
+
+### Signup Form
+
+Include:
+
+- Full Name.
+- Username.
+- Email Address.
+- Password.
+- Confirm Password.
+- Terms and Privacy acknowledgment.
+
+### Registration Requirements
+
+Implement:
+
+- Required-field validation.
+- Email format validation.
+- Username validation.
+- Username uniqueness checking.
+- Password strength feedback.
+- Password confirmation validation.
+- Duplicate account handling.
+- Secure signup requests.
+- Loading states.
+- Clear success and error messages.
+
+Do not allow malformed or invalid registration data.
+
+### Username Rules
+
+Create consistent username rules.
+
+For example:
+
+- Minimum and maximum length.
+- Allowed letters and numbers.
+- Optional underscores.
+- No duplicate usernames.
+- No whitespace.
+- Case-insensitive uniqueness.
+
+Validate username availability on the server or through a secure database operation.
+
+Never rely exclusively on frontend checks.
+
+### Successful Registration
+
+After registration:
+
+1. Create the Supabase Auth user.
+2. Create or initialize the user's profile.
+3. Send an email verification message when email verification is enabled.
+4. Show a clear confirmation screen.
+5. Guide the user to verify their email.
+6. Redirect to the appropriate application page after successful verification.
+
+Avoid duplicate profile creation during authentication callbacks.
+
+# 5. PROFESSIONAL LOGIN SYSTEM
+
+Create a clean and reliable login interface.
+
+### Login Form
+
+Include:
+
+- Email or username field, where supported.
+- Password field.
+- Show/hide password control.
+- Remember-session behavior where supported.
+- Forgot Password link.
+- Login button.
+- Signup navigation.
+
+### Login Functionality
+
+Support:
+
+- Supabase email/password authentication.
+- Google OAuth only if configured and enabled.
+- Secure session initialization.
+- Correct authentication errors.
+- Loading and submission states.
+- Proper redirects.
+- Persistent sessions.
+
+Allow username login only if a secure and reliable username-to-account lookup has been implemented.
+
+Do not expose private email addresses through public username lookup endpoints.
+
+### Login Error Handling
+
+Display useful messages for:
+
+- Invalid credentials.
+- Unverified email, when verification is required.
+- Network failure.
+- Too many requests.
+- Disabled accounts, if such a policy exists.
+- Expired authentication sessions.
+
+Do not reveal unnecessary details that could enable account enumeration.
+
+# 6. EMAIL VERIFICATION SYSTEM
+
+Implement an email verification workflow.
+
+Requirements:
+
+- Send verification emails through Supabase Auth.
+- Use the configured application email template.
+- Verify users through secure callback handling.
+- Support expired verification links.
+- Allow verification email resend.
+- Show verification status.
+- Handle already verified accounts.
+- Redirect verified users correctly.
+
+Create a branded verification experience.
+
+Suggested email design:
+
+- GuruAI logo.
+- Welcome heading.
+- Verification instructions.
+- Secure verification action.
+- Expiration information where supported.
+- Support information.
+
+Do not claim an account is verified until the authentication provider confirms it.
+
+# 7. FORGOT PASSWORD AND RESET PASSWORD
+
+Implement a complete password recovery workflow.
+
+### Forgot Password Page
+
+Include:
+
+- Registered email input.
+- Submit button.
+- Input validation.
+- Sending status.
+- Success feedback.
+
+Use Supabase's password recovery functionality.
+
+### Reset Password Page
+
+Include:
+
+- New password.
+- Confirm new password.
+- Password visibility controls.
+- Password strength feedback.
+- Validation.
+- Secure password update.
+- Success confirmation.
+
+Requirements:
+
+- Validate recovery tokens.
+- Handle expired links.
+- Reject invalid recovery sessions.
+- Avoid exposing recovery tokens.
+- Prevent password changes through unauthorized requests.
+
+After successful password recovery, guide the user to log in securely.
+
+# 8. USER PROFILE MANAGEMENT
+
+Create a complete account profile system.
+
+Route: `/profile`
+
+### Profile Information
+
+Display:
+
+- Profile picture.
+- Full Name.
+- Username.
+- Email Address.
+- Account creation date.
+- Email verification status.
+- Account identifier where appropriate.
+
+### Profile Editing
+
+Allow users to:
+
+- Update full name.
+- Update username.
+- Change profile picture.
+- Edit supported profile information.
+
+### Profile Picture
+
+Implement:
+
+- Image selection.
+- Image preview.
+- Upload progress.
+- File type validation.
+- File size validation.
+- Safe image storage.
+- Replace existing image.
+- Remove uploaded image.
+
+Use an appropriate private or public Supabase Storage configuration based on the intended visibility.
+
+Validate permissions and ownership for all image operations.
+
+Never allow one user to overwrite another user's profile image.
+
+# 9. USERNAME AND ACCOUNT IDENTITY SYSTEM
+
+Build a consistent user identity architecture.
+
+Every account should have:
+
+- Unique internal user ID.
+- Unique username.
+- Display name.
+- Email address.
+- Profile image.
+- Created timestamp.
+- Updated timestamp.
+
+Use the Supabase Auth user ID as the primary identity reference.
+
+Requirements:
+
+- Usernames must be unique.
+- Usernames must be validated server-side.
+- Account identifiers must remain stable.
+- Users must not impersonate other accounts.
+- Profile updates must be ownership-protected.
+
+Do not use usernames as security credentials or authorization identifiers.
+
+# 10. USER ACCOUNT SETTINGS
+
+Route: `/account`
+
+Create a complete account management dashboard.
+
+Include the following sections:
+
+### A. Account Information
+
+- Personal information.
+- Username.
+- Email address.
+- Verification status.
+- Account creation information.
+
+### B. Password and Security
+
+- Change password.
+- Password recovery.
+- Security settings.
+- Active session management where supported.
+
+### C. Privacy Controls
+
+- Review stored profile information.
+- Manage saved preferences.
+- Request account data export where implemented.
+- Delete account.
+
+### D. Account Actions
+
+- Sign out.
+- Sign out from all other sessions where supported.
+- Delete account.
+
+All destructive operations must require explicit confirmation.
+
+# 11. SESSION MANAGEMENT
+
+Develop secure and reliable session handling.
+
+Requirements:
+
+- Use Supabase Auth session management.
+- Handle access-token expiration.
+- Refresh sessions using supported Supabase mechanisms.
+- Handle expired refresh tokens.
+- Protect authenticated routes.
+- Redirect unauthenticated users appropriately.
+- Avoid redirect loops.
+- Restore valid sessions after page refresh.
+
+### Session Controls
+
+Where supported by the authentication provider, implement:
+
+- Current-session information.
+- Sign out from current device.
+- Sign out from other sessions.
+- Revoke sessions.
+- Session expiration handling.
+
+Never store authentication tokens in unsafe browser-accessible storage manually.
+
+Use the recommended Supabase SSR and client-side session patterns for the existing Next.js architecture.
+
+# 12. ROUTE PROTECTION AND AUTHORIZATION
+
+Create a centralized authentication and authorization layer.
+
+### Public Routes
+
+Examples:
+
+- Login.
+- Signup.
+- Password recovery.
+- Help.
+- FAQ.
+- Privacy.
+- Terms.
+
+### Authenticated Routes
+
+Examples:
+
+- User profile.
+- Personal account settings.
+- Private chat history.
+- Saved conversations.
+- Private dashboard features.
+
+### Protection Requirements
+
+- Verify authentication server-side where applicable.
+- Protect private API endpoints.
+- Validate ownership of records.
+- Prevent unauthorized database operations.
+- Use middleware or the appropriate framework-level protection.
+- Preserve intended redirect destinations safely.
+
+Never trust frontend authentication state as the only authorization mechanism.
+
+# 13. DATABASE ARCHITECTURE
+
+Review existing tables and reuse them.
+
+Maintain a consistent relationship with Supabase Auth.
+
+A typical profile structure may include:
+
+`profiles`
+
+- id
+- username
+- full_name
+- avatar_url
+- created_at
+- updated_at
+
+The profile ID must correspond to the authenticated user's ID.
+
+If additional account metadata is needed, introduce only the required fields or tables.
+
+### Database Requirements
+
+- Unique username constraint.
+- Foreign keys.
+- Appropriate indexes.
+- Timestamps.
+- Input validation.
+- Referential integrity.
+- Safe database migrations.
+
+Do not duplicate authentication passwords or sensitive tokens in application tables.
+
+# 14. SUPABASE ROW LEVEL SECURITY
+
+Create or audit RLS policies.
+
+Enforce:
+
+### Profile Policies
+
+- Users may read the profile information permitted by the privacy design.
+- Users may update only their own profile.
+- Users cannot modify protected identity fields improperly.
+- Unauthorized profile writes must be rejected.
+
+### Storage Policies
+
+- Users can upload files only to authorized locations.
+- Users cannot modify other users' private assets.
+- File permissions follow the intended visibility rules.
+
+### Private Data Policies
+
+- Users can access only their own private conversations and account records.
+- Database ownership must be enforced by RLS and server-side checks.
+
+Never expose the Supabase service-role key in client-side code.
+
+Do not disable RLS to make features work.
+
+# 15. SECURE ACCOUNT DELETION
+
+Implement a complete account deletion workflow.
+
+### User Experience
+
+Before deleting:
+
+- Display a clear warning.
+- Explain what account data will be deleted.
+- Require explicit confirmation.
+- Request reauthentication where appropriate.
+- Prevent accidental deletion.
+
+### Backend Workflow
+
+Implement a secure server-side deletion process.
+
+Review dependencies across:
+
+- Supabase Auth.
+- Profiles.
+- Conversations.
+- Messages.
+- User preferences.
+- Uploaded profile images.
+- Other user-owned application data.
+
+Ensure deletion follows a consistent data-retention policy.
+
+Use appropriate cascading deletion or controlled cleanup operations.
+
+Do not leave orphaned records or private uploaded files.
+
+Do not expose privileged database deletion functionality to the frontend.
+
+# 16. SECURITY HARDENING
+
+Implement security best practices.
+
+### Authentication Security
+
+- Use trusted authentication providers.
+- Validate all user inputs.
+- Use secure OAuth callback handling.
+- Apply appropriate session controls.
+- Protect recovery flows.
+- Avoid open redirects.
+- Prevent account enumeration where practical.
+
+### Backend Security
+
+- Keep secret keys server-side.
+- Validate API requests.
+- Verify authenticated user identity.
+- Enforce database ownership.
+- Apply appropriate rate limits.
+- Avoid trusting client-supplied user IDs.
+- Log relevant security events without storing passwords or tokens.
+
+### Common Attack Prevention
+
+Protect against:
+
+- Unauthorized account access.
+- Insecure direct object references.
+- Session misuse.
+- Cross-site scripting.
+- CSRF where applicable.
+- Open redirects.
+- Broken access control.
+- Malicious file uploads.
+- Username impersonation.
+
+Never implement authentication bypasses or weaken security controls.
+
+# 17. EMAIL AND NOTIFICATION EXPERIENCE
+
+Create consistent account-related notifications.
+
+Examples:
+
+- Welcome message.
+- Email verification.
+- Password reset.
+- Password changed confirmation.
+- Account deletion confirmation.
+- Important security notifications where supported.
+
+Use a consistent GuruAI email identity and branding.
+
+Use configured email providers and verified sending domains only.
+
+Do not hardcode credentials or invent a working sender identity.
+
+# 18. DESIGN AND USER EXPERIENCE
+
+Use the visual design system established in Prompt 2.
+
+Authentication pages must be consistent with the rest of GuruAI.
+
+Design requirements:
+
+- Premium centered layouts.
+- Consistent logo placement.
+- Responsive form containers.
+- Accessible input labels.
+- Clear validation messages.
+- Professional buttons.
+- Smooth transitions.
+- Loading indicators.
+- Password strength indicators.
+- Helpful confirmation messages.
+
+Ensure excellent usability on Android, tablets, laptops, and desktop computers.
+
+Do not make users navigate through unnecessary steps.
+
+# 19. TESTING AND QUALITY ASSURANCE
+
+Perform complete authentication testing.
+
+### Signup Tests
+
+- Valid registration.
+- Invalid email.
+- Duplicate email.
+- Duplicate username.
+- Weak password.
+- Password mismatch.
+- Verification flow.
+
+### Login Tests
+
+- Valid credentials.
+- Invalid credentials.
+- Unverified email.
+- Expired session.
+- Network failure.
+- Logout.
+
+### Password Recovery Tests
+
+- Valid recovery link.
+- Expired recovery link.
+- Invalid recovery token.
+- Successful password update.
+
+### Profile Tests
+
+- Update name.
+- Update username.
+- Upload image.
+- Replace image.
+- Remove image.
+- Unauthorized profile modification.
+
+### Security Tests
+
+- Cross-user profile access.
+- Private conversation access.
+- Unauthorized API requests.
+- Storage ownership.
+- RLS enforcement.
+- Open redirect attempts.
+
+### Responsive Tests
+
+Verify the complete authentication experience on desktop, tablet, and Android.
+
+Fix all significant issues before completion.
+
+# 20. FINAL PRESERVATION REQUIREMENTS
+
+These rules are mandatory:
+
+1. Keep the application name GuruAI.
+2. Maintain HarshGuruJi branding.
+3. Continue using the existing project.
+4. Preserve the existing Supabase project.
+5. Preserve existing users and authentication data.
+6. Preserve existing chat history.
+7. Preserve existing AI integrations.
+8. Preserve existing message limits.
+9. Preserve the Prompt 1–3 implementations.
+10. Never replace working authentication with simulated functionality.
+
+# FINAL EXPECTATION
+
+Deliver a complete, secure, professional account and authentication system for:
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+All login, signup, verification, recovery, profile, session, and account management features must be genuinely functional and connected to the existing backend.
+
+Do not create dummy authentication screens or fake success messages.
+
+This is Prompt 4 of the 10-part development series. Keep the existing application architecture ready for Prompt 5: Advanced Chat History and Conversation Management.

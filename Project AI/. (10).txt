@@ -1,0 +1,1280 @@
+# PROMPT 10: GURUAI ULTIMATE — Build a World-Class AI Chatbot Platform by Reading, Integrating and Perfecting All Previous 9 Development Prompts
+
+## MASTER ROLE
+
+Act as an elite AI product architect, principal full-stack engineer, senior AI researcher, LLM integration specialist, database architect, cybersecurity engineer, DevOps engineer, product designer, and technical project manager.
+
+Your mission is to transform the existing **GuruAI — by HarshGuruJi** application into an advanced, complete, intelligent, professional, production-ready AI chatbot platform.
+
+You are not simply redesigning a website.
+
+You are completing the entire GuruAI ecosystem by understanding, integrating, optimizing, and implementing all requirements from the previous nine development prompts.
+
+**Product Name:** GuruAI  
+**Developer:** HarshGuruJi  
+**Official Website:** https://ai.webguruji.online  
+**Tagline:** Your Everyday AI Assistant.
+
+The final product should provide a premium AI experience comparable in usability, interface quality, and practical feature coverage to ChatGPT and Google Gemini, while maintaining its own unique branding and technical architecture.
+
+---
+
+# PART 1 — READ AND UNDERSTAND ALL PREVIOUS 9 PROMPTS FIRST
+
+THIS IS THE MOST IMPORTANT INSTRUCTION.
+
+Before writing or modifying any code, thoroughly review Prompts 1 through 9 from the complete conversation and all relevant existing project documentation.
+
+Do not skip this step.
+
+Understand what the previous prompts requested, what has actually been implemented, and what remains incomplete.
+
+## 1.1 Previous Prompt Analysis
+
+Review all nine development stages.
+
+### Prompt 1 — Complete Platform Foundation
+Understand:
+- Overall application architecture.
+- Main chatbot interface.
+- Authentication routes.
+- User profile.
+- Explore page.
+- Settings.
+- Help and support.
+- Database architecture.
+- API integration.
+
+### Prompt 2 — Premium UI/UX
+Understand:
+- Complete design system.
+- ChatGPT/Gemini-inspired layout.
+- Sidebar.
+- Chat composer.
+- Dark and light themes.
+- Responsive interfaces.
+- Animations.
+- Accessibility.
+
+### Prompt 3 — Advanced AI Chat Engine
+Understand:
+- Streaming responses.
+- Conversation context.
+- AI response rendering.
+- Code highlighting.
+- Mathematical equations.
+- Image and document support.
+- Web search integration.
+- Voice capabilities.
+- AI tool-calling architecture.
+
+### Prompt 4 — Authentication System
+Understand:
+- Signup.
+- Login.
+- Email verification.
+- Password recovery.
+- User profiles.
+- Session management.
+- Authentication security.
+- Supabase RLS.
+
+### Prompt 5 — Chat History Management
+Understand:
+- Automatic chat saving.
+- Conversation search.
+- Chat renaming.
+- Pinning.
+- Archiving.
+- Restoring.
+- Folder organization.
+- Conversation sharing.
+- Multi-device synchronization.
+
+### Prompt 6 — Dashboard and Personalization
+Understand:
+- User dashboard.
+- Account statistics.
+- Profile management.
+- User preferences.
+- Notifications.
+- Privacy controls.
+- Usage analytics.
+- Account management.
+
+### Prompt 7 — Advanced AI Tools
+Understand:
+- AI writing.
+- Programming assistant.
+- Image generation.
+- Image understanding.
+- Document analysis.
+- Web research.
+- Education tools.
+- Calculator.
+- Translator.
+- Productivity workspace.
+- Cross-tool integration.
+
+### Prompt 8 — Mobile and PWA
+Understand:
+- Android optimization.
+- PWA installation.
+- Mobile navigation.
+- Offline experience.
+- Push notifications.
+- File sharing.
+- Mobile keyboard handling.
+- Device responsiveness.
+
+### Prompt 9 — Security and Backend
+Understand:
+- Security audit.
+- API protection.
+- Database security.
+- Supabase RLS.
+- Rate limiting.
+- File validation.
+- Prompt injection protection.
+- Performance optimization.
+- Monitoring.
+- Backup and recovery.
+
+## 1.2 Create a Unified Implementation Map
+
+Before modifying code, create an internal implementation map.
+
+For every previous requirement, identify:
+
+- Requested feature.
+- Existing implementation.
+- Relevant source files.
+- API dependency.
+- Database dependency.
+- UI dependency.
+- Security requirements.
+- Current status.
+- Remaining work.
+
+Classify each requirement as:
+
+1. Fully implemented and verified.
+2. Implemented but needs improvement.
+3. Partially implemented.
+4. Not implemented.
+5. Not applicable.
+6. Blocked by missing external configuration.
+
+Do not confuse a visually completed interface with a functioning feature.
+
+Do not claim to have read documentation or source files that are not actually accessible.
+
+If an earlier instruction conflicts with the existing implementation or another prompt, preserve working functionality and resolve the conflict using the actual project requirements.
+
+---
+
+# PART 2 — COMPLETE EXISTING PROJECT AUDIT
+
+Inspect the entire existing GuruAI codebase.
+
+Review:
+
+- Project directory structure.
+- Frontend architecture.
+- Backend architecture.
+- Application routes.
+- Reusable components.
+- API handlers.
+- AI integrations.
+- Database schema.
+- Supabase configuration.
+- Authentication system.
+- File storage.
+- AI tools.
+- PWA infrastructure.
+- Security configuration.
+- Build and deployment configuration.
+
+Identify:
+
+- Duplicate components.
+- Broken routes.
+- Incomplete features.
+- Unnecessary dependencies.
+- Conflicting implementations.
+- Unused code.
+- Performance problems.
+- Security vulnerabilities.
+- Inconsistent UI elements.
+- Incomplete backend operations.
+
+Create a reliable understanding of the complete application before making changes.
+
+Do not blindly rewrite the project.
+
+Do not remove working code merely because it was implemented differently than expected.
+
+---
+
+# PART 3 — THE FINAL GURUAI PRODUCT VISION
+
+Build GuruAI as one unified AI platform rather than a collection of disconnected pages.
+
+The application must support multiple daily-use workflows through a common AI experience.
+
+## Core Product Areas
+
+1. Main AI Chat.
+2. Advanced Conversation Management.
+3. AI Model and Capability Selection.
+4. AI Tools Center.
+5. Writing Workspace.
+6. Programming Workspace.
+7. Image Generation.
+8. Image Understanding.
+9. Document Intelligence.
+10. Research Assistant.
+11. Education Assistant.
+12. Productivity Workspace.
+13. Data Analysis.
+14. Voice Interaction.
+15. User Dashboard.
+16. Profile and Account Management.
+17. Settings and Personalization.
+18. Mobile PWA Experience.
+
+All these areas must share a consistent design system, authentication architecture, user identity, and appropriate backend integrations.
+
+---
+
+# PART 4 — BUILD AN ULTRA-PREMIUM AI CHAT INTERFACE
+
+The main chat experience must be the strongest part of GuruAI.
+
+Route: `/`
+
+Create a beautifully refined, modern AI workspace.
+
+## 4.1 Main Welcome Screen
+
+Create a personalized landing experience.
+
+Include:
+
+- GuruAI branding.
+- Dynamic welcome greeting.
+- Main question input.
+- Suggested prompts.
+- AI capabilities.
+- Quick tool access.
+- Recent conversations where appropriate.
+
+Example:
+
+"Hello! I'm GuruAI."
+
+"Your everyday AI assistant is ready to help. What would you like to explore today?"
+
+Display suggestions such as:
+
+- Explain a difficult concept.
+- Create a professional website.
+- Help me solve a problem.
+- Analyze a document.
+- Generate creative ideas.
+- Help me plan my day.
+
+Every suggestion must connect to actual chat functionality.
+
+## 4.2 Advanced Chat Layout
+
+Build a three-part responsive interface.
+
+### Sidebar
+- New Chat.
+- Search.
+- Recent History.
+- Pinned Conversations.
+- Folders.
+- Archived Chats.
+- Explore.
+- AI Tools.
+- Dashboard.
+- Settings.
+- Help.
+- User Profile.
+
+### Main Conversation Area
+- Conversation title.
+- User messages.
+- AI responses.
+- Streaming status.
+- Rich content rendering.
+- Response actions.
+
+### Composer
+- Multiline message input.
+- Attachment controls.
+- Supported tool selection.
+- Send button.
+- Stop generation.
+- Voice controls where configured.
+
+Ensure the composer remains accessible during mobile keyboard interactions.
+
+## 4.3 Advanced Conversation Features
+
+Implement and verify:
+
+- Multi-turn conversations.
+- Context-aware responses.
+- Streaming generation.
+- Stop generation.
+- Regeneration.
+- Edit and resend.
+- Copy response.
+- Response feedback.
+- Conversation persistence.
+- Conversation search.
+- Automatic titles.
+- Chat organization.
+- Safe conversation sharing where supported.
+
+No duplicate messages or incorrect conversation associations.
+
+## 4.4 Rich AI Response Rendering
+
+Create an excellent response renderer.
+
+Support:
+
+- Markdown.
+- Headings.
+- Paragraphs.
+- Lists.
+- Tables.
+- Mathematics.
+- LaTeX.
+- Code blocks.
+- Syntax highlighting.
+- Images.
+- Source citations.
+- Links.
+- Structured content.
+
+Every content type must be responsive.
+
+Wide tables should scroll within their own container.
+
+Long code blocks must remain readable on Android.
+
+Sanitize untrusted content.
+
+Never execute arbitrary AI-generated HTML.
+
+---
+
+# PART 5 — CREATE AN ADVANCED AI ORCHESTRATION ARCHITECTURE
+
+GuruAI must have a maintainable architecture for different AI capabilities.
+
+Do not randomly call different models from the frontend.
+
+Build a centralized server-side AI service layer.
+
+## 5.1 AI Request Architecture
+
+Create a consistent processing flow:
+
+User Input  
+→ Authentication  
+→ Authorization  
+→ Input Validation  
+→ Usage Verification  
+→ Capability Selection  
+→ Configured AI Provider  
+→ Response Processing  
+→ Safety Validation  
+→ Streaming or Result Delivery  
+→ Database Persistence.
+
+All sensitive provider interactions must happen server-side.
+
+## 5.2 Existing Model Integration
+
+Inspect the existing configured AI provider and model.
+
+Preserve:
+- Existing provider.
+- Existing API credentials.
+- Existing model configuration.
+- Existing endpoints.
+- Existing message limits.
+
+Do not silently replace the active model.
+
+If the existing provider supports different capabilities, expose only those capabilities that are genuinely available.
+
+## 5.3 AI Model Selector
+
+If multiple models are actually configured, implement a model selector.
+
+Potential categories:
+
+- General Assistant.
+- Advanced Reasoning.
+- Coding Assistant.
+- Fast Responses.
+- Vision Assistant.
+- Image Generation.
+
+The available models must be determined by the actual backend configuration.
+
+For each model, display:
+- Model name.
+- Purpose.
+- Available capabilities.
+- Relevant limitations.
+- Availability status.
+
+Never invent model names or represent an unavailable model as connected.
+
+## 5.4 Provider Abstraction
+
+Use an extensible provider architecture.
+
+Each provider should have a consistent adapter interface where practical.
+
+Support:
+- Text generation.
+- Streaming.
+- Vision input.
+- Image generation.
+- Token usage.
+- Cancellation.
+- Error normalization.
+
+Do not introduce multiple AI providers unnecessarily.
+
+Provider switching or fallback must only occur when an alternative is configured, authorized, and tested.
+
+---
+
+# PART 6 — CREATE AN INTELLIGENT DAILY-LIFE AI ASSISTANT
+
+GuruAI should be useful beyond ordinary question-answering.
+
+Develop a consistent conversational experience for:
+
+### Education
+- Concept explanations.
+- NCERT assistance.
+- Step-by-step problems.
+- Study notes.
+- Quizzes.
+- Flashcards.
+- Revision planning.
+
+### Programming
+- Code generation.
+- Debugging.
+- Code explanation.
+- Website development.
+- Database assistance.
+- Technical documentation.
+
+### Writing
+- Emails.
+- Articles.
+- Essays.
+- Applications.
+- Professional content.
+- Summaries.
+- Creative writing.
+
+### Research
+- Topic research.
+- Source analysis.
+- Information comparison.
+- Research summaries.
+- Citation presentation.
+
+### Productivity
+- Daily planning.
+- Task organization.
+- Goal planning.
+- Notes.
+- Project breakdown.
+- Meeting summaries.
+
+### Creativity
+- Story ideas.
+- Image prompts.
+- Content concepts.
+- Brainstorming.
+- Creative assistance.
+
+The AI should adapt its explanations to the user's request and preferred language.
+
+Support English, Hindi, and Hinglish where the configured model supports them.
+
+Do not claim every answer is guaranteed accurate.
+
+---
+
+# PART 7 — INTEGRATE ALL ADVANCED AI TOOLS
+
+Review every tool developed in Prompt 7.
+
+Integrate working implementations into one centralized Tools Center.
+
+## Writing
+- AI Writer.
+- Grammar Checker.
+- Email Writer.
+- Essay Writer.
+- Article Generator.
+- Text Summarizer.
+- Rewriter.
+
+## Programming
+- Code Generator.
+- Code Explainer.
+- Debugger.
+- SQL Assistant.
+- Documentation Generator.
+- Regex Assistant.
+
+## Image
+- Image Generator.
+- Image Analyzer.
+- Image Description.
+
+## Documents
+- PDF Summarizer.
+- Document Analyzer.
+- Question Answering.
+- Notes Generator.
+- Document Translator.
+
+## Research
+- Web Research.
+- Source Summarizer.
+- Information Comparison.
+
+## Education
+- Concept Explainer.
+- Quiz Generator.
+- Flashcards.
+- Revision Assistant.
+- Study Notes.
+
+## Productivity
+- Daily Planner.
+- Task Manager.
+- Notes.
+- Goal Planner.
+- Project Planner.
+
+## Utilities
+- Calculator.
+- Unit Converter.
+- Translator.
+- Word Counter.
+- JSON Formatter.
+- Date Calculator.
+
+Ensure every tool has a real implementation.
+
+Unavailable or unconfigured services must be clearly identified.
+
+Do not show fake generated images, artificial search results, or simulated document analysis.
+
+Reuse the centralized AI architecture wherever appropriate.
+
+---
+
+# PART 8 — ADVANCED DOCUMENT AND MULTIMODAL EXPERIENCE
+
+Develop an integrated multimodal experience where supported.
+
+## Image Input
+Allow users to upload images and ask questions.
+
+## Image Generation
+Allow users to generate images through the existing configured provider.
+
+## Document Input
+Support compatible formats such as PDF, DOCX, TXT, and CSV.
+
+## Document Intelligence
+Implement:
+- Summarization.
+- Question answering.
+- Information extraction.
+- Notes generation.
+- Follow-up conversations.
+
+## Voice
+Where configured:
+- Voice input.
+- Speech-to-text.
+- Text-to-speech.
+- Read-aloud responses.
+
+Ensure all capabilities are correctly integrated with the conversation history.
+
+Uploaded files must remain private and protected.
+
+Never pretend that a text-only model has analyzed an image.
+
+---
+
+# PART 9 — PREMIUM UI AND COMPLETE USER EXPERIENCE
+
+Refine the visual identity across the entire product.
+
+GuruAI must have its own recognizable design language.
+
+## Design Principles
+
+- Premium minimalism.
+- Excellent typography.
+- Consistent spacing.
+- Refined neutral colors.
+- Elegant borders.
+- Balanced content width.
+- Professional iconography.
+- Subtle shadows.
+- High-quality interactions.
+- Smooth but lightweight animation.
+
+## Application Pages
+
+Audit and complete:
+
+- Main Chat.
+- Login.
+- Signup.
+- Forgot Password.
+- Reset Password.
+- Email Verification.
+- Explore.
+- AI Tools.
+- Dashboard.
+- Usage.
+- Profile.
+- Account.
+- Settings.
+- Personalization.
+- Appearance.
+- Notifications.
+- Privacy.
+- Security.
+- Help.
+- FAQ.
+- Contact.
+- Terms.
+- Privacy Policy.
+
+Every route must contain meaningful content and correct navigation.
+
+Do not leave blank pages.
+
+Do not create unnecessary duplicate pages.
+
+## Premium Theme System
+
+Implement:
+- Light.
+- Dark.
+- System Default.
+
+Ensure all routes and tools use the same theme system.
+
+Maintain readable contrast and accessibility.
+
+---
+
+# PART 10 — ADVANCED CHAT HISTORY AND USER PERSONALIZATION
+
+Make sure every authenticated user's conversation experience is complete.
+
+Implement:
+
+- Automatic saving.
+- Search.
+- Rename.
+- Pin.
+- Archive.
+- Restore.
+- Delete.
+- Folders.
+- Recent activity.
+- Conversation continuation.
+- Cross-device synchronization.
+
+Connect the system to existing Supabase records.
+
+Preserve message ordering and context.
+
+Never duplicate old conversations during migration.
+
+## User Personalization
+
+Integrate:
+- Preferred language.
+- Response style.
+- Theme.
+- Font preferences.
+- Notification preferences.
+- Saved preferences.
+- Memory controls if genuinely implemented.
+
+Clearly separate conversation history from optional persistent memory.
+
+Users must have meaningful control over stored preferences.
+
+---
+
+# PART 11 — COMPLETE USER DASHBOARD
+
+Review and improve the existing dashboard.
+
+Display only real user information.
+
+Include:
+
+- Profile.
+- Total conversations.
+- Message statistics.
+- Recent activity.
+- AI usage.
+- Recent chats.
+- Pinned conversations.
+- Account status.
+- Personalization.
+- Security settings.
+
+Every statistic must be calculated from actual records.
+
+Connect all settings to working backend operations.
+
+Do not use fabricated analytics.
+
+---
+
+# PART 12 — ADVANCED MOBILE AND PWA EXPERIENCE
+
+The mobile application must be as carefully designed as the desktop application.
+
+Implement and verify:
+
+- Installable PWA.
+- Android home-screen experience.
+- Application manifest.
+- Service worker.
+- Safe static caching.
+- Offline fallback.
+- Draft preservation.
+- Mobile chat interface.
+- Mobile sidebar.
+- Keyboard optimization.
+- Responsive AI tools.
+- File upload.
+- Share sheet integration where supported.
+- Push notification support where configured.
+
+Avoid caching private user information.
+
+Do not claim background notifications or exact alarms work unless the actual technical implementation supports them.
+
+Maintain excellent mobile performance.
+
+---
+
+# PART 13 — SECURITY AND PRIVACY FINALIZATION
+
+Apply all verified security requirements from Prompt 9.
+
+## Authentication
+- Secure login.
+- Signup.
+- Session protection.
+- Verification.
+- Recovery.
+
+## API Protection
+- Server-side authorization.
+- Input validation.
+- Request-size limits.
+- Rate limiting.
+- Request timeouts.
+
+## Database
+- Supabase RLS.
+- User ownership.
+- Foreign keys.
+- Unique constraints.
+- Safe database functions.
+
+## Storage
+- Secure buckets.
+- File validation.
+- Ownership verification.
+- Signed URL expiration where applicable.
+
+## AI Protection
+- System instruction protection.
+- Prompt injection resistance.
+- Tool permission validation.
+- Safe output rendering.
+
+## Secrets
+- Server-side keys.
+- Secure environment variables.
+- No public service-role credentials.
+
+Use real backend controls.
+
+Never rely exclusively on frontend restrictions.
+
+---
+
+# PART 14 — PREMIUM PRODUCT FEATURES AND FINAL POLISH
+
+Add product-quality improvements that genuinely enhance daily use.
+
+## A. Global Search
+
+Create a unified search experience for:
+
+- Chat history.
+- Conversation content.
+- Available AI tools.
+- Supported user notes.
+
+Search must respect user ownership and permissions.
+
+## B. Global Keyboard Shortcuts
+
+Where appropriate, support:
+
+- New Chat.
+- Search.
+- Close Dialog.
+- Focus Composer.
+- Navigate accessible interface controls.
+
+Display shortcuts in a discoverable help area.
+
+## C. Notifications
+
+Integrate account and application notifications.
+
+Support unread state, mark as read, and user preferences.
+
+## D. Empty States
+
+Create thoughtful empty experiences for:
+- No chats.
+- No favorites.
+- No documents.
+- No notes.
+- No search results.
+- No notifications.
+
+## E. Error Experience
+
+Create consistent error handling for:
+- Network unavailable.
+- AI provider unavailable.
+- Usage limit reached.
+- Invalid uploads.
+- Authentication expired.
+- Database unavailable.
+
+Preserve user input when possible.
+
+## F. Product Onboarding
+
+Create a lightweight first-use experience.
+
+Explain:
+- How to start a conversation.
+- How to find chat history.
+- How to use AI tools.
+- How to manage settings.
+- How to install GuruAI.
+
+Do not block users with unnecessary onboarding steps.
+
+---
+
+# PART 15 — PERFORMANCE AND SCALABILITY
+
+Make the application fast, efficient, and maintainable.
+
+Implement:
+
+- Route-level code splitting.
+- Lazy loading.
+- Optimized images.
+- Efficient React rendering.
+- Database pagination.
+- Proper indexes.
+- Streaming optimization.
+- Efficient context management.
+- Controlled AI requests.
+- Request cancellation.
+- Error boundaries.
+- Resource limits.
+
+Reduce unnecessary provider requests.
+
+Use local deterministic operations for calculations and text utilities wherever practical.
+
+Do not sacrifice correctness for superficial speed improvements.
+
+Do not introduce expensive infrastructure without an actual technical need.
+
+---
+
+# PART 16 — COMPLETE DATABASE AND BACKEND RECONCILIATION
+
+Review all existing Supabase structures.
+
+Possible existing entities include:
+
+- profiles.
+- conversations.
+- messages.
+- user_preferences.
+- chat_folders.
+- user_tasks.
+- user_notes.
+- notifications.
+- generated_assets.
+- usage records.
+
+Only use tables that genuinely exist or are introduced through justified migrations.
+
+Requirements:
+
+- Correct relationships.
+- Proper ownership.
+- RLS enforcement.
+- Appropriate indexes.
+- Accurate timestamps.
+- Safe file references.
+- No duplicate records.
+- No unnecessary data duplication.
+
+Preserve the existing database and its production records.
+
+Do not run destructive migrations.
+
+---
+
+# PART 17 — COMPLETE AUTOMATED AND MANUAL TESTING
+
+This stage must verify the whole application rather than individual components only.
+
+## 17.1 Authentication Testing
+- Signup.
+- Login.
+- Email verification.
+- Password recovery.
+- Logout.
+- Session expiration.
+
+## 17.2 AI Chat Testing
+- New conversations.
+- Multi-turn context.
+- Streaming.
+- Stop generation.
+- Regeneration.
+- Edit and resend.
+- Markdown.
+- Code blocks.
+- Mathematical rendering.
+
+## 17.3 History Testing
+- Saving.
+- Searching.
+- Renaming.
+- Pinning.
+- Archiving.
+- Restoring.
+- Deleting.
+- Folders.
+- Multi-device synchronization.
+
+## 17.4 Tool Testing
+- Writing.
+- Coding.
+- Image generation.
+- Image analysis.
+- Document processing.
+- Research.
+- Translation.
+- Calculator.
+- Productivity.
+- Data analysis.
+
+Test only features whose required services are configured.
+
+## 17.5 Dashboard Testing
+- Real profile data.
+- Usage statistics.
+- Preferences.
+- Notifications.
+- Security settings.
+- Account controls.
+
+## 17.6 Mobile Testing
+Test:
+- Android Chrome.
+- Android installed PWA.
+- Android tablet.
+- iOS Safari.
+- Desktop Chrome.
+- Small and large screens.
+
+## 17.7 Security Testing
+Verify:
+- Unauthorized API access.
+- Cross-user data access.
+- RLS.
+- Storage permissions.
+- File validation.
+- Rate limiting.
+- Secret exposure.
+- Prompt injection handling.
+
+## 17.8 Performance Testing
+Measure:
+- Initial page loading.
+- Chat responsiveness.
+- Streaming latency.
+- History loading.
+- Dashboard rendering.
+- Large conversation performance.
+- Mobile resource consumption.
+
+Use real test results.
+
+Do not invent scores, response times, test pass rates, or security certifications.
+
+---
+
+# PART 18 — FIX ALL IDENTIFIED PROBLEMS
+
+Do not stop after producing a report.
+
+Actually implement the necessary improvements.
+
+Prioritize:
+
+1. Critical security problems.
+2. Broken application functionality.
+3. Data integrity problems.
+4. AI integration failures.
+5. Authentication failures.
+6. Mobile usability issues.
+7. Performance bottlenecks.
+8. Visual inconsistencies.
+9. Minor UI polish.
+
+For each significant fix:
+
+- Identify the cause.
+- Modify the correct component.
+- Run the relevant test.
+- Verify the fix.
+- Check for regressions.
+
+Do not mark features complete without appropriate evidence.
+
+---
+
+# PART 19 — FINAL PRODUCTION DEPLOYMENT
+
+Prepare GuruAI for production deployment.
+
+Before deployment:
+
+- Verify environment configuration.
+- Verify required API connections.
+- Verify database connectivity.
+- Verify storage access.
+- Verify authentication callbacks.
+- Verify PWA manifest.
+- Verify service worker.
+- Verify HTTPS.
+- Verify application routes.
+- Verify production build.
+- Verify security headers.
+
+## Deployment Safety
+
+- Use the existing hosting infrastructure.
+- Preserve existing domain mapping.
+- Preserve environment variables.
+- Do not publish secrets.
+- Do not reset production databases.
+- Use safe database migrations.
+- Test critical functionality after deployment.
+
+Deploy only when the existing deployment environment and required permissions are available.
+
+Do not claim that deployment succeeded if it was not actually performed and verified.
+
+---
+
+# PART 20 — FINAL ACCEPTANCE CRITERIA
+
+GuruAI will be considered ready only when the following product capabilities are verified.
+
+### Core Application
+- Functional main chat.
+- Professional interface.
+- Complete navigation.
+- Responsive layout.
+
+### AI Intelligence
+- Existing AI provider integrated.
+- Context-aware conversation.
+- Streaming.
+- Proper cancellation.
+- Correct response rendering.
+
+### User System
+- Authentication.
+- Profiles.
+- Settings.
+- Dashboard.
+- Personalization.
+
+### Conversations
+- Persistent history.
+- Advanced search.
+- Pinning.
+- Archiving.
+- Folders.
+- Deletion.
+- Synchronization.
+
+### Advanced Tools
+- Writing.
+- Coding.
+- Image features where configured.
+- Document processing.
+- Research where configured.
+- Productivity.
+- Utilities.
+
+### Mobile
+- Responsive Android experience.
+- Installable PWA.
+- Safe offline behavior.
+- Mobile composer.
+- Touch-friendly navigation.
+
+### Security
+- Secure authentication.
+- API authorization.
+- RLS.
+- Protected storage.
+- Secret management.
+- Rate limits.
+- Verified security fixes.
+
+### Production
+- Successful build.
+- Functional routes.
+- Working integrations.
+- Proper error handling.
+- Verified deployment where accessible.
+
+A missing external integration must be clearly documented rather than simulated.
+
+---
+
+# PART 21 — FINAL DELIVERY REPORT
+
+After completing the development work, provide a comprehensive final report.
+
+Include:
+
+## 1. Project Overview
+Describe the completed GuruAI architecture.
+
+## 2. Implemented Features
+List actual working features.
+
+## 3. Previous Prompt Completion
+Provide a summary of Prompts 1–9 and their final implementation status.
+
+## 4. AI Integration
+Report the actual configured providers and supported capabilities without exposing credentials.
+
+## 5. Database
+Document the actual schema changes and migration status.
+
+## 6. Security
+Report confirmed findings, implemented fixes, and outstanding risks.
+
+## 7. Responsive Testing
+Document tested devices and screen sizes.
+
+## 8. Performance
+Provide actual available measurements.
+
+## 9. Deployment
+Report deployment status and production URL verification.
+
+## 10. Remaining Issues
+Identify anything that could not be completed because of missing APIs, permissions, infrastructure, or configuration.
+
+Never hide unresolved critical problems.
+
+---
+
+# FINAL MASTER INSTRUCTION
+
+You have now reached the final development stage.
+
+Your task is to bring together everything from Prompts 1–9 and turn it into one unified, advanced AI chatbot web application.
+
+Do not just write another plan.
+
+Do not merely generate a new landing page.
+
+Do not build separate disconnected interfaces.
+
+Do not replace the existing project.
+
+**READ → UNDERSTAND → AUDIT → INTEGRATE → BUILD → TEST → OPTIMIZE → LAUNCH.**
+
+Every previous feature must be evaluated and integrated into a consistent, high-quality product.
+
+The finished application should feel like a serious, premium AI platform that users can rely on for everyday conversations, programming, education, writing, creativity, research, document processing, and productivity.
+
+Maintain a unique and consistent product identity.
+
+# FINAL BRAND IDENTITY
+
+**GuruAI**
+
+Your Everyday AI Assistant.
+
+**Developed by HarshGuruJi.**
+
+Official Website: https://ai.webguruji.online
+
+Build the best possible GuruAI using the existing project, actual configured services, and verified working functionality.
+
+The final objective is a complete, intelligent, secure, beautiful, responsive, and production-ready AI chatbot platform with an exceptional user experience inspired by leading AI products such as ChatGPT and Gemini.
+
+**Do not settle for a basic chatbot. Complete the entire GuruAI ecosystem.**

@@ -1,0 +1,918 @@
+# PROMPT 8: Transform GuruAI into an Advanced Android-Optimized, Mobile-First AI Application with PWA Capabilities
+
+Act as a senior mobile web architect, PWA specialist, Next.js engineer, Android UX designer, performance engineer, and full-stack developer.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** platform into a highly optimized, mobile-first AI application that provides an excellent experience on Android smartphones, tablets, laptops, and desktop computers.
+
+Website: https://ai.webguruji.online
+
+Product: GuruAI  
+Developer: HarshGuruJi  
+Tagline: Your Everyday AI Assistant.
+
+This is Prompt 8 of a 10-part development series.
+
+IMPORTANT: Continue working inside the existing GuruAI project established in Prompts 1–7.
+
+Do not create a separate application, replace existing project architecture, or break any existing functionality.
+
+# 1. PRIMARY OBJECTIVE
+
+Transform GuruAI into a mobile-first, app-like AI experience.
+
+The Android experience should feel close to a professionally designed native application while retaining the existing web application architecture.
+
+Build a Progressive Web App (PWA) with:
+
+- Installable application experience.
+- Android-optimized interface.
+- App-like navigation.
+- Responsive chat interface.
+- Mobile-friendly AI tools.
+- Push notifications where supported.
+- Offline-friendly functionality.
+- Home-screen installation.
+- Fast application loading.
+- Smooth touch interactions.
+- Proper keyboard management.
+- Reliable background and foreground behavior.
+
+The application must work properly on:
+
+- Android smartphones.
+- Android tablets.
+- iPhones and iPads.
+- Windows computers.
+- macOS computers.
+- Desktop browsers.
+- Different mobile screen sizes.
+
+Prioritize Android while maintaining compatibility with other supported devices.
+
+# 2. EXISTING PROJECT AUDIT
+
+Before implementation, inspect:
+
+- Current Next.js architecture.
+- Existing routing.
+- Existing Tailwind CSS configuration.
+- Existing responsive components.
+- Current chat composer.
+- Current sidebar.
+- Existing authentication.
+- Existing Supabase sessions.
+- Existing AI tools.
+- Existing notification functionality.
+- Existing file upload system.
+- Existing theme implementation.
+- Existing deployment configuration.
+- Current performance bottlenecks.
+
+Identify the actual problems affecting mobile usability.
+
+Create a mobile optimization plan before modifying the application.
+
+## Preservation Requirements
+
+1. Preserve all existing functionality.
+2. Preserve GuruAI branding.
+3. Preserve existing AI APIs.
+4. Preserve existing model configuration.
+5. Preserve existing message limits.
+6. Preserve existing user accounts.
+7. Preserve chat history.
+8. Preserve existing Supabase configuration.
+9. Preserve all Prompt 1–7 implementations.
+10. Do not replace working features with dummy interfaces.
+
+# 3. MOBILE-FIRST APPLICATION ARCHITECTURE
+
+Make the existing application responsive from the ground up.
+
+Implement a consistent layout system for different devices.
+
+### Mobile Layout
+
+Use a compact application header, full-screen conversation interface, mobile navigation drawer, and properly positioned message composer.
+
+### Tablet Layout
+
+Use an adaptive navigation system with comfortable content spacing.
+
+### Desktop Layout
+
+Retain the advanced collapsible sidebar, centered conversation area, and existing premium desktop experience.
+
+Do not simply shrink the desktop layout to fit a mobile screen.
+
+Use appropriate breakpoints and adaptive component layouts.
+
+# 4. ADVANCED PWA IMPLEMENTATION
+
+Convert GuruAI into an installable Progressive Web App.
+
+Implement the PWA features supported by modern browsers.
+
+## A. Web App Manifest
+
+Create a complete application manifest containing:
+
+- Application name: GuruAI.
+- Short name: GuruAI.
+- Developer identity: HarshGuruJi.
+- Application description.
+- Start URL.
+- Scope.
+- Display mode.
+- Theme color.
+- Background color.
+- Portrait and landscape support where appropriate.
+- Application icons.
+- Maskable icons where supported.
+- Application shortcuts where supported.
+
+Use the existing GuruAI logo and generate correctly sized icon variants.
+
+Do not use unrelated placeholder icons.
+
+## B. Installation Experience
+
+Implement a professional installation experience.
+
+Features:
+
+- Detect whether the application is already installed where detectable.
+- Display an Install GuruAI option where installation is supported.
+- Use the browser's install prompt when available.
+- Explain installation benefits.
+- Show installation guidance for browsers that do not expose an install prompt.
+- Detect successful installation events where supported.
+- Hide redundant installation prompts after installation.
+
+Do not force installation.
+
+Respect the browser's installation behavior and restrictions.
+
+## C. Standalone App Experience
+
+When installed, provide an application-like experience.
+
+Where supported:
+
+- Hide unnecessary browser-dependent navigation elements.
+- Provide proper safe-area handling.
+- Maintain appropriate status-bar and theme styling.
+- Use the configured application launch URL.
+- Support clean navigation.
+- Preserve user sessions according to secure authentication behavior.
+
+Never assume every browser provides identical standalone behavior.
+
+# 5. SERVICE WORKER AND OFFLINE ARCHITECTURE
+
+Implement a reliable service worker architecture.
+
+Use a compatible PWA implementation appropriate for the existing Next.js version.
+
+## A. Caching Strategy
+
+Implement carefully selected caching strategies.
+
+Potential cached resources:
+
+- Application shell.
+- Static JavaScript bundles.
+- CSS assets.
+- Icons.
+- Fonts.
+- Public static images.
+- Appropriate offline fallback assets.
+
+Use cache-first for suitable static assets and network-first or stale-while-revalidate strategies where appropriate.
+
+## B. Private Data Protection
+
+NEVER publicly cache:
+
+- Authentication tokens.
+- Private API responses.
+- Private conversations.
+- User-specific profile data.
+- Sensitive uploaded documents.
+- Private AI outputs.
+
+Ensure private requests are not accidentally stored in shared or persistent caches.
+
+Implement cache versioning and cleanup of obsolete cache entries.
+
+## C. Offline Experience
+
+Create a professional offline screen.
+
+Display:
+
+- Connection status.
+- Offline message.
+- Retry connection button.
+- Previously available application shell.
+- Useful offline features.
+
+Where safe, allow users to:
+
+- Read explicitly cached public application resources.
+- Continue editing an unsent message draft.
+- View locally saved non-sensitive preferences.
+- Access other genuinely cached content.
+
+Do not falsely display an AI response as available offline when no AI service can be reached.
+
+## D. Network Recovery
+
+Implement:
+
+- Online/offline detection.
+- Reconnection status.
+- Request failure handling.
+- Retry controls.
+- Draft preservation.
+
+Do not automatically resend failed AI requests without duplicate protection and user-visible feedback.
+
+Offline messages should never silently disappear.
+
+# 6. ADVANCED MOBILE CHAT INTERFACE
+
+Completely optimize the existing chat interface for smartphones.
+
+## A. Mobile Header
+
+Create a compact mobile header containing:
+
+- Sidebar/menu button.
+- GuruAI logo.
+- Current conversation title where space allows.
+- New Chat action.
+- Profile or account menu.
+
+Ensure proper spacing around the status bar and display cutouts where supported.
+
+## B. Mobile Conversation Area
+
+Implement:
+
+- Readable message width.
+- Responsive text sizing.
+- Correct Markdown formatting.
+- Responsive code blocks.
+- Horizontally scrollable wide tables where appropriate.
+- Proper image previews.
+- Long-response scrolling.
+- Smooth conversation navigation.
+
+Never allow generated content to create horizontal page overflow.
+
+## C. Mobile Composer
+
+The chat composer must be properly optimized.
+
+Include:
+
+- Multiline text area.
+- Send button.
+- Attachment button where supported.
+- Tool shortcuts.
+- Expandable input.
+- Generating and stop states.
+- Sending status.
+
+### Keyboard Behavior
+
+- Enter and Shift + Enter behavior must remain clear.
+- The input must remain accessible when the mobile keyboard opens.
+- Prevent the keyboard from covering the send button.
+- Keep the latest conversation content visible.
+- Prevent unexpected viewport jumps.
+- Avoid unnecessary auto-scroll when the user is reading older messages.
+
+Use modern viewport handling such as dynamic viewport units where appropriate.
+
+Handle browser visual viewport changes carefully.
+
+# 7. ADVANCED MOBILE SIDEBAR
+
+Optimize the sidebar for touch devices.
+
+Use a slide-out drawer.
+
+Include:
+
+- GuruAI logo.
+- New Chat.
+- Search Chats.
+- Recent Conversations.
+- Pinned Chats.
+- Archived Chats.
+- Explore.
+- AI Tools.
+- Dashboard.
+- Settings.
+- Help & Support.
+- User profile.
+
+Requirements:
+
+- Smooth opening and closing.
+- Backdrop overlay.
+- Close button.
+- Tap outside to close.
+- Escape key support.
+- Correct scrolling.
+- No content overlap.
+- Touch-friendly menu items.
+- Correct active navigation state.
+
+Avoid relying on hover interactions.
+
+Ensure the drawer does not remain accidentally open after route navigation.
+
+# 8. MOBILE AI TOOLS CENTER
+
+Optimize all Prompt 7 tools for Android.
+
+Every workspace must be responsive.
+
+### AI Writing
+
+- Mobile-friendly text editor.
+- Easy editing.
+- Clear result actions.
+- Responsive toolbar.
+
+### Programming Assistant
+
+- Readable code blocks.
+- Horizontal code scrolling.
+- Copy code action.
+- Language indicator.
+- Collapsible output sections where useful.
+
+### Image Generation
+
+- Responsive prompt input.
+- Mobile-friendly generation controls.
+- Image previews.
+- Gallery layout.
+- Download actions supported by the browser.
+
+### Document Analyzer
+
+- Mobile file selection.
+- Upload progress.
+- File preview where supported.
+- Proper processing status.
+- Readable result layout.
+
+### Research Assistant
+
+- Responsive search controls.
+- Source cards.
+- Readable citations.
+- Easy link navigation.
+
+### Productivity Tools
+
+- Touch-friendly task controls.
+- Mobile notes editor.
+- Responsive planner.
+- Compact calendar or date controls where implemented.
+
+Do not hide important functionality on mobile.
+
+# 9. ANDROID FILE AND SHARING INTEGRATION
+
+Where supported by the browser, implement convenient Android interactions.
+
+## A. File Upload
+
+Support the existing approved file types.
+
+Allow users to:
+
+- Select files from device storage.
+- Select images from supported sources.
+- Preview selected files.
+- Remove selected files.
+- Monitor upload progress.
+- Retry failed uploads.
+
+Implement strict file validation.
+
+Do not claim unrestricted access to Android device storage.
+
+## B. Web Share API
+
+Implement native share-sheet integration where supported.
+
+Allow users to share:
+
+- Supported conversation links.
+- Generated images.
+- Exported documents.
+- Appropriate public content.
+
+Validate user permissions before sharing private material.
+
+Provide a fallback copy-link action.
+
+## C. Share Target
+
+Where supported by the target browser and operating system, configure the PWA share target to receive compatible shared content.
+
+Validate incoming content and require user confirmation before sending any received material to the AI backend.
+
+Do not automatically upload or process shared content without user awareness.
+
+# 10. PUSH NOTIFICATION SYSTEM
+
+Build an optional, user-controlled push notification system.
+
+## A. Notification Categories
+
+Where supported, allow notifications for:
+
+- Important account security events.
+- Application updates.
+- User-requested reminders.
+- Relevant product announcements.
+- Other explicitly enabled notification types.
+
+Avoid unnecessary promotional notifications.
+
+## B. Permission Flow
+
+Implement a professional permission request experience.
+
+Before requesting browser permission:
+
+1. Explain why notifications are useful.
+2. Show available notification preferences.
+3. Ask the user to enable notifications.
+4. Request browser permission only after a clear user action.
+5. Handle granted, denied, and default states.
+
+Never repeatedly prompt users who have denied permission.
+
+## C. Push Architecture
+
+Where configured, integrate:
+
+- Service Worker Push API.
+- Notification API.
+- Server-side push delivery.
+- VAPID configuration or an appropriate supported provider.
+- Secure subscription storage.
+- Subscription revocation.
+- Expiration handling.
+
+Store push subscription details securely and associate them with the authenticated user.
+
+Never expose private push credentials in frontend code.
+
+## D. Notification Actions
+
+Where supported, implement:
+
+- Open GuruAI.
+- Navigate to a relevant notification destination.
+- Mark notification as read.
+- Dismiss notification.
+
+Never put sensitive personal information in notification content unnecessarily.
+
+## E. Fallback
+
+When push notifications are unavailable, use the existing in-app notification center.
+
+Do not display successful push status unless a real subscription and delivery implementation exists.
+
+# 11. REMINDERS AND MOBILE PRODUCTIVITY
+
+Integrate the existing Prompt 7 productivity system with the mobile experience.
+
+Where supported, allow users to:
+
+- Create reminders.
+- Manage daily tasks.
+- View upcoming tasks.
+- Mark tasks complete.
+- Edit due dates.
+- Manage reminder preferences.
+
+### Reminder Delivery
+
+Use a genuine supported reminder delivery mechanism.
+
+Possible implementations include:
+
+- Server-scheduled notifications.
+- Push notifications.
+- In-app reminders when GuruAI is opened.
+
+Explain the limitations clearly.
+
+Do not claim that ordinary browser JavaScript can reliably trigger exact alarms while the browser is completely closed.
+
+For exact alarm functionality, a supported native Android implementation or appropriate operating-system integration is required.
+
+Do not create fake alarm controls.
+
+# 12. MOBILE NAVIGATION AND APP EXPERIENCE
+
+Create a cohesive mobile navigation experience.
+
+Consider a compact bottom navigation bar for high-priority areas where appropriate.
+
+Potential navigation items:
+
+- Chat.
+- Explore.
+- Tools.
+- History.
+- Profile.
+
+Use the existing application routes.
+
+Requirements:
+
+- Highlight the active destination.
+- Use clear icons and labels.
+- Respect screen safe areas.
+- Avoid duplicate navigation systems.
+- Keep less-used settings inside the drawer.
+- Ensure keyboard and dialog interactions do not overlap navigation.
+
+Select a layout that provides the best usable screen area rather than displaying too many buttons.
+
+# 13. RESPONSIVE DIALOGS AND INTERACTIVE COMPONENTS
+
+Optimize all UI components for touch.
+
+Review:
+
+- Modal dialogs.
+- Dropdown menus.
+- Tooltips.
+- Date pickers.
+- Select inputs.
+- Popovers.
+- Context menus.
+- Toast notifications.
+- Confirmation dialogs.
+
+Requirements:
+
+- Proper positioning.
+- No viewport overflow.
+- Touch-friendly controls.
+- Correct scrolling.
+- Visible focus states.
+- Keyboard accessibility.
+- Appropriate outside-click behavior.
+
+Avoid hover-only controls.
+
+# 14. TOUCH INTERACTIONS AND MOBILE MICRO-INTERACTIONS
+
+Implement refined mobile interactions.
+
+Include:
+
+- Animated button presses.
+- Subtle transitions.
+- Drawer animation.
+- Loading indicators.
+- Touch feedback.
+- Responsive navigation transitions.
+- Smooth scrolling.
+
+Where appropriate, support:
+
+- Pull-to-refresh for suitable screens.
+- Swipe gestures for explicitly supported navigation actions.
+
+Do not make swipe gestures interfere with normal scrolling or message selection.
+
+Respect reduced-motion preferences.
+
+Avoid unnecessary continuous animations that consume battery.
+
+# 15. PERFORMANCE OPTIMIZATION FOR ANDROID
+
+Performance is a critical priority.
+
+Optimize GuruAI for mid-range and low-end Android devices.
+
+Implement:
+
+- Code splitting.
+- Dynamic imports.
+- Route-level lazy loading.
+- Optimized fonts.
+- Responsive images.
+- Lazy image loading.
+- Reduced bundle size.
+- Efficient React rendering.
+- Efficient event handlers.
+- Limited unnecessary animations.
+- Optimized conversation rendering.
+- Virtualized long lists where useful.
+- Reduced memory usage.
+
+Avoid large unnecessary dependencies.
+
+Keep the application usable on slower mobile networks.
+
+Do not sacrifice core application functionality for aggressive optimization.
+
+# 16. MOBILE NETWORK AND API RELIABILITY
+
+Optimize AI interaction for unstable connections.
+
+Implement:
+
+- Clear network state.
+- Request timeout handling.
+- Safe retry logic.
+- Cancellation where supported.
+- Streaming recovery where feasible.
+- Upload progress.
+- Temporary draft preservation.
+- Duplicate submission protection.
+
+When a network connection fails:
+
+- Preserve the user's unsent input.
+- Show a useful explanation.
+- Provide a retry action.
+- Prevent duplicate AI messages.
+
+Do not automatically submit old drafts without user confirmation.
+
+Preserve existing backend usage limits.
+
+# 17. ANDROID STATUS BAR AND SAFE AREA
+
+Improve the installed and browser-based experience.
+
+Where supported:
+
+- Match browser theme color.
+- Handle device display cutouts.
+- Account for bottom navigation gestures.
+- Respect top safe areas.
+- Support full-height application layouts.
+- Avoid controls being hidden behind system UI.
+
+Use appropriate CSS environment variables for safe-area insets.
+
+Test portrait and landscape orientations.
+
+# 18. ACCESSIBILITY AND MOBILE USABILITY
+
+Implement:
+
+- Readable text scaling.
+- Good color contrast.
+- Large enough touch targets.
+- Screen reader labels.
+- Keyboard accessibility.
+- Clear focus states.
+- Reduced-motion support.
+- Proper form labels.
+- Accessible dialogs.
+- Error announcements.
+
+Allow users to zoom where appropriate.
+
+Do not disable browser zoom unnecessarily.
+
+# 19. DATA PRIVACY AND MOBILE SECURITY
+
+Mobile optimization must never weaken security.
+
+Requirements:
+
+- Preserve Supabase authentication.
+- Use secure session management.
+- Protect all private API routes.
+- Preserve RLS.
+- Secure push subscription records.
+- Validate uploaded files.
+- Protect private offline content.
+- Avoid caching sensitive responses.
+- Use HTTPS for production.
+- Validate external links.
+- Avoid logging credentials or private content.
+
+Do not store authentication tokens or sensitive user data in unsafe local storage.
+
+Treat incoming shared files and external content as untrusted.
+
+# 20. PWA UPDATE MANAGEMENT
+
+Implement reliable application updates.
+
+Features:
+
+- Detect new application versions.
+- Inform users when an update is available.
+- Provide an update action.
+- Refresh safely when appropriate.
+- Clean obsolete caches.
+- Avoid interrupting an active conversation.
+- Maintain compatible cached assets.
+
+Do not force a reload in the middle of an important user operation.
+
+Keep service worker behavior compatible with the deployment environment.
+
+# 21. INSTALLATION AND DEVICE TESTING
+
+Test the real installability and mobile behavior.
+
+### Android Chrome
+
+Test:
+
+- PWA installation.
+- App icon.
+- Standalone mode.
+- Launch URL.
+- Chat interface.
+- Keyboard behavior.
+- File selection.
+- Share sheet.
+- Push notifications where configured.
+- Offline fallback.
+
+### Android Other Browsers
+
+Verify supported functionality and graceful fallbacks.
+
+### iPhone and iPad
+
+Test installation and browser-specific differences.
+
+Do not assume all Android features are available identically on iOS.
+
+### Desktop
+
+Verify the existing desktop layout remains unchanged in functionality.
+
+Test light and dark modes.
+
+# 22. OPTIONAL NATIVE ANDROID EXTENSION
+
+Keep the project architecture ready for a future native Android application.
+
+Do not automatically convert the existing Next.js application into a separate native project.
+
+If the existing project or deployment already includes a Capacitor or native Android layer, preserve and improve it.
+
+Otherwise, prioritize the PWA implementation first.
+
+If native Android integration is proposed, clearly separate:
+
+- Features available in a normal website.
+- Features available in an installed PWA.
+- Features requiring native Android permissions or APIs.
+
+Do not claim native capabilities through ordinary browser APIs.
+
+Do not create a fake APK download or simulated installation workflow.
+
+# 23. TESTING AND QUALITY ASSURANCE
+
+Perform a complete cross-device test.
+
+## A. Layout Tests
+
+- Small Android screens.
+- Large Android screens.
+- Android tablets.
+- iPhones.
+- Desktop browsers.
+- Landscape orientation.
+- Portrait orientation.
+
+## B. Chat Tests
+
+- Open sidebar.
+- Start a new conversation.
+- Send a message.
+- Receive a streaming response.
+- Stop generation.
+- Open chat history.
+- Continue previous conversations.
+- Use Markdown.
+- Copy code.
+- Handle long messages.
+
+## C. Keyboard Tests
+
+- Open keyboard.
+- Expand composer.
+- Send messages.
+- Insert new lines.
+- Scroll conversation.
+- Close keyboard.
+- Check viewport resizing.
+
+## D. PWA Tests
+
+- Install prompt.
+- Manifest validation.
+- Service worker registration.
+- Offline application shell.
+- Cache cleanup.
+- Application update.
+- Standalone display mode.
+
+## E. Notification Tests
+
+- Permission request.
+- Permission denial.
+- Subscription.
+- Unsubscription.
+- Notification click.
+- Notification destination.
+- Backend delivery where configured.
+
+## F. Productivity Tests
+
+- Create tasks.
+- Edit tasks.
+- Manage reminders.
+- Open saved notes.
+- Preserve user data.
+
+## G. Security Tests
+
+- Offline data exposure.
+- Unauthorized push subscription access.
+- Malicious upload.
+- Invalid shared content.
+- Session handling.
+- Cache isolation.
+
+## H. Performance Tests
+
+Evaluate:
+
+- Initial load.
+- Navigation speed.
+- Chat scrolling.
+- Memory consumption.
+- JavaScript bundle size.
+- Image loading.
+- Slow-network behavior.
+
+Fix all major problems.
+
+# 24. FINAL PRESERVATION REQUIREMENTS
+
+These requirements are mandatory:
+
+1. Keep the existing GuruAI project.
+2. Maintain HarshGuruJi branding.
+3. Preserve existing AI APIs.
+4. Preserve existing model configuration.
+5. Preserve user accounts.
+6. Preserve chat history.
+7. Preserve Supabase authentication.
+8. Preserve all existing message limits.
+9. Preserve existing AI tools.
+10. Preserve the Prompt 1–7 implementations.
+11. Do not expose credentials.
+12. Do not create fake offline AI functionality.
+13. Do not introduce fake push notifications.
+14. Do not break the desktop experience.
+15. Do not create a separate app unless explicitly required.
+
+# FINAL EXPECTATION
+
+Deliver a premium, fast, installable, Android-optimized mobile experience for:
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+The application should feel like a professional mobile AI product while maintaining its full web functionality.
+
+Users should be able to install GuruAI, open it from their home screen, chat with AI, explore AI tools, manage conversations, use productivity features, and receive supported notifications through a smooth mobile experience.
+
+Prioritize genuine functionality, usability, speed, mobile compatibility, data protection, and reliability.
+
+Do not build a visual-only PWA demonstration.
+
+This is Prompt 8 of the 10-part GuruAI development series. Keep the application ready for Prompt 9: Advanced Security Auditing, Backend Optimization, API Protection, Database Hardening, and Production Reliability.

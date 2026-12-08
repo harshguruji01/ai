@@ -1,0 +1,354 @@
+# PROMPT 1: Build GuruAI — A Complete Professional AI Chatbot Platform
+
+Act as a senior full-stack developer, AI architect, UI/UX designer, and software engineer. Build a complete, production-ready AI chatbot web application named **GuruAI**, developed by **HarshGuruJi**.
+
+## 1. Project Objective
+
+Create a professional, intelligent, modern AI assistant platform inspired by the usability and functionality of ChatGPT and Google Gemini.
+
+GuruAI must work as an everyday AI assistant for students, developers, professionals, and general users.
+
+It must be a fully functional application, not a static UI prototype or landing-page-only website.
+
+**Branding:**
+- Application Name: GuruAI
+- Developer: HarshGuruJi
+- Website: https://ai.webguruji.online
+- Tagline: Your Everyday AI Assistant.
+
+## 2. Core Technology
+
+Use the following technology stack:
+
+- Next.js with App Router.
+- React.js.
+- Tailwind CSS.
+- JavaScript or TypeScript.
+- Lucide Icons.
+- Supabase Authentication.
+- Supabase Database.
+- Existing configured AI APIs and backend services.
+
+IMPORTANT:
+Preserve existing project configurations, API integrations, environment variables, backend functionality, and existing message limits. Never replace working APIs or remove existing functionality.
+
+## 3. Complete Website Structure
+
+Build all essential application pages with complete content and functional navigation.
+
+### A. Main Chat Page
+Route: `/`
+
+Create the primary AI chat interface featuring:
+
+- GuruAI welcome screen.
+- Personalized greeting.
+- Large, centered AI chat input.
+- New Chat button.
+- Conversation suggestions.
+- AI response area.
+- Message streaming interface.
+- Markdown rendering.
+- Code syntax highlighting.
+- Copy response button.
+- Regenerate response.
+- Stop generating button.
+- Message feedback.
+- Auto-scroll.
+- Loading and typing indicators.
+
+Add useful suggested prompts:
+
+- Explain something to me.
+- Write code.
+- Help with homework.
+- Generate creative ideas.
+- Summarize documents.
+- Plan my day.
+
+### B. Authentication Pages
+
+Create complete authentication interfaces:
+
+1. `/login`
+2. `/signup`
+3. `/forgot-password`
+4. `/reset-password`
+
+Features:
+- Email and password authentication.
+- Google authentication if configured.
+- Password visibility toggle.
+- Form validation.
+- Authentication error handling.
+- Loading indicators.
+- Session persistence.
+- Secure logout.
+- Redirect after successful login.
+
+Allow visitors to explore the permitted application experience while restricting account-only features appropriately.
+
+### C. Chat History
+
+Implement a complete conversation management system:
+
+- Automatically save conversations for authenticated users.
+- Display chat history in the sidebar.
+- Organize conversations by date.
+- Search previous conversations.
+- Rename conversations.
+- Delete conversations with confirmation.
+- Create new conversations.
+- Reopen previous conversations.
+- Preserve message order.
+- Support conversation persistence after refreshing.
+
+### D. User Profile
+
+Route: `/profile`
+
+Include:
+- Profile picture.
+- Username.
+- Full name.
+- Email address.
+- Account information.
+- Edit profile.
+- Change password.
+- Account preferences.
+- Logout option.
+
+### E. Settings
+
+Route: `/settings`
+
+Create organized settings sections:
+
+1. General Settings.
+2. Appearance.
+3. Theme Preferences.
+4. Chat Preferences.
+5. Notification Settings.
+6. Privacy Settings.
+7. Account Settings.
+8. Data Management.
+
+Include functional controls wherever applicable.
+
+### F. Explore AI
+
+Route: `/explore`
+
+Create an attractive discovery page containing:
+
+- AI capabilities.
+- Programming assistance.
+- Education assistance.
+- Writing assistance.
+- Productivity.
+- Creative assistance.
+- Logical reasoning.
+- Everyday problem-solving.
+
+Each section must have meaningful content and working navigation.
+
+### G. Help & Support
+
+Create:
+
+- `/help`
+- `/faq`
+- `/contact`
+- `/privacy`
+- `/terms`
+
+Provide meaningful, properly structured content instead of empty placeholder pages.
+
+Include searchable FAQs, support information, privacy explanations, and terms of service.
+
+## 4. Professional Application Layout
+
+Create a consistent application shell.
+
+### Left Sidebar
+
+Include:
+
+- GuruAI logo.
+- New Chat.
+- Search Chats.
+- Chat History.
+- Recent Conversations.
+- Explore.
+- Settings.
+- Help & Support.
+- User Profile.
+- Logout.
+
+The sidebar must support:
+- Expand and collapse.
+- Smooth animations.
+- Scrollable conversation history.
+- Active page highlighting.
+- Responsive mobile drawer.
+
+### Main Chat Area
+
+The central area must contain:
+
+- Header navigation.
+- Current conversation title.
+- AI response container.
+- Message composer.
+- Suggested prompts when no conversation exists.
+
+### Chat Input Bar
+
+Create a premium, responsive message composer with:
+
+- Multiline text input.
+- Send button.
+- Enter to send.
+- Shift + Enter for a new line.
+- Attachment button with a functional upload flow if supported.
+- Character and input validation.
+- Disabled/loading states.
+- Animated button interactions.
+
+Never display non-functional controls as if they work.
+
+## 5. AI Chat Functionality
+
+Integrate the existing configured AI backend.
+
+Implement:
+
+- Real-time AI responses.
+- Streaming responses where supported.
+- Conversation context.
+- Multi-turn conversations.
+- Error handling.
+- Retry functionality.
+- Response cancellation where supported.
+- Safe rendering of AI-generated Markdown and code.
+
+Maintain the existing AI model configuration and API limits.
+
+Never expose API keys or secret credentials in frontend code.
+
+## 6. Modern UI/UX Design
+
+Create a premium interface with:
+
+- Minimal and elegant design.
+- Professional typography.
+- Consistent spacing.
+- Rounded interface elements.
+- Subtle borders.
+- Beautiful light and dark themes.
+- Smooth transitions.
+- Professional icons.
+- Clean message bubbles.
+- Attractive empty states.
+- Responsive animations.
+
+Design inspiration:
+- ChatGPT interface.
+- Google Gemini interface.
+- Modern productivity applications.
+
+Use these products as usability references, not as exact copies of their branding or proprietary assets.
+
+Brand the complete interface exclusively as GuruAI.
+
+## 7. Responsive Design
+
+The entire application must work correctly on:
+
+- Desktop computers.
+- Laptops.
+- Android smartphones.
+- Tablets.
+- Different screen resolutions.
+
+Mobile requirements:
+
+- Collapsible sidebar drawer.
+- Full-width chat composer.
+- Touch-friendly controls.
+- Proper keyboard handling.
+- Responsive typography.
+- No horizontal overflow.
+- Proper viewport height management.
+- Accessible navigation.
+
+## 8. Database Architecture
+
+Use Supabase with a properly structured database.
+
+Create the necessary tables:
+
+- `profiles`
+- `conversations`
+- `messages`
+- `user_preferences`
+
+Requirements:
+
+- Secure user-specific data access.
+- Proper foreign keys.
+- Database indexes.
+- Row Level Security (RLS).
+- Authenticated ownership checks.
+- Correct timestamps.
+- Persistent conversation storage.
+
+Users must never access another user's private conversations or profile data.
+
+## 9. Security & Reliability
+
+Implement:
+
+- Secure authentication.
+- Server-side API requests.
+- Environment variable protection.
+- Input validation.
+- Safe Markdown rendering.
+- Upload validation.
+- Rate-limit compliance.
+- Secure database queries.
+- Error boundaries.
+- Proper session management.
+
+Never bypass authentication, API restrictions, or existing usage limits.
+
+Treat user-provided content as untrusted input.
+
+## 10. Final Development Requirements
+
+Before completing the implementation:
+
+1. Inspect the existing project structure.
+2. Understand the current API and database configuration.
+3. Preserve all existing working features.
+4. Implement all required pages.
+5. Connect navigation and functionality.
+6. Test authentication flows.
+7. Test conversation persistence.
+8. Test mobile and desktop layouts.
+9. Fix console errors and broken routes.
+10. Verify that all visible controls perform their intended actions.
+
+Do not leave empty pages, dummy buttons, placeholder sections, or fake AI responses.
+
+## Final Objective
+
+Deliver a complete, functional, responsive AI chatbot website named:
+
+**GuruAI — by HarshGuruJi**
+
+The result should feel like a professional everyday AI assistant platform that users can comfortably use for studying, coding, writing, research, creativity, and daily productivity.
+
+Build the actual application, not merely a design preview.
+
+**IMPORTANT: This is Prompt 1 of a 10-prompt development series. Build a strong, maintainable foundation so that subsequent prompts can upgrade and extend the same project without breaking existing functionality.**

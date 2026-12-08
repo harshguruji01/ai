@@ -1,0 +1,742 @@
+# PROMPT 5: Build an Advanced Chat History, Conversation Management and Synchronization System for GuruAI
+
+Act as a senior full-stack engineer, database architect, frontend specialist, and AI application developer.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** application with a powerful, intelligent, fast, and production-ready conversation management system inspired by the usability of ChatGPT and Google Gemini.
+
+Website: https://ai.webguruji.online
+
+This is Prompt 5 of a 10-part development series.
+
+IMPORTANT: Continue working inside the existing GuruAI project established in Prompts 1–4. Do not create a separate application, duplicate the database, or replace existing functionality.
+
+# 1. PRIMARY OBJECTIVE
+
+Build a complete conversation history management system that allows users to organize and manage all their AI conversations efficiently.
+
+Users must be able to:
+
+- Automatically save conversations.
+- Access previous chats.
+- Search chat history.
+- Rename conversations.
+- Pin important chats.
+- Archive conversations.
+- Restore archived conversations.
+- Delete unwanted conversations.
+- Organize conversations into folders.
+- Add custom labels where supported.
+- Switch between conversations.
+- Continue old conversations.
+- Manage long conversation histories.
+- Synchronize conversations across devices.
+
+The entire system must work with the existing GuruAI AI chat engine and Supabase backend.
+
+# 2. EXISTING SYSTEM AUDIT
+
+Before implementation, inspect the existing application.
+
+Identify:
+
+- Current conversations table.
+- Current messages table.
+- Existing user identifiers.
+- Conversation-to-message relationships.
+- Existing chat history components.
+- Current sidebar navigation.
+- Existing AI streaming implementation.
+- Conversation title generation logic.
+- Existing Supabase RLS policies.
+- Existing deletion and update operations.
+
+Reuse the existing database structure wherever possible.
+
+IMPORTANT PRESERVATION RULES:
+
+- Do not create duplicate conversations or message tables unnecessarily.
+- Do not delete existing conversations.
+- Do not recreate existing user accounts.
+- Do not break existing conversation identifiers.
+- Do not lose existing messages.
+- Do not disconnect conversations from their owners.
+- Do not modify existing AI model configurations.
+- Do not change existing message limits.
+- Preserve all Prompt 1–4 functionality.
+
+Use safe database migrations and backward-compatible changes.
+
+# 3. ADVANCED CHAT HISTORY SIDEBAR
+
+Completely upgrade the existing GuruAI sidebar.
+
+Create a professional conversation navigation interface.
+
+### Sidebar Header
+
+Include:
+
+- GuruAI logo.
+- Application name.
+- Collapse and expand control.
+- New Chat button.
+
+### Navigation Section
+
+Include:
+
+1. New Chat.
+2. Search Chats.
+3. Explore.
+4. All Chats.
+5. Pinned Chats.
+6. Archived Chats.
+7. Folders.
+
+Keep navigation simple, intuitive, and visually consistent with Prompt 2.
+
+### Conversation Sections
+
+Organize recent conversations into meaningful date groups:
+
+- Today.
+- Yesterday.
+- Previous 7 Days.
+- Previous 30 Days.
+- Older.
+
+Use the conversation's actual timestamp and the user's local timezone.
+
+The grouping must update automatically as dates change.
+
+### Sidebar Behavior
+
+Implement:
+
+- Smooth expand/collapse animations.
+- Scrollable conversation history.
+- Active conversation highlighting.
+- Hover actions.
+- Context menus.
+- Responsive mobile drawer.
+- Proper loading states.
+- Empty states.
+- Search results.
+- Keyboard accessibility.
+
+Do not allow lengthy conversation lists to make the application slow.
+
+# 4. AUTOMATIC CONVERSATION SAVING
+
+Every eligible authenticated conversation must be saved automatically.
+
+### Conversation Creation
+
+When a user starts a new chat:
+
+1. Create a new conversation record when appropriate.
+2. Associate it with the authenticated user.
+3. Store messages in the correct conversation.
+4. Save the conversation timestamp.
+5. Display the conversation in chat history.
+
+Avoid creating empty or duplicate conversations unnecessarily.
+
+### Message Persistence
+
+Save:
+
+- User messages.
+- AI responses.
+- Message roles.
+- Message ordering.
+- Creation timestamps.
+- Relevant generation status.
+- Supported attachment references.
+
+Ensure streaming responses are persisted correctly.
+
+If generation fails or is cancelled, store an accurate status instead of displaying a misleading completed response.
+
+### Auto-Save Requirements
+
+- Save changes reliably.
+- Prevent duplicate submissions.
+- Handle temporary network failures.
+- Retry safe persistence operations.
+- Provide clear save status where useful.
+- Avoid excessive database writes.
+- Preserve message order.
+
+The user must not lose a conversation simply because the browser is refreshed.
+
+# 5. AUTOMATIC CHAT TITLE GENERATION
+
+Implement intelligent conversation title generation.
+
+When a conversation begins, generate a short, meaningful title based on the initial user message.
+
+Examples:
+
+User: Explain photosynthesis in simple language.
+
+Title: Understanding Photosynthesis.
+
+User: Create a responsive HTML website.
+
+Title: Responsive HTML Website.
+
+### Requirements
+
+- Generate concise titles.
+- Prefer meaningful keywords.
+- Avoid generic titles such as "New Chat" wherever possible.
+- Avoid including private or sensitive content unnecessarily.
+- Generate titles using the existing AI service where appropriate.
+- Use a fallback title if generation fails.
+- Never block conversation creation while waiting for a title.
+
+### Manual Rename
+
+Users must also be able to rename conversations manually.
+
+When renamed manually, preserve the user's chosen title rather than automatically overwriting it.
+
+# 6. ADVANCED CHAT SEARCH
+
+Create a powerful search system.
+
+Add a search option in the sidebar.
+
+### Search Capabilities
+
+Allow users to search:
+
+- Conversation titles.
+- User messages.
+- AI response content.
+- Relevant conversation metadata.
+
+### Search Interface
+
+Include:
+
+- Search input.
+- Search icon.
+- Clear button.
+- Search loading indicator.
+- Matching results.
+- Empty search state.
+- No-results message.
+
+### Search Behavior
+
+- Search should update efficiently.
+- Support partial keyword matching.
+- Ignore unnecessary whitespace.
+- Handle case differences.
+- Highlight matching terms where practical.
+- Allow users to open the matching conversation.
+- Navigate to the relevant message when possible.
+
+### Search Performance
+
+Use appropriate database queries and indexes.
+
+For a large history, implement server-side search or PostgreSQL full-text search where appropriate.
+
+Do not load every message from every conversation into the browser just to search.
+
+All search queries must be restricted to the authenticated user's authorized records.
+
+# 7. PIN IMPORTANT CONVERSATIONS
+
+Implement a Pin Conversation feature.
+
+Users should be able to pin important conversations.
+
+### Features
+
+- Pin a conversation.
+- Unpin a conversation.
+- Display pinned chats in a separate sidebar section.
+- Keep pinned conversations visually distinguishable.
+- Persist pin status.
+- Synchronize changes across devices.
+
+Pinned conversations should appear in a predictable order.
+
+Add a context menu with a Pin/Unpin action.
+
+Do not create duplicate entries when a conversation is pinned.
+
+# 8. ARCHIVE AND RESTORE SYSTEM
+
+Implement a complete archive system.
+
+### Archive
+
+Allow users to move conversations into an archived section without deleting them.
+
+Requirements:
+
+- Archive conversation.
+- Hide archived conversations from the default recent history.
+- Preserve messages and attachments.
+- Keep the conversation searchable according to the chosen search filters.
+- Persist archive status.
+
+### Restore
+
+Allow users to:
+
+- Open archived conversations.
+- Restore archived conversations.
+- Move restored conversations back into normal history.
+
+### Archive Management
+
+Create a dedicated Archived Chats interface.
+
+Include:
+- Conversation title.
+- Archive timestamp.
+- Open action.
+- Restore action.
+- Delete action.
+
+Archiving must never silently destroy conversation data.
+
+# 9. DELETE CONVERSATIONS
+
+Implement secure conversation deletion.
+
+### Individual Deletion
+
+Users must be able to delete a specific conversation.
+
+Before deletion:
+- Display a confirmation dialog.
+- Identify the conversation being deleted.
+- Clearly explain the action.
+
+After confirmation:
+- Remove it from normal history.
+- Apply the defined deletion policy.
+- Ensure deleted conversations are no longer accessible.
+
+### Delete All Conversations
+
+Provide an optional bulk deletion feature inside the appropriate settings area.
+
+Requirements:
+- Explicit confirmation.
+- Clear warning.
+- Correct user ownership verification.
+- Safe database operations.
+- Accurate completion feedback.
+
+### Deletion Security
+
+- Users can delete only their own conversations.
+- Validate ownership on the server.
+- Enforce RLS.
+- Prevent cross-user deletion.
+- Clean up associated data according to the retention policy.
+- Do not expose privileged deletion operations to the frontend.
+
+Use a soft-delete workflow if restoration or recovery is supported. Otherwise, use a documented permanent deletion workflow.
+
+Never confuse archive and delete operations.
+
+# 10. FOLDER ORGANIZATION SYSTEM
+
+Create a folder-based conversation organizer.
+
+Users should be able to create custom folders.
+
+Examples:
+
+- Study.
+- Programming.
+- Personal Projects.
+- Research.
+- Business.
+- Ideas.
+
+### Folder Features
+
+- Create folder.
+- Rename folder.
+- Change folder icon where supported.
+- Assign conversations to a folder.
+- Remove conversations from a folder.
+- Delete folders.
+- View conversations within folders.
+
+### Important Folder Behavior
+
+Deleting a folder must not automatically delete its conversations.
+
+Instead, return those conversations to the default uncategorized section.
+
+A conversation should belong to the user's own organization space only.
+
+Implement proper ordering and ownership validation.
+
+# 11. CONVERSATION CONTEXT AND RESUME
+
+Make every previous conversation resumable.
+
+When a user opens an old conversation:
+
+1. Load the correct conversation.
+2. Retrieve its messages in the correct order.
+3. Restore the conversation title.
+4. Restore supported message metadata.
+5. Display previous AI responses correctly.
+6. Allow new messages to continue the conversation.
+7. Preserve the context management behavior from Prompt 3.
+
+The AI must understand relevant earlier messages when the user continues the conversation.
+
+Do not start a new conversation when the user selects an existing chat.
+
+Do not accidentally attach messages to the wrong conversation.
+
+# 12. CONVERSATION MENU AND QUICK ACTIONS
+
+Every conversation should have an accessible context menu.
+
+Actions:
+
+- Open.
+- Rename.
+- Pin or Unpin.
+- Archive.
+- Move to Folder.
+- Share, if supported.
+- Delete.
+
+Requirements:
+
+- Professional dropdown menu.
+- Correct icon for every action.
+- Keyboard accessibility.
+- Confirmation for destructive actions.
+- Mobile-friendly touch interactions.
+- Appropriate success and error feedback.
+
+Avoid excessive menu options that make the interface difficult to use.
+
+# 13. CHAT SHARING SYSTEM
+
+Prepare a secure optional conversation sharing feature.
+
+Where implemented, users may generate a shareable link to a conversation.
+
+### Sharing Requirements
+
+- Explicit user action.
+- Clear sharing confirmation.
+- Read-only shared view by default.
+- Do not expose account credentials.
+- Do not expose private profile information unnecessarily.
+- Do not share conversations automatically.
+- Provide an option to disable a previously generated share link.
+- Validate share tokens server-side.
+- Prevent unauthorized access to private conversations.
+
+A shared conversation must not grant access to the owner's account or other conversations.
+
+If secure sharing is not implemented, hide the action instead of showing a dummy button.
+
+# 14. MULTI-DEVICE SYNCHRONIZATION
+
+Ensure conversations synchronize across devices.
+
+Example:
+
+A user opens GuruAI on a desktop, creates a conversation, then logs into the same account on an Android phone.
+
+The new conversation should appear in the phone's history.
+
+Synchronization requirements:
+
+- Database-backed persistence.
+- Accurate ordering.
+- Proper update handling.
+- Consistent pinned status.
+- Consistent archived status.
+- Folder synchronization.
+- Rename synchronization.
+- Deletion synchronization.
+
+Use Supabase Realtime where it provides a genuine benefit.
+
+Otherwise, use reliable database refresh and synchronization mechanisms.
+
+Handle stale data and concurrent updates safely.
+
+Do not overwrite newer server data with older client state.
+
+# 15. PAGINATION AND LARGE HISTORY OPTIMIZATION
+
+The system must remain fast even when users have thousands of conversations.
+
+Implement:
+
+- Server-side pagination.
+- Cursor-based loading where appropriate.
+- Lazy loading.
+- Efficient indexes.
+- Limited initial history loading.
+- Incremental search.
+- Efficient message retrieval.
+- Virtualized lists where needed.
+
+Do not load the complete conversation history immediately.
+
+Display recent conversations first and fetch older entries when needed.
+
+Avoid unnecessary API requests and repeated database queries.
+
+# 16. DATABASE ARCHITECTURE
+
+Review existing database tables before modifying anything.
+
+Reuse the current `conversations` and `messages` tables wherever possible.
+
+Potential additions to the existing conversation structure:
+
+- title.
+- pinned.
+- archived_at.
+- folder_id.
+- updated_at.
+- deleted_at, if using soft deletion.
+- title_source or equivalent metadata, if required.
+
+Potential folder structure:
+
+`chat_folders`
+
+- id
+- user_id
+- name
+- icon
+- sort_order
+- created_at
+- updated_at
+
+Only introduce fields that are actually required.
+
+### Database Requirements
+
+- Proper foreign keys.
+- Unique identifiers.
+- User ownership.
+- Efficient indexes.
+- Appropriate timestamps.
+- Consistent message ordering.
+- Referential integrity.
+- Safe migrations.
+
+Do not create duplicate tables or duplicate message records.
+
+# 17. SUPABASE SECURITY AND RLS
+
+Security is mandatory.
+
+Enforce:
+
+- Users can access only their own private conversations.
+- Users can modify only their own conversation titles.
+- Users can pin only their own conversations.
+- Users can archive only their own conversations.
+- Users can manage only their own folders.
+- Users cannot move another user's conversation.
+- Users cannot delete another user's messages.
+- Folder ownership must be validated.
+- Any share-link access must use a separate controlled authorization mechanism.
+
+Use Supabase Row Level Security and server-side checks.
+
+Never disable RLS to simplify implementation.
+
+Never expose the service-role key in frontend code.
+
+# 18. PREMIUM USER INTERFACE
+
+Integrate everything into the existing Prompt 2 design system.
+
+Do not redesign the application from scratch.
+
+### Sidebar Experience
+
+Create:
+
+- Search bar.
+- New Chat button.
+- Pinned section.
+- Recent history.
+- Date grouping.
+- Folder navigation.
+- Archived chats navigation.
+- Profile footer.
+
+### Search Experience
+
+Use a polished search dialog or dedicated search interface.
+
+Include useful keyboard shortcuts where appropriate.
+
+### Conversation Menus
+
+Implement smooth, lightweight dropdowns and confirmation dialogs.
+
+### Empty States
+
+Create proper empty states for:
+
+- No conversation history.
+- No search results.
+- No pinned conversations.
+- No archived conversations.
+- No folders.
+
+Provide appropriate next actions.
+
+# 19. MOBILE AND RESPONSIVE EXPERIENCE
+
+Optimize the complete history system for Android, tablets, and desktop.
+
+Android:
+- Slide-out navigation drawer.
+- Full-width search experience.
+- Touch-friendly conversation menus.
+- Proper folder navigation.
+- Responsive confirmation dialogs.
+- No horizontal overflow.
+- Smooth navigation back to conversations.
+
+Desktop:
+- Collapsible sidebar.
+- Efficient history navigation.
+- Hover actions.
+- Keyboard shortcuts.
+- Scrollable conversation list.
+
+Tablet:
+- Adaptive sidebar width.
+- Comfortable navigation.
+- Touch-friendly controls.
+
+Ensure mobile interactions do not depend exclusively on hover.
+
+# 20. ACCESSIBILITY AND USER EXPERIENCE
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus states.
+- Semantic controls.
+- Accessible menu labels.
+- Accessible dialogs.
+- Screen-reader-friendly actions.
+- Loading announcements where appropriate.
+- Reduced-motion support.
+- Clear error and success messages.
+
+Use consistent icons, spacing, typography, and interaction patterns.
+
+# 21. TESTING AND QUALITY ASSURANCE
+
+Test all features using real authenticated user accounts.
+
+### Conversation Tests
+
+- Create a new conversation.
+- Save user and AI messages.
+- Reload the page.
+- Open an existing conversation.
+- Continue an old conversation.
+- Switch between several chats.
+
+### Management Tests
+
+- Rename conversations.
+- Pin and unpin chats.
+- Archive conversations.
+- Restore archived chats.
+- Create folders.
+- Rename folders.
+- Move conversations between folders.
+- Delete individual conversations.
+- Delete folders without deleting conversations.
+
+### Search Tests
+
+- Search by title.
+- Search by message.
+- Search partial keywords.
+- Search with different capitalization.
+- Test empty results.
+- Open matching messages.
+
+### Synchronization Tests
+
+- Desktop to mobile.
+- Mobile to desktop.
+- Rename synchronization.
+- Pin synchronization.
+- Archive synchronization.
+- Delete synchronization.
+
+### Security Tests
+
+- Attempt cross-user conversation access.
+- Attempt cross-user folder access.
+- Attempt unauthorized updates.
+- Attempt unauthorized deletion.
+- Test RLS policies.
+- Test shared-link permissions.
+
+### Performance Tests
+
+Test with a large number of conversations and messages.
+
+Fix significant issues and verify that the system remains responsive.
+
+# 22. FINAL PRESERVATION REQUIREMENTS
+
+These requirements are mandatory:
+
+1. Continue using the same GuruAI project.
+2. Keep GuruAI branding by HarshGuruJi.
+3. Preserve all existing user accounts.
+4. Preserve existing conversation IDs.
+5. Preserve all existing chat messages.
+6. Preserve AI streaming functionality.
+7. Preserve existing API integrations.
+8. Preserve existing message limits.
+9. Preserve the Prompt 1–4 functionality.
+10. Never replace real conversation data with dummy data.
+
+Do not perform destructive database migrations without a safe migration and recovery strategy.
+
+# FINAL EXPECTATION
+
+Deliver a complete, advanced, professional conversation management system for:
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+Users must be able to manage their entire AI conversation history effortlessly, with reliable persistence, powerful search, intuitive organization, secure access, and cross-device synchronization.
+
+All visible features must be genuinely functional and connected to the existing backend.
+
+Do not create a UI-only demonstration.
+
+This is Prompt 5 of the 10-part development series. Keep the architecture ready for Prompt 6: Advanced User Dashboard, Profile, Personalization and Settings System.

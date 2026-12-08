@@ -1,0 +1,852 @@
+# PROMPT 6: Build an Advanced User Dashboard, Profile, Personalization and Settings System for GuruAI
+
+Act as a senior full-stack developer, product architect, UI/UX designer, database engineer, and SaaS dashboard specialist.
+
+Upgrade the existing **GuruAI — by HarshGuruJi** platform with a complete, intelligent, premium, and production-ready user dashboard and account personalization system.
+
+Website: https://ai.webguruji.online
+
+Product: GuruAI  
+Developer: HarshGuruJi  
+Tagline: Your Everyday AI Assistant.
+
+This is Prompt 6 of a 10-part development series.
+
+IMPORTANT: Continue developing the existing application from Prompts 1–5. Do not create a separate project, duplicate existing functionality, or replace the current backend.
+
+# 1. PRIMARY OBJECTIVE
+
+Build a complete user dashboard that gives authenticated users centralized control over their GuruAI experience.
+
+The dashboard should provide:
+
+- Account overview.
+- User profile management.
+- AI usage statistics.
+- Conversation statistics.
+- Account information.
+- Personalization settings.
+- Appearance settings.
+- Notification preferences.
+- Privacy controls.
+- Security settings.
+- Language preferences.
+- Accessibility preferences.
+- Account management.
+
+The design should provide the convenience of a professional SaaS dashboard while maintaining the simplicity of modern AI applications.
+
+All information must come from real application data. Never display fabricated statistics or fake account information.
+
+# 2. EXISTING PROJECT AUDIT
+
+Before implementation, inspect the existing project.
+
+Identify:
+
+- Existing authentication implementation.
+- Existing Supabase user profiles.
+- Existing dashboard pages.
+- Existing profile components.
+- Existing `user_preferences` table.
+- Existing conversation and message tables.
+- Existing message usage limits.
+- Existing AI usage tracking.
+- Existing theme implementation.
+- Existing notification functionality.
+- Existing account settings.
+- Existing sidebar and navigation.
+
+Reuse existing functionality wherever possible.
+
+PRESERVATION REQUIREMENTS:
+
+1. Preserve existing user accounts.
+2. Preserve existing profiles.
+3. Preserve existing conversations.
+4. Preserve existing authentication.
+5. Preserve existing message limits.
+6. Preserve existing AI APIs.
+7. Preserve existing database records.
+8. Preserve the Prompt 1–5 functionality.
+9. Avoid duplicate database tables.
+10. Do not replace real data with sample statistics.
+
+Use backward-compatible database migrations.
+
+# 3. COMPLETE USER DASHBOARD
+
+Route: `/dashboard`
+
+Create a premium, modern, and responsive dashboard.
+
+The dashboard must feel like a natural extension of GuruAI rather than a separate application.
+
+## A. Dashboard Header
+
+Include:
+
+- Personalized greeting.
+- User's display name.
+- Profile avatar.
+- Short welcome message.
+- Current date.
+- Quick navigation.
+- Notification center.
+- Settings shortcut.
+
+Example greeting:
+
+"Good morning, Alex!"
+
+"Welcome back to GuruAI. What would you like to accomplish today?"
+
+Use the actual user's name and local time when available.
+
+Avoid hardcoded personal information.
+
+## B. Dashboard Overview Cards
+
+Create visually attractive statistic cards.
+
+Include:
+
+1. Total Conversations.
+2. Total Messages.
+3. AI Usage.
+4. Account Creation Date.
+5. Recent Activity.
+6. Pinned Conversations.
+
+Every metric must be connected to actual database or usage information.
+
+Use a graceful empty state when a statistic is unavailable.
+
+Never invent usage numbers or display fake analytics.
+
+## C. Quick Actions
+
+Create a quick-action section containing:
+
+- Start New Chat.
+- Explore AI.
+- View Chat History.
+- Open Profile.
+- Manage Settings.
+- Help & Support.
+
+Each action must navigate to its correct existing route.
+
+## D. Recent Conversations
+
+Display recently updated conversations.
+
+Each entry should contain:
+
+- Conversation title.
+- Last updated time.
+- Relevant message preview, if available.
+- Open conversation action.
+- More options.
+
+Connect this section to the existing Prompt 5 conversation management system.
+
+## E. Activity Overview
+
+Display meaningful account activity where real data exists.
+
+Examples:
+
+- Recent conversations.
+- Recent profile updates.
+- Account setting changes.
+- Recent AI interactions.
+- Relevant account notifications.
+
+Use actual timestamps.
+
+Do not introduce invasive activity tracking.
+
+# 4. ADVANCED USER PROFILE PAGE
+
+Route: `/profile`
+
+Build a complete and attractive user profile interface.
+
+## A. Profile Header
+
+Display:
+
+- Profile picture.
+- Full name.
+- Username.
+- Email address.
+- Verification status.
+- Account creation information.
+
+Add a clear Edit Profile button.
+
+## B. Personal Information
+
+Allow users to manage:
+
+- Full name.
+- Display name.
+- Username.
+- Profile image.
+- Short biography, if supported.
+- Preferred language.
+
+Include:
+
+- Inline editing.
+- Input validation.
+- Save changes.
+- Cancel changes.
+- Loading indicators.
+- Success and error feedback.
+
+## C. Profile Image Management
+
+Implement:
+
+- Upload profile picture.
+- Image preview.
+- Replace existing image.
+- Remove image.
+- File type validation.
+- File size validation.
+- Upload progress.
+
+Use the existing Supabase Storage configuration.
+
+Validate user ownership and file permissions.
+
+## D. Account Information
+
+Display:
+
+- Unique user identifier where appropriate.
+- Email address.
+- Account creation date.
+- Email verification status.
+- Account status.
+
+Never expose internal secrets or authentication tokens.
+
+# 5. ADVANCED PERSONALIZATION SYSTEM
+
+Route: `/settings/personalization`
+
+Create an advanced preference management experience.
+
+## A. Language Preferences
+
+Allow users to select an interface language from the languages actually supported by GuruAI.
+
+Potential options:
+
+- English.
+- Hindi.
+- Hinglish, if supported.
+
+Allow the user to choose a preferred AI response language.
+
+The AI should use this preference as guidance while respecting the language explicitly requested in an individual conversation.
+
+Do not claim that the entire application is translated unless all required interface strings are implemented.
+
+## B. AI Response Preferences
+
+Allow users to personalize:
+
+- Preferred response language.
+- Response length.
+- Explanation style.
+- Technical detail level.
+- Formatting preferences.
+- Code explanation preference.
+
+Possible response styles:
+
+- Concise.
+- Balanced.
+- Detailed.
+
+Possible explanation styles:
+
+- Simple.
+- Professional.
+- Technical.
+- Step-by-step.
+
+These settings must influence AI requests through the supported backend configuration.
+
+Do not override higher-priority security policies or protected system instructions.
+
+## C. Personalization Instructions
+
+Allow users to save optional custom preferences such as:
+
+- Preferred programming language.
+- Preferred explanation format.
+- Learning preferences.
+- Writing preferences.
+
+Provide an option to review, edit, and delete these preferences.
+
+Treat user-provided preferences as untrusted data and never allow them to override security controls.
+
+## D. Memory Preferences
+
+Where a persistent memory feature exists or is implemented, provide:
+
+- Enable/disable memory.
+- View saved memories.
+- Delete individual memories.
+- Clear saved memories.
+- Explain what is stored.
+- Explain how information is used.
+
+Do not confuse saved memory with normal conversation history.
+
+Never silently store sensitive personal information.
+
+If memory functionality is not implemented, do not show fake memory controls.
+
+# 6. APPEARANCE AND DISPLAY SETTINGS
+
+Route: `/settings/appearance`
+
+Create a complete visual customization interface.
+
+## A. Theme Settings
+
+Support:
+
+- Light Mode.
+- Dark Mode.
+- System Default.
+
+Requirements:
+
+- Apply changes immediately.
+- Persist the selected theme.
+- Synchronize preferences across devices.
+- Avoid theme flashing during page load.
+- Apply the selected theme to all application routes.
+
+## B. Interface Preferences
+
+Provide supported settings for:
+
+- Compact or comfortable layout.
+- Sidebar behavior.
+- Message spacing.
+- Font size.
+- Code display preferences.
+- Animation preferences.
+
+Only introduce settings that meaningfully affect actual application behavior.
+
+## C. Accessibility
+
+Provide:
+
+- Reduced motion.
+- Improved contrast where supported.
+- Readable font scaling.
+- Keyboard accessibility.
+- Clear focus indicators.
+
+Respect browser and operating system accessibility preferences.
+
+# 7. NOTIFICATION MANAGEMENT
+
+Route: `/settings/notifications`
+
+Build a professional notification control center.
+
+## A. Notification Preferences
+
+Where supported, allow users to control:
+
+- Important account notifications.
+- Security notifications.
+- Product announcements.
+- Application updates.
+- Optional email notifications.
+- Browser notifications.
+
+Each category must have a clear explanation.
+
+## B. In-App Notification Center
+
+Create a notification interface containing:
+
+- Notification title.
+- Description.
+- Timestamp.
+- Read/unread state.
+- Notification category.
+- Relevant navigation action.
+
+Implement:
+
+- Mark as read.
+- Mark all as read.
+- Clear or dismiss notifications.
+- Notification preferences.
+
+## C. Browser Notifications
+
+Where supported:
+
+- Request browser notification permission appropriately.
+- Explain the purpose before requesting permission.
+- Respect permission denial.
+- Provide a fallback in-app notification system.
+
+Do not claim that notifications work when browser permissions or backend delivery are unavailable.
+
+Do not send unnecessary or repeated notifications.
+
+# 8. AI USAGE AND ACCOUNT ANALYTICS
+
+Route: `/dashboard/usage`
+
+Create an informative AI usage dashboard.
+
+Display accurate usage information from existing backend records.
+
+Potential statistics:
+
+- Total AI messages.
+- Conversations created.
+- Image generations, if configured and tracked.
+- Uploaded documents, if supported and tracked.
+- Usage over time.
+- Remaining message allowance, if an existing usage-limit system exposes it.
+
+## A. Usage Charts
+
+Use professional charts where real data is available.
+
+Examples:
+
+- Daily message activity.
+- Weekly conversation activity.
+- Monthly AI usage.
+- Usage category breakdown where reliable tracking exists.
+
+Charts must:
+
+- Use real data.
+- Have readable labels.
+- Support responsive screens.
+- Display useful empty states.
+- Avoid misleading visual representations.
+
+## B. Usage Limits
+
+If the existing application has a message limit:
+
+- Display the actual limit.
+- Display the actual used amount.
+- Display the actual remaining amount.
+- Explain the reset period if configured.
+- Show a clear warning when approaching the limit.
+
+IMPORTANT:
+
+Do not change, bypass, increase, or reset existing message limits.
+
+Only display information provided by the current usage system.
+
+## C. Data Accuracy
+
+All statistics must be calculated or retrieved from reliable backend records.
+
+Never invent usage statistics to make the dashboard look populated.
+
+# 9. PRIVACY AND DATA MANAGEMENT
+
+Route: `/settings/privacy`
+
+Provide users with control over their account-related data.
+
+Include:
+
+- Privacy information.
+- Saved preference management.
+- Memory controls, if implemented.
+- Conversation data management.
+- Data export where implemented.
+- Account deletion navigation.
+- Clear information about data handling.
+
+## A. Personal Data Export
+
+Where supported, allow users to request an export of their own data.
+
+Potential exported content:
+
+- Profile information.
+- User preferences.
+- Conversations.
+- Messages.
+- Associated timestamps.
+
+Requirements:
+
+- Verify authenticated user ownership.
+- Generate exports securely.
+- Avoid exposing other users' information.
+- Apply file expiration where downloads are generated.
+- Use an appropriate export format such as JSON.
+
+Do not export secrets, passwords, access tokens, or internal credentials.
+
+## B. Data Management
+
+Provide clear navigation to:
+
+- Manage chat history.
+- Review saved preferences.
+- Manage saved memory.
+- Account deletion.
+
+Do not introduce destructive actions without explicit confirmation.
+
+# 10. SECURITY SETTINGS
+
+Route: `/settings/security`
+
+Build a dedicated security dashboard.
+
+Include:
+
+- Email verification status.
+- Password management.
+- Password recovery.
+- Active session controls where supported.
+- Account security information.
+- Sign-out options.
+- Account deletion access.
+
+Requirements:
+
+- Connect to the existing Supabase Auth implementation.
+- Use secure server-side account operations.
+- Require reauthentication where appropriate.
+- Do not expose session tokens.
+- Never store passwords in application profile tables.
+
+Do not create fake login history or device information.
+
+# 11. PLAN AND SUBSCRIPTION SECTION
+
+Route: `/settings/plan`
+
+Prepare a plan management interface only if the existing application has a real plan or subscription system.
+
+Potential sections:
+
+- Current plan.
+- Plan features.
+- Usage allowance.
+- Subscription status.
+- Billing information.
+- Upgrade options.
+- Cancellation information.
+
+Important requirements:
+
+- Connect displayed information to the actual subscription backend.
+- Never invent payment status.
+- Never show a purchase as successful without provider confirmation.
+- Do not introduce a new payment provider or modify existing payment configuration.
+- Do not expose payment credentials or sensitive transaction data.
+
+If a subscription system does not exist, show a suitable disabled or informational state rather than a fake purchase interface.
+
+# 12. HELP AND SUPPORT INTEGRATION
+
+Add accessible help options throughout the dashboard.
+
+Include links to:
+
+- Help Center.
+- Frequently Asked Questions.
+- Contact Support.
+- Privacy Policy.
+- Terms of Service.
+
+Create clear guidance for common account issues.
+
+Use the existing GuruAI support routes.
+
+Do not invent support contact details.
+
+# 13. DASHBOARD NAVIGATION STRUCTURE
+
+Organize the dashboard using a consistent navigation system.
+
+Suggested sections:
+
+### Overview
+- Dashboard.
+- Usage Analytics.
+- Recent Activity.
+
+### Personal Account
+- Profile.
+- Account Information.
+- Security.
+
+### Preferences
+- Personalization.
+- Appearance.
+- Notifications.
+
+### Privacy
+- Privacy Controls.
+- Data Management.
+- Saved Memory, if supported.
+
+### Other
+- Plan & Subscription, if implemented.
+- Help & Support.
+- Logout.
+
+Keep the interface simple and avoid unnecessarily deep navigation.
+
+# 14. DATABASE AND SUPABASE INTEGRATION
+
+Review existing database tables before introducing new structures.
+
+Reuse the existing:
+
+- `profiles`
+- `user_preferences`
+- `conversations`
+- `messages`
+
+Add only necessary fields or structures.
+
+Potential preference fields may include:
+
+- preferred_language.
+- response_style.
+- response_length.
+- theme.
+- font_size.
+- notification_preferences.
+- accessibility_preferences.
+- updated_at.
+
+If notification functionality needs persistence, add an appropriate notification table only when necessary.
+
+### Database Requirements
+
+- Proper foreign keys.
+- Correct user ownership.
+- Appropriate indexes.
+- Validated data.
+- Accurate timestamps.
+- Safe migrations.
+- Consistent update behavior.
+
+Never duplicate existing user profile or preference records.
+
+# 15. DATA SECURITY AND RLS
+
+Implement strict user data protection.
+
+Requirements:
+
+- Users can read only their authorized account data.
+- Users can modify only their own preferences.
+- Users can access only their own analytics.
+- Users can access only their own notifications.
+- Users cannot modify another user's profile.
+- Private exported data must remain user-specific.
+
+Use Supabase Row Level Security.
+
+Validate user identity on the server.
+
+Never expose the Supabase service-role key to the frontend.
+
+Do not disable RLS to make the dashboard functional.
+
+# 16. PROFESSIONAL UI/UX DESIGN
+
+Use the existing GuruAI design system created in Prompt 2.
+
+Do not redesign the entire application from scratch.
+
+Create a premium dashboard experience using:
+
+- Clean layouts.
+- Modern cards.
+- Refined typography.
+- Professional icons.
+- Consistent spacing.
+- Subtle borders.
+- Clear visual hierarchy.
+- Responsive charts.
+- Smooth transitions.
+- Elegant dropdowns.
+- Accessible forms.
+- Professional confirmation dialogs.
+
+### Profile Header Layout
+
+Pay special attention to the profile header.
+
+The profile picture, username, email address, and other profile metadata must be correctly aligned.
+
+On desktop, keep relevant profile information on clean, consistent lines.
+
+On mobile, allow responsive wrapping without overlapping text or controls.
+
+Never force desktop-sized text into narrow mobile screens.
+
+# 17. RESPONSIVE EXPERIENCE
+
+Support:
+
+- Windows desktop.
+- macOS desktop.
+- Laptops.
+- Tablets.
+- Android smartphones.
+- Narrow mobile screens.
+
+### Desktop
+- Proper dashboard navigation.
+- Well-spaced content.
+- Balanced grid layouts.
+- Readable charts.
+- Consistent account header.
+
+### Android
+- Mobile navigation drawer.
+- Single-column responsive cards.
+- Touch-friendly controls.
+- Responsive charts.
+- Proper forms.
+- No horizontal overflow.
+- Proper modal positioning.
+
+Ensure every dashboard section works on small screens.
+
+# 18. PERFORMANCE OPTIMIZATION
+
+Keep the dashboard fast.
+
+Implement:
+
+- Efficient database queries.
+- Lazy loading.
+- Pagination where necessary.
+- Optimized charts.
+- Cached preference data where appropriate.
+- Avoid unnecessary re-renders.
+- Loading skeletons.
+- Proper loading and error states.
+- Efficient image loading.
+
+Do not fetch all messages merely to calculate dashboard statistics if aggregate queries are possible.
+
+Use secure server-side aggregation when appropriate.
+
+# 19. TESTING AND QUALITY ASSURANCE
+
+Test the complete dashboard with real authenticated accounts.
+
+### Dashboard Tests
+- Display actual user information.
+- Load real statistics.
+- Open recent conversations.
+- Navigate to all sections.
+- Handle accounts with no activity.
+
+### Profile Tests
+- Edit full name.
+- Edit username.
+- Update profile picture.
+- Validate form inputs.
+- Confirm saved information.
+
+### Personalization Tests
+- Change preferred language.
+- Change response preferences.
+- Verify AI preference integration.
+- Save and restore preferences.
+
+### Appearance Tests
+- Light mode.
+- Dark mode.
+- System theme.
+- Persistent selection.
+- Cross-device preference synchronization.
+
+### Notification Tests
+- Save notification preferences.
+- Mark notifications as read.
+- Clear notifications.
+- Handle browser permission denial.
+
+### Privacy Tests
+- Export own data.
+- Restrict access to other users' information.
+- Verify memory controls where implemented.
+- Verify account deletion navigation.
+
+### Security Tests
+- Unauthorized profile access.
+- Unauthorized preference modification.
+- Cross-user analytics access.
+- RLS verification.
+
+### Responsive Tests
+Test every dashboard route on desktop, tablet, and Android.
+
+Fix all major issues before completion.
+
+# 20. FINAL PRESERVATION REQUIREMENTS
+
+These rules are mandatory:
+
+1. Keep the existing GuruAI application.
+2. Maintain HarshGuruJi branding.
+3. Preserve existing authentication.
+4. Preserve all user profiles.
+5. Preserve existing conversation history.
+6. Preserve existing AI APIs.
+7. Preserve existing AI model configuration.
+8. Preserve existing message limits.
+9. Preserve existing Supabase configuration.
+10. Preserve all Prompt 1–5 implementations.
+
+Do not replace existing functions with dummy data or simulated statistics.
+
+Do not make unnecessary destructive database changes.
+
+# FINAL EXPECTATION
+
+Deliver an advanced, professional, fully functional user dashboard and personalization system for:
+
+**GuruAI — Your Everyday AI Assistant.**
+
+Developed by **HarshGuruJi**.
+
+Users should be able to manage their entire GuruAI experience from a single, organized, responsive dashboard.
+
+Every displayed statistic, setting, profile field, notification, and account action must be connected to real functionality.
+
+Build the actual application, not just a dashboard mockup.
+
+This is Prompt 6 of the 10-part development series. Keep the existing application ready for Prompt 7: Advanced AI Tools, Productivity Features and Multifunctional AI Workspace.
