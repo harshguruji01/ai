@@ -38,6 +38,10 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
+# Supabase CLI local temp state
+supabase/.temp/
+
+
 # Android & Gradle
 .gradle/
 android/app/build/
