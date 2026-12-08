@@ -53,10 +53,10 @@ export async function GET(request) {
     // 3. Retrieve user active entitlements
     const entitlements = await PaymentRepository.getUserActiveEntitlements(userId, userEmail);
 
-    // Collect all unlocked models
-    const unlockedModels = new Set(['guru-flash-1.1']);
+    // Collect all unlocked models (Guru-Flash 1 is free & unlimited for everyone)
+    const unlockedModels = new Set(['guru-flash-1', 'guru-flash-1.1']);
     if (userId || userEmail) {
-      unlockedModels.add('guru-flash-1.2'); // free for logged-in members
+      unlockedModels.add('guru-flash-1.2');
     }
     for (const ent of entitlements) {
       if (Array.isArray(ent.allowed_models)) {

@@ -1,89 +1,30 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import {
-  Send,
+  ArrowUp,
+  Square,
   Image as ImageIcon,
   Lock,
-  Square,
-  Sparkles,
   Paperclip,
   Mic,
   MicOff,
-  Plus,
-  SlidersHorizontal,
-  X,
   ChevronDown,
-  Zap,
-  ArrowUp,
+  X,
+  Check,
+  Sparkles,
 } from 'lucide-react';
+import { GURU_MODELS, normalizeModelId } from '@/lib/payment/pricing';
 
-// Morphing typography helper that smoothly transitions container width
-function MorphingText({ text }) {
-  const [width, setWidth] = useState('auto');
-  const measureRef = useRef(null);
-
-  useEffect(() => {
-    if (measureRef.current) {
-      setWidth(measureRef.current.offsetWidth);
-    }
-  }, [text]);
-
-  return (
-    <span
-      className="relative inline-flex items-center justify-center overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)]"
-      style={{ width }}
-    >
-      <span ref={measureRef} className="invisible whitespace-nowrap px-0.5">
-        {text}
-      </span>
-      <span className="absolute inset-0 flex items-center justify-center whitespace-nowrap animate-in fade-in zoom-in-95 duration-200">
-        {text}
-      </span>
-    </span>
-  );
-}
-
-// 3-Bar Effort Level SVG Indicator
-function EffortIcon({ level }) {
-  const isMedOrMax = level === 'Medium' || level === 'Max Effort';
-  const isMax = level === 'Max Effort';
-
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="shrink-0">
-      <rect
-        x="1.5"
-        y="8"
-        width="2.5"
-        height="4.5"
-        rx="1"
-        fill="currentColor"
-        className="transition-opacity duration-300"
-        opacity="1"
-      />
-      <rect
-        x="5.75"
-        y="5"
-        width="2.5"
-        height="7.5"
-        rx="1"
-        fill="currentColor"
-        className="transition-opacity duration-300"
-        opacity={isMedOrMax ? 1 : 0.35}
-      />
-      <rect
-        x="10"
-        y="2"
-        width="2.5"
-        height="10.5"
-        rx="1"
-        fill="currentColor"
-        className="transition-opacity duration-300"
-        opacity={isMax ? 1 : 0.35}
-      />
-    </svg>
-  );
-}
+const SLASH_COMMANDS = [
+  { cmd: '/explain', desc: 'Explain a concept simply with examples', template: 'Explain clearly with real-world examples: ' },
+  { cmd: '/summarize', desc: 'Condense text into key bullet points', template: 'Summarize the following into concise bullet points:\n\n' },
+  { cmd: '/code', desc: 'Write clean, well-commented code', template: 'Write clean, production-ready code for: ' },
+  { cmd: '/debug', desc: 'Find and fix bugs in code or logs', template: 'Debug and fix the issue in this code/error:\n\n' },
+  { cmd: '/translate', desc: 'Translate between English, Hindi & Hinglish', template: 'Translate accurately to Hindi / English: ' },
+  { cmd: '/quiz', desc: 'Generate a 5-question MCQ quiz', template: 'Create a 5-question multiple-choice quiz with answers on: ' },
+  { cmd: '/plan', desc: 'Break a goal into a step-by-step plan', template: 'Create a step-by-step actionable plan for: ' },
+];
 
 export default function ChatInput({
   inputPrompt,
@@ -94,89 +35,72 @@ export default function ChatInput({
   isImageMode,
   setIsImageMode,
   isLoggedIn,
-  remainingAllowance = 2,
   onOpenLoginPrompt,
-  onOpenSettings,
-  activeModel = 'guru-flash-1.1',
+  activeModel = 'guru-flash-1',
   setActiveModel,
+  unlockedModels = ['guru-flash-1'],
   onOpenUpgrade,
 }) {
-  const models = [
-    { id: 'guru-flash-1.1', name: 'Guru-Flash 1.1', badge: 'Unlocked', desc: 'Fast general tasks & study', isLocked: false, icon: '⚡' },
-    { id: 'guru-flash-1.2', name: 'Guru-Flash 1.2', badge: 'Unlocked', desc: 'Ultra-fast Groq Qwen-27B engine', isLocked: false, icon: '🚀' },
-    { id: 'guru-flash-1.3', name: 'Guru-Flash 1.3 Pro', badge: 'Starter $5', desc: 'Expanded 50K context & accuracy', isLocked: true, icon: '✨' },
-    { id: 'guru-flash-1.5', name: 'Guru-Flash 1.5 Pro', badge: 'Starter $5', desc: 'Deep logic reasoning & analysis', isLocked: true, icon: '🧠' },
-    { id: 'guru-vision-1.9', name: 'Guru-Vision 1.9', badge: 'Power $15', desc: 'Vision synthesis & multimodal math', isLocked: true, icon: '👁️' },
-    { id: 'guru-ultra-2.0', name: 'Guru-Ultra 2.0', badge: 'VIP $25', desc: 'Flagship 120B reasoning engine', isLocked: true, icon: '🔬' },
-  ];
-
-  const effortLevels = ['Low', 'Medium', 'Max Effort'];
-  const [effortIdx, setEffortIdx] = useState(1); // Default Medium
-  const currentEffort = effortLevels[effortIdx];
-
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
-  const containerRef = useRef(null);
-  const fadeTopRef = useRef(null);
-  const fadeBottomRef = useRef(null);
+  const menuRef = useRef(null);
 
   const [attachedFiles, setAttachedFiles] = useState([]);
   const [isListening, setIsListening] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [recognitionInstance, setRecognitionInstance] = useState(null);
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
+  const [slashIndex, setSlashIndex] = useState(0);
 
-  // Model hover indicator pill state
-  const [hoverIndicatorStyle, setHoverIndicatorStyle] = useState({
-    opacity: 0,
-    transform: 'translateY(0px) scale(0.95)',
-    transition: 'none',
-  });
+  const currentModelId = normalizeModelId(activeModel);
+  const activeModelMeta = GURU_MODELS.find((m) => m.id === currentModelId) || GURU_MODELS[0];
 
-  // Cycle thinking effort
-  const cycleEffort = (e) => {
-    e.stopPropagation();
-    setEffortIdx((prev) => (prev + 1) % effortLevels.length);
+  const isModelUnlocked = (id) => {
+    if (id === 'guru-flash-1') return true;
+    return Array.isArray(unlockedModels) && unlockedModels.includes(id);
   };
 
-  // Auto-resize textarea dynamically and update top/bottom gradient fades
-  const updateFades = useCallback(() => {
+  // Slash command matches when prompt starts with /
+  const showSlashMenu =
+    inputPrompt.startsWith('/') && !inputPrompt.includes(' ') && !inputPrompt.includes('\n');
+  const filteredSlash = showSlashMenu
+    ? SLASH_COMMANDS.filter((c) => c.cmd.startsWith(inputPrompt.toLowerCase()))
+    : [];
+
+  useEffect(() => {
+    setSlashIndex(0);
+  }, [inputPrompt]);
+
+  // Auto-resize textarea
+  useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
-    const { scrollTop, scrollHeight, clientHeight } = el;
-    if (fadeTopRef.current) {
-      fadeTopRef.current.style.opacity = Math.min(scrollTop / 16, 1).toString();
-    }
-    if (fadeBottomRef.current) {
-      const remaining = scrollHeight - clientHeight - scrollTop;
-      fadeBottomRef.current.style.opacity = remaining > 10 ? '1' : '0';
-    }
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+  }, [inputPrompt]);
+
+  // Close model dropdown on outside click
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setModelMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
-  useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
-      const scrollH = textareaRef.current.scrollHeight;
-      const targetH = Math.min(Math.max(scrollH, 36), 180);
-      textareaRef.current.style.height = `${targetH}px`;
-      updateFades();
-    }
-  }, [inputPrompt, updateFades]);
-
-  // Speech Recognition (Web Speech API)
+  // Speech recognition setup
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRecognition) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
         setSpeechSupported(true);
-        const recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = true;
-        recognition.lang = 'en-US';
-
-        recognition.onresult = (event) => {
+        const rec = new SR();
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.lang = 'en-IN';
+        rec.onresult = (event) => {
           let transcript = '';
           for (let i = event.resultIndex; i < event.results.length; i++) {
             transcript += event.results[i][0].transcript;
@@ -185,20 +109,15 @@ export default function ChatInput({
             setInputPrompt((prev) => (prev ? `${prev} ${transcript}` : transcript));
           }
         };
-
-        recognition.onerror = () => setIsListening(false);
-        recognition.onend = () => setIsListening(false);
-        setRecognitionInstance(recognition);
+        rec.onend = () => setIsListening(false);
+        rec.onerror = () => setIsListening(false);
+        setRecognitionInstance(rec);
       }
     }
   }, [setInputPrompt]);
 
-  const toggleSpeech = () => {
-    if (!recognitionInstance) {
-      // Fallback demo simulation
-      setIsListening(!isListening);
-      return;
-    }
+  const toggleVoice = () => {
+    if (!recognitionInstance) return;
     if (isListening) {
       recognitionInstance.stop();
       setIsListening(false);
@@ -206,411 +125,290 @@ export default function ChatInput({
       try {
         recognitionInstance.start();
         setIsListening(true);
-      } catch (e) {
-        console.warn('Speech recognition error:', e);
+      } catch {
+        setIsListening(false);
       }
     }
-  };
-
-  // Close menus on outside click
-  useEffect(() => {
-    const handleOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setModelMenuOpen(false);
-        if (!inputPrompt?.trim() && attachedFiles.length === 0) {
-          setIsFocused(false);
-        }
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [inputPrompt, attachedFiles.length]);
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      if ((inputPrompt?.trim() || attachedFiles.length > 0) && !isGenerating) {
-        handleSend();
-      }
-    }
-    if (e.key === 'Escape' && !inputPrompt?.trim() && attachedFiles.length === 0) {
-      setIsFocused(false);
-      setModelMenuOpen(false);
-    }
-  };
-
-  const handleImageToggle = () => {
-    if (!isLoggedIn) {
-      onOpenLoginPrompt?.();
-      return;
-    }
-    setIsImageMode(!isImageMode);
   };
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files || []);
-    if (files.length > 0) {
-      const mapped = files.map((file) => ({
-        id: `att-${Math.random().toString(36).slice(2, 9)}`,
-        file,
-        url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
-        name: file.name,
-        size: file.size,
-        isImage: file.type.startsWith('image/'),
-      }));
-      setAttachedFiles((prev) => [...prev, ...mapped].slice(0, 6));
+    files.forEach((file) => {
+      if (file.size > 5 * 1024 * 1024) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        setAttachedFiles((prev) => [
+          ...prev.slice(0, 2),
+          { name: file.name, type: file.type, dataUrl: reader.result },
+        ]);
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
+
+  const applySlashCommand = (item) => {
+    setInputPrompt(item.template);
+    textareaRef.current?.focus();
+  };
+
+  const handleKeyDown = (e) => {
+    if (filteredSlash.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSlashIndex((i) => (i + 1) % filteredSlash.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSlashIndex((i) => (i - 1 + filteredSlash.length) % filteredSlash.length);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();
+        applySlashCommand(filteredSlash[slashIndex] || filteredSlash[0]);
+        return;
+      }
+      if (e.key === 'Escape') {
+        setInputPrompt('');
+        return;
+      }
     }
-    if (fileInputRef.current) fileInputRef.current.value = '';
+
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!isGenerating && (inputPrompt.trim() || attachedFiles.length > 0)) {
+        onSendMessage?.(attachedFiles[0]?.dataUrl || null);
+        setAttachedFiles([]);
+      }
+    }
   };
 
-  const removeAttachment = (id) => {
-    setAttachedFiles((prev) => {
-      const match = prev.find((a) => a.id === id);
-      if (match?.url) URL.revokeObjectURL(match.url);
-      return prev.filter((a) => a.id !== id);
-    });
-  };
-
-  const handleSend = () => {
-    if (!inputPrompt?.trim() && attachedFiles.length === 0) return;
-    onSendMessage();
-    attachedFiles.forEach((a) => {
-      if (a.url) URL.revokeObjectURL(a.url);
-    });
+  const handleSendClick = () => {
+    if (isGenerating) {
+      onStopGeneration?.();
+      return;
+    }
+    if (!inputPrompt.trim() && attachedFiles.length === 0) return;
+    onSendMessage?.(attachedFiles[0]?.dataUrl || null);
     setAttachedFiles([]);
-    if (fileInputRef.current) fileInputRef.current.value = '';
   };
-
-  const hasContent = Boolean(inputPrompt && inputPrompt.trim().length > 0) || attachedFiles.length > 0;
-  const currentModelObj = models.find((m) => m.id === activeModel) || models[0];
 
   return (
-    <div ref={containerRef} className="mx-auto w-full min-w-0 max-w-4xl space-y-2">
-      {/* 21st.dev Attachment Tray Drawer (Slides out above capsule) */}
-      <div
-        className={`w-full overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] ${
-          attachedFiles.length > 0 ? 'max-h-20 opacity-100 mb-1' : 'max-h-0 opacity-0 mb-0'
-        }`}
-        aria-hidden={attachedFiles.length === 0}
-      >
-        <div className="flex items-center gap-2 overflow-x-auto px-3 py-2 rounded-t-2xl bg-slate-900/90 border border-indigo-500/30 border-b-0 backdrop-blur-md shadow-lg scrollbar-thin">
-          {attachedFiles.map((att) => (
-            <div
-              key={att.id}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700/60 text-xs text-slate-200 shrink-0 shadow-sm animate-in fade-in zoom-in-95 duration-200"
+    <div className="mx-auto w-full max-w-3xl relative">
+      {/* Slash Command Palette */}
+      {filteredSlash.length > 0 && (
+        <div className="absolute bottom-full left-0 right-0 mb-2 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-1.5 shadow-xl z-30">
+          <div className="px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+            Slash Commands
+          </div>
+          {filteredSlash.map((item, idx) => (
+            <button
+              key={item.cmd}
+              type="button"
+              onClick={() => applySlashCommand(item)}
+              className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                idx === slashIndex
+                  ? 'bg-indigo-600/15 text-[var(--text-primary)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+              }`}
             >
-              {att.isImage && att.url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={att.url} alt={att.name} className="w-5 h-5 object-cover rounded-md border border-white/10" />
-              ) : (
-                <Paperclip className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-              )}
-              <span className="truncate max-w-[130px] font-mono text-[11px] font-medium text-slate-200">
-                {att.name}
-              </span>
-              <span className="text-[10px] text-slate-400">
-                ({Math.round(att.size / 1024)} KB)
-              </span>
-              <button
-                type="button"
-                onClick={() => removeAttachment(att.id)}
-                className="p-0.5 text-slate-400 hover:text-rose-400 rounded-md transition-colors"
-                title="Remove attachment"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
+              <span className="font-mono font-semibold text-indigo-400">{item.cmd}</span>
+              <span className="truncate pl-3 text-[var(--text-muted)]">{item.desc}</span>
+            </button>
           ))}
         </div>
-      </div>
+      )}
 
-      {/* Main 21st.dev Spring-Physics Capsule */}
-      <div
-        className={`relative w-full rounded-3xl border transition-all duration-400 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] bg-[var(--composer-bg)] shadow-2xl backdrop-blur-2xl ${
-          isImageMode
-            ? 'border-purple-500/80 ring-2 ring-purple-500/30 shadow-purple-500/10'
-            : isFocused || hasContent
-            ? 'border-indigo-500/80 ring-4 ring-indigo-500/20 shadow-indigo-500/10'
-            : 'border-[var(--border-color)] hover:border-indigo-500/50'
-        } ${attachedFiles.length > 0 ? 'rounded-t-none' : ''}`}
-      >
-        {/* Hidden File Input */}
-        <input
-          ref={fileInputRef}
-          type="file"
-          onChange={handleFileChange}
-          accept="image/*,.txt,.pdf,.csv,.json"
-          multiple
-          className="hidden"
-          tabIndex={-1}
-          aria-hidden="true"
-        />
-
-        {/* Scroll Fades (Gradient masks for multiline overflow) */}
-        <div
-          ref={fadeTopRef}
-          className="absolute left-4 right-14 top-0 z-[2] h-6 bg-gradient-to-b from-[var(--composer-bg)] via-[var(--composer-bg)]/80 to-transparent pointer-events-none opacity-0 transition-opacity duration-200"
-        />
-        <div
-          ref={fadeBottomRef}
-          className="absolute left-4 right-14 bottom-12 z-[2] h-6 bg-gradient-to-t from-[var(--composer-bg)] via-[var(--composer-bg)]/80 to-transparent pointer-events-none opacity-0 transition-opacity duration-200"
-        />
-
-        {/* Top Textarea Area */}
-        <div className="relative z-[1] px-4 pt-3.5 pb-1">
-          <textarea
-            ref={textareaRef}
-            value={inputPrompt}
-            onChange={(e) => setInputPrompt(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onKeyDown={handleKeyDown}
-            onScroll={updateFades}
-            disabled={isGenerating}
-            rows={1}
-            placeholder={
-              isImageMode
-                ? 'Describe the image for Stable Diffusion XL to generate...'
-                : 'Ask GuruAI anything in English, Hinglish, or Hindi...'
-            }
-            className="w-full bg-transparent text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-slate-400 focus:outline-none resize-none min-h-[32px] max-h-48 disabled:opacity-60 font-sans cursor-text scrollbar-thin"
-            aria-label="Message prompt composer"
-          />
-        </div>
-
-        {/* Bottom 21st.dev Toolbar */}
-        <div className="relative z-[10] flex items-center justify-between px-3.5 pb-2.5 pt-1">
-          {/* Left Action Chips */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {/* Model Selector Chip with Floating Glassmorphic Menu */}
-            <div className="relative inline-block text-left">
-              <button
-                type="button"
-                onClick={() => setModelMenuOpen(!modelMenuOpen)}
-                className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/60 shadow-sm transition-all active:scale-95 outline-none"
-                title="Select GuruAI Model"
-                aria-label={`Select model. Current: ${currentModelObj.name}`}
+      {/* Composer Pill */}
+      <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--composer-bg)] px-3 pt-2.5 pb-2 shadow-sm focus-within:border-indigo-500/60 transition-colors">
+        {/* Attached Files Preview */}
+        {attachedFiles.length > 0 && (
+          <div className="mb-2 flex flex-wrap gap-2 px-1">
+            {attachedFiles.map((f, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981] animate-pulse" />
-                <span className="font-heading font-bold text-white text-[11px] sm:text-xs">
-                  <MorphingText text={currentModelObj.name} />
-                </span>
-                <ChevronDown
-                  className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${
-                    modelMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {/* Floating Menu with Magnetic Hover Highlight */}
-              {modelMenuOpen && (
-                <div
-                  onMouseLeave={() =>
-                    setHoverIndicatorStyle((prev) => ({
-                      ...prev,
-                      opacity: 0,
-                      transform: prev.transform.replace('scale(1)', 'scale(0.95)'),
-                      transition: 'opacity 0.2s ease-in, transform 0.2s ease-out',
-                    }))
-                  }
-                  className="absolute bottom-full left-0 mb-2 w-72 sm:w-80 rounded-2xl bg-slate-900/95 border border-indigo-500/30 shadow-2xl backdrop-blur-2xl p-1.5 z-50 flex flex-col gap-0.5 animate-in fade-in slide-in-from-bottom-2 duration-300"
+                <span className="max-w-[140px] truncate">{f.name}</span>
+                <button
+                  type="button"
+                  onClick={() => setAttachedFiles((prev) => prev.filter((_, i) => i !== idx))}
+                  className="text-[var(--text-muted)] hover:text-rose-400"
                 >
-                  <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-slate-400 border-b border-slate-800 flex items-center justify-between">
-                    <span>GuruAI Models</span>
-                    <span className="text-indigo-400 font-mono">Engine Selector</span>
-                  </div>
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
 
-                  {models.map((mod, idx) => (
-                    <button
-                      key={mod.id}
-                      type="button"
-                      onMouseEnter={() =>
-                        setHoverIndicatorStyle({
-                          opacity: 1,
-                          transform: `translateY(${idx * 46}px) scale(1)`,
-                          transition: 'transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.15s ease',
-                        })
-                      }
-                      onClick={() => {
-                        setModelMenuOpen(false);
-                        if (mod.isLocked) {
-                          onOpenUpgrade?.();
-                        } else {
-                          setActiveModel?.(mod.id);
-                        }
-                      }}
-                      className={`relative flex items-center gap-2.5 p-2 rounded-xl text-left transition-all group outline-none ${
-                        activeModel === mod.id ? 'bg-indigo-600/20 text-white' : 'hover:bg-slate-800/70 text-slate-300'
-                      }`}
-                    >
-                      <div
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${
-                          mod.isLocked
-                            ? 'bg-amber-500/10 border border-amber-500/30 text-amber-400'
-                            : 'bg-indigo-500/20 border border-indigo-500/40 text-indigo-400'
-                        }`}
-                      >
-                        {mod.isLocked ? <Lock className="w-3.5 h-3.5" /> : mod.icon}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-xs text-white group-hover:text-cyan-300 transition-colors">
-                            {mod.name}
-                          </span>
-                          <span
-                            className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${
-                              mod.isLocked
-                                ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                                : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                            }`}
-                          >
-                            {mod.badge}
-                          </span>
-                        </div>
-                        <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{mod.desc}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+        {/* Textarea */}
+        <textarea
+          ref={textareaRef}
+          rows={1}
+          value={inputPrompt}
+          onChange={(e) => setInputPrompt(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder={
+            isImageMode
+              ? 'Describe the image you want GuruAI to create...'
+              : 'Ask GuruAI anything... (type / for commands)'
+          }
+          className="w-full resize-none bg-transparent px-2 py-1 text-base sm:text-[15px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none max-h-[180px]"
+        />
 
-            {/* Thinking / Effort Level Cycle Chip (21st.dev style) */}
-            <button
-              type="button"
-              onClick={cycleEffort}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/60 shadow-sm transition-all active:scale-95 outline-none"
-              title="Cycle Thinking Effort: Low / Medium / Max Effort"
-            >
-              <EffortIcon level={currentEffort} />
-              <span className="text-[11px] font-medium text-slate-300">
-                <MorphingText text={currentEffort} />
-              </span>
-            </button>
-
-            {/* Plus / Attach Button */}
+        {/* Bottom Toolbar */}
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1 min-w-0">
+            {/* Attach */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,.txt,.md,.json,.csv"
+              onChange={handleFileChange}
+              className="hidden"
+            />
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="p-2 rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-all duration-200 active:scale-95 outline-none"
-              title="Attach document or image"
-              aria-label="Attach file"
+              title="Attach image or file"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
             >
-              <Plus className="w-4 h-4" />
+              <Paperclip className="h-4 w-4" />
             </button>
 
-            {/* Image Studio Mode Toggle Pill */}
+            {/* Image Generation Toggle */}
             <button
               type="button"
-              onClick={handleImageToggle}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+              onClick={() => {
+                if (!isLoggedIn) {
+                  onOpenLoginPrompt?.();
+                  return;
+                }
+                setIsImageMode?.(!isImageMode);
+              }}
+              title="Create Image"
+              className={`flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors ${
                 isImageMode
-                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-600/30 ring-1 ring-purple-300'
-                  : 'bg-slate-800/60 text-slate-300 hover:text-white hover:bg-slate-700/80 border border-slate-700/40'
+                  ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
-              title={
-                isLoggedIn
-                  ? isImageMode
-                    ? 'Switch to Text Chat'
-                    : 'Switch to AI Image Studio'
-                  : 'Sign in to unlock AI Image Studio'
-              }
             >
-              <ImageIcon className="w-3.5 h-3.5 text-purple-300 shrink-0" />
-              <span className="hidden xs:inline sm:inline">Studio</span>
-              {!isLoggedIn && <Lock className="w-3 h-3 text-amber-400 ml-0.5 shrink-0" />}
+              <ImageIcon className="h-4 w-4" />
+              <span className="hidden sm:inline">Image</span>
             </button>
 
-            {/* Settings Quick Access Pill */}
-            {onOpenSettings && (
+            {/* 3-Model Selector */}
+            <div className="relative" ref={menuRef}>
               <button
                 type="button"
-                onClick={onOpenSettings}
-                className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent hover:border-slate-700/50 transition outline-none"
-                title="Model Settings & Preferences"
+                onClick={() => setModelMenuOpen((o) => !o)}
+                className="flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span className="text-[11px]">Settings</span>
+                <Sparkles className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+                <span className="truncate max-w-[100px] sm:max-w-none">{activeModelMeta.name}</span>
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)] shrink-0" />
               </button>
-            )}
+
+              {modelMenuOpen && (
+                <div className="absolute bottom-full left-0 mb-2 w-72 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-1.5 shadow-xl z-40">
+                  <div className="px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                    Select GuruAI Model
+                  </div>
+                  {GURU_MODELS.map((m) => {
+                    const unlocked = isModelUnlocked(m.id);
+                    const selected = m.id === currentModelId;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          setModelMenuOpen(false);
+                          if (!unlocked) {
+                            onOpenUpgrade?.(m.id);
+                            return;
+                          }
+                          setActiveModel?.(m.id);
+                        }}
+                        className={`flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition-colors ${
+                          selected
+                            ? 'bg-indigo-600/15 text-[var(--text-primary)]'
+                            : 'hover:bg-[var(--bg-hover)] text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-semibold text-[var(--text-primary)]">
+                              {m.name}
+                            </span>
+                            <span
+                              className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                                unlocked
+                                  ? 'bg-emerald-500/10 text-emerald-400'
+                                  : 'bg-amber-500/10 text-amber-400'
+                              }`}
+                            >
+                              {unlocked ? 'Unlocked' : m.badge}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-[11px] text-[var(--text-muted)] line-clamp-1">
+                            {m.shortDesc}
+                          </p>
+                        </div>
+                        <div className="mt-0.5 shrink-0">
+                          {selected ? (
+                            <Check className="h-4 w-4 text-indigo-400" />
+                          ) : !unlocked ? (
+                            <Lock className="h-3.5 w-3.5 text-amber-400" />
+                          ) : null}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Right Action Icons & Morphing Action Button */}
-          <div className="flex items-center gap-2">
-            {/* Real-time Voice Waveform Visualizer */}
-            <div
-              className={`flex items-center gap-[3px] h-6 px-1 transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] ${
-                isListening ? 'w-16 opacity-100 translate-x-0' : 'w-0 opacity-0 translate-x-2 pointer-events-none'
+          <div className="flex items-center gap-1.5 shrink-0">
+            {speechSupported && (
+              <button
+                type="button"
+                onClick={toggleVoice}
+                title={isListening ? 'Stop listening' : 'Voice input'}
+                className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                  isListening
+                    ? 'bg-rose-500/20 text-rose-400 animate-pulse'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleSendClick}
+              disabled={!isGenerating && !inputPrompt.trim() && attachedFiles.length === 0}
+              aria-label={isGenerating ? 'Stop generating' : 'Send message'}
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                isGenerating
+                  ? 'bg-rose-600 text-white hover:bg-rose-500'
+                  : inputPrompt.trim() || attachedFiles.length > 0
+                  ? 'bg-indigo-600 text-white hover:bg-indigo-500'
+                  : 'bg-[var(--bg-hover)] text-[var(--text-muted)] cursor-not-allowed'
               }`}
             >
-              {[10, 18, 24, 15, 8].map((h, i) => (
-                <div
-                  key={i}
-                  className="w-1 rounded-full bg-indigo-500 animate-pulse"
-                  style={{
-                    height: `${h}px`,
-                    animationDelay: `${i * 120}ms`,
-                    animationDuration: '600ms',
-                  }}
-                />
-              ))}
-            </div>
-
-            {/* 21st.dev Morphing Action Button */}
-            {isGenerating ? (
-              <button
-                type="button"
-                onClick={onStopGeneration}
-                aria-label="Stop generation"
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/40 transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] active:scale-90 outline-none"
-                title="Stop generation"
-              >
-                <Square className="w-3.5 h-3.5 fill-current" />
-              </button>
-            ) : hasContent ? (
-              <button
-                type="button"
-                onClick={handleSend}
-                aria-label="Send message"
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/40 transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:scale-105 active:scale-95 outline-none animate-in zoom-in-75 duration-200"
-                title="Send message (Enter)"
-              >
-                <ArrowUp className="w-4 h-4 stroke-[2.5]" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={toggleSpeech}
-                aria-label="Use voice input"
-                className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] active:scale-90 outline-none ${
-                  isListening
-                    ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/40 animate-pulse'
-                    : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 hover:scale-105'
-                }`}
-                title={isListening ? 'Listening... click to stop' : 'Voice Input (Speech-to-Text)'}
-              >
-                <Mic className="w-4 h-4" />
-              </button>
-            )}
+              {isGenerating ? <Square className="h-3.5 w-3.5 fill-current" /> : <ArrowUp className="h-4 w-4" />}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Floating Helper Footer Under Chatbar */}
-      <div className="flex flex-col gap-1 px-3 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-        <span className="min-w-0 flex items-center gap-1.5">
-          <span>GuruAI citations & sources engine</span>
-          <span className="text-slate-600">•</span>
-          <span className="text-slate-400">{currentEffort} Reasoning</span>
-        </span>
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden md:inline text-slate-500 font-mono">
-            ProTip: Press <kbd className="px-1 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">Ctrl+K</kbd> for new chat
-          </span>
-          <span className="font-mono text-indigo-400 font-semibold">
-            {remainingAllowance > 0 ? `${remainingAllowance} requests left` : 'Limit reached'}
-          </span>
-        </div>
-      </div>
+      <p className="mt-1.5 text-center text-[11px] text-[var(--text-muted)]">
+        GuruAI by HarshGuruJi can make mistakes. Verify important information.
+      </p>
     </div>
   );
 }

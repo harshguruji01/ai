@@ -58,23 +58,17 @@ export async function POST(request) {
       );
     }
 
-    // 4b. Strict Server-Side Access Gating for AI Models
-    const targetModel = model || 'guru-flash-1.1';
+    // 4b. Strict Server-Side Access Gating for 3-Model Architecture (API.txt)
+    const rawModel = String(model || 'guru-flash-1').toLowerCase().trim();
+    const targetModel =
+      rawModel === 'ali-baba' || rawModel === 'alibaba' || rawModel === 'guru-flash-1.3'
+        ? 'ali-baba'
+        : rawModel === 'signature' || rawModel === 'guru-argon-1.4' || rawModel === 'guru-argon-1.5'
+        ? 'signature'
+        : 'guru-flash-1';
 
-    // Guru-Flash 1.2: Free for logged-in members only
-    if (targetModel === 'guru-flash-1.2' && !isLoggedIn) {
-      return NextResponse.json(
-        {
-          error: 'Authentication Required',
-          requiresLogin: true,
-          message: 'Guru-Flash 1.2 is exclusively available for logged-in members. Please sign in to use this model.',
-        },
-        { status: 403 }
-      );
-    }
-
-    // Guru-Flash 1.3, Guru-Argon 1.4, Guru-Argon 1.5: Paid Premium Models
-    const PREMIUM_MODELS = ['guru-flash-1.3', 'guru-argon-1.4', 'guru-argon-1.5'];
+    // Ali baba (₹399) & Signature (₹999): Paid Premium Models (non-overlapping tiers)
+    const PREMIUM_MODELS = ['ali-baba', 'signature'];
     if (PREMIUM_MODELS.includes(targetModel)) {
       const activeEntitlements = await PaymentRepository.getUserActiveEntitlements(userId, userEmail);
 
@@ -88,9 +82,8 @@ export async function POST(request) {
 
       if (!isAllowed) {
         const modelDisplayNames = {
-          'guru-flash-1.3': 'Guru-Flash 1.3 (₹499 / $5 Starter Premium)',
-          'guru-argon-1.4': 'Guru-Argon 1.4 (₹999 / $15 Power Scholar)',
-          'guru-argon-1.5': 'Guru-Argon 1.5 (₹1999 / $25 Grandmaster Enterprise)',
+          'ali-baba': 'Ali baba (₹399 Pro Reasoning)',
+          'signature': 'Signature (₹999 Flagship Ultra)',
         };
         const displayName = modelDisplayNames[targetModel] || targetModel;
 
@@ -99,8 +92,8 @@ export async function POST(request) {
             error: 'Payment Required',
             requiresPayment: true,
             model: targetModel,
-            message: `${displayName} requires an active verified subscription. Please upgrade to unlock immediate access.`,
-            upgradeUrl: `https://webguruji.online/payment.html?plan=${encodeURIComponent(targetModel)}`,
+            message: `${displayName} requires an active verified UPI subscription. Upgrade via UPI (7525912141@fam) to unlock instant access.`,
+            upgradeUrl: `/buy_plans?plan=${encodeURIComponent(targetModel)}`,
           },
           { status: 402 }
         );
@@ -108,18 +101,21 @@ export async function POST(request) {
     }
 
     // 5. Concurrency-Safe Atomic Rate Limit Reservation
-    let reservation = { allowed: true, currentCount: 1, remainingAllowance: 2, maxRequests: 2, resetInSeconds: 0 };
-    try {
-      reservation = await checkAndReserveAllowance({
-        userId,
-        guestKeyHash,
-        isGuest: !isLoggedIn,
-      });
-      reserved = reservation.allowed;
-    } catch (dbError) {
-      console.warn('Rate limit reservation fallback:', dbError?.message || dbError);
-      reservation = { allowed: true, currentCount: 1, remainingAllowance: 1, maxRequests: 10, resetInSeconds: 0 };
-      reserved = false;
+    // Guru-Flash 1 text chat is unlimited for all users per API.txt; rate-limit applies to image/premium bursts.
+    let reservation = { allowed: true, currentCount: 1, remainingAllowance: 999, maxRequests: 999, resetInSeconds: 0 };
+    if (targetModel !== 'guru-flash-1' || wantsImage) {
+      try {
+        reservation = await checkAndReserveAllowance({
+          userId,
+          guestKeyHash,
+          isGuest: !isLoggedIn,
+        });
+        reserved = reservation.allowed;
+      } catch (dbError) {
+        console.warn('Rate limit reservation fallback:', dbError?.message || dbError);
+        reservation = { allowed: true, currentCount: 1, remainingAllowance: 10, maxRequests: 10, resetInSeconds: 0 };
+        reserved = false;
+      }
     }
 
     if (!reservation.allowed) {

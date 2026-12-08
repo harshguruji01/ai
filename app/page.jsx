@@ -10,6 +10,7 @@ import SettingsPanel from '@/components/SettingsPanel';
 import ImagePreview from '@/components/ImagePreview';
 import AuthModal from '@/components/AuthModal';
 import UpgradeModal from '@/components/UpgradeModal';
+import LiveCanvas from '@/components/LiveCanvas';
 
 export default function GuruAiApp() {
   const [supabase] = useState(() => createClient());
@@ -24,7 +25,10 @@ export default function GuruAiApp() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState('login');
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
+  const [upgradeTargetPlan, setUpgradeTargetPlan] = useState('ali-baba');
   const [previewImageData, setPreviewImageData] = useState(null);
+  const [canvasArtifact, setCanvasArtifact] = useState(null);
+  const [unlockedModels, setUnlockedModels] = useState(['guru-flash-1']);
 
   // Conversation & Chat State
   const [conversations, setConversations] = useState([]);
@@ -35,7 +39,7 @@ export default function GuruAiApp() {
   const [inputPrompt, setInputPrompt] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isImageMode, setIsImageMode] = useState(false);
-  const [activeModel, setActiveModel] = useState('guru-flash-1.1');
+  const [activeModel, setActiveModel] = useState('guru-flash-1');
 
   // AbortController Ref for Cancel/Stop Generation
   const abortControllerRef = useRef(null);
@@ -99,6 +103,15 @@ export default function GuruAiApp() {
                 ? 'Your current allowance is exhausted. Please wait for the window reset.'
                 : null,
           });
+        }
+        // Also refresh unlocked AI models from payment entitlements
+        const emailParam = currentUser?.email ? `?email=${encodeURIComponent(currentUser.email)}` : '';
+        const statusRes = await fetch(`/api/payment/status${emailParam}`);
+        if (statusRes.ok) {
+          const statusData = await statusRes.json();
+          if (Array.isArray(statusData.unlockedModels)) {
+            setUnlockedModels(statusData.unlockedModels);
+          }
         }
       } catch (err) {
         console.warn('Failed to refresh usage status:', err);
@@ -441,7 +454,7 @@ export default function GuruAiApp() {
             fingerprint,
             isImageMode: false,
             language: preferences.ai_language || 'english',
-            model: activeModel || 'guru-flash-1.1',
+            model: activeModel || 'guru-flash-1',
           }),
         });
       } catch (e) {
@@ -692,30 +705,26 @@ export default function GuruAiApp() {
           streamingContent={streamingContent}
           streamingReasoning={streamingReasoning}
           isGenerating={isGenerating}
-          isImageMode={isImageMode}
           onOpenSidebar={() => setSidebarOpen(true)}
-          isSidebarCollapsed={isSidebarCollapsed}
-          onToggleSidebarCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-          onOpenSettings={() => setSettingsOpen(true)}
+          onNewChat={handleNewChat}
           onPromptSelect={handlePromptSelect}
           onImageClick={(imgUrl, prompt) => setPreviewImageData({ url: imgUrl, prompt })}
           onRegenerate={handleRegenerate}
+          onPreviewCode={(artifact) => setCanvasArtifact(artifact)}
           user={user}
-          remainingAllowance={quota.remainingAllowance}
-          maxRequests={quota.maxRequests}
-          resetInSeconds={quota.resetInSeconds}
-          cooldownMessage={quota.cooldownMessage}
           aiLanguage={preferences.ai_language}
+          onLanguageChange={(lang) => handleSavePreferences({ ...preferences, ai_language: lang })}
+          currentTheme={preferences.theme}
+          onQuickThemeToggle={handleQuickThemeToggle}
           onOpenAuth={handleOpenAuth}
-          onOpenUpgrade={() => setUpgradeModalOpen(true)}
         />
 
         {/* 3. Bottom Composer */}
-        <div className="z-20 w-full flex-shrink-0 border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/95 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] backdrop-blur-md sm:p-3.5 sm:pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] md:p-4">
+        <div className="z-20 w-full flex-shrink-0 bg-[var(--bg-primary)] px-3 pt-1 pb-[calc(0.65rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
           <ChatInput
             inputPrompt={inputPrompt}
             setInputPrompt={setInputPrompt}
-            onSendMessage={() => executeSend(inputPrompt.trim())}
+            onSendMessage={(imgBase64) => executeSend(inputPrompt.trim(), imgBase64)}
             onStopGeneration={handleStopGeneration}
             isGenerating={isGenerating}
             isImageMode={isImageMode}
@@ -726,10 +735,17 @@ export default function GuruAiApp() {
             onOpenSettings={() => setSettingsOpen(true)}
             activeModel={activeModel}
             setActiveModel={setActiveModel}
-            onOpenUpgrade={() => setUpgradeModalOpen(true)}
+            unlockedModels={unlockedModels}
+            onOpenUpgrade={(planId) => {
+              if (planId) setUpgradeTargetPlan(planId);
+              setUpgradeModalOpen(true);
+            }}
           />
         </div>
       </main>
+
+      {/* Split-Screen Live Preview Canvas */}
+      <LiveCanvas artifact={canvasArtifact} onClose={() => setCanvasArtifact(null)} />
 
       {/* 4. Settings Panel Drawer */}
       <SettingsPanel
@@ -773,11 +789,15 @@ export default function GuruAiApp() {
         }}
       />
 
-      {/* 7. Upgrade Modal (GuruAI Context & Quota Limits) */}
+      {/* 7. Upgrade Modal (Ali baba ₹399 & Signature ₹999 via UPI 7525912141@fam) */}
       <UpgradeModal
         isOpen={upgradeModalOpen}
         onClose={() => setUpgradeModalOpen(false)}
         user={user}
+        initialPlan={upgradeTargetPlan}
+        onSuccess={() => {
+          refreshUsageStatus(user);
+        }}
       />
     </div>
   );

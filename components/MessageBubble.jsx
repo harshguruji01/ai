@@ -11,11 +11,12 @@ import {
   Brain,
   ChevronDown,
   ChevronUp,
+  Play,
+  FileText,
 } from 'lucide-react';
 import GuruLogo from '@/components/GuruLogo';
 import CodeBlock from '@/components/CodeBlock';
 
-// Helper: extract <think>...</think> if present
 function extractThinking(rawContent = '', explicitReasoning = null) {
   if (explicitReasoning) {
     return { reasoning: explicitReasoning, content: rawContent || '' };
@@ -24,289 +25,310 @@ function extractThinking(rawContent = '', explicitReasoning = null) {
 
   const match = rawContent.match(/^<think>([\s\S]*?)<\/think>\s*([\s\S]*)$/);
   if (match) {
-    return {
-      reasoning: match[1].trim(),
-      content: match[2],
-    };
+    return { reasoning: match[1].trim(), content: match[2] };
   }
 
-  // Handle unclosed <think> during streaming
   if (rawContent.startsWith('<think>')) {
-    return {
-      reasoning: rawContent.slice(7).trim(),
-      content: '',
-    };
+    return { reasoning: rawContent.slice(7).trim(), content: '' };
   }
 
   return { reasoning: null, content: rawContent };
 }
 
 function ThinkingSection({ reasoning, isStreaming = false }) {
-  const [isExpanded, setIsExpanded] = useState(!isStreaming ? false : true);
-
+  const [isExpanded, setIsExpanded] = useState(isStreaming);
   if (!reasoning) return null;
 
   return (
-    <div className="mb-3 rounded-xl border border-cyan-500/20 bg-slate-900/60 overflow-hidden text-xs">
+    <div className="mb-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] overflow-hidden text-xs">
       <button
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between px-3 py-2 text-cyan-300 hover:text-cyan-200 hover:bg-slate-800/40 transition select-none"
+        className="w-full flex items-center justify-between px-3 py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition select-none"
       >
         <div className="flex items-center gap-2">
-          <Brain className={`w-3.5 h-3.5 text-cyan-400 ${isStreaming ? 'animate-pulse' : ''}`} />
-          <span className="font-medium tracking-wide">
-            {isStreaming ? 'Thinking...' : 'Thought Process'}
+          <Brain className={`w-3.5 h-3.5 text-indigo-400 ${isStreaming ? 'animate-pulse' : ''}`} />
+          <span className="font-medium">
+            {isStreaming ? 'Thinking...' : 'Thought process'}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 text-slate-400">
-          <span className="text-[10px] uppercase font-mono tracking-wider">
-            {isExpanded ? 'Hide' : 'Show'}
-          </span>
-          {isExpanded ? (
-            <ChevronUp className="w-3.5 h-3.5" />
-          ) : (
-            <ChevronDown className="w-3.5 h-3.5" />
-          )}
+        <div className="flex items-center gap-1 text-[var(--text-muted)]">
+          <span className="text-[11px]">{isExpanded ? 'Hide' : 'Show'}</span>
+          {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
         </div>
       </button>
 
       {isExpanded && (
-        <div className="px-3 pb-3 pt-1 border-t border-slate-800/60 font-mono text-[11px] text-slate-400 leading-relaxed max-h-64 overflow-y-auto whitespace-pre-wrap select-text">
+        <div className="px-3 pb-3 pt-2 border-t border-[var(--border-color)] font-mono text-[11px] text-[var(--text-muted)] leading-relaxed max-h-60 overflow-y-auto whitespace-pre-wrap select-text">
           {reasoning}
-          {isStreaming && <span className="streaming-cursor" aria-hidden="true" />}
         </div>
       )}
     </div>
   );
 }
 
-// Helper: Markdown parser supporting code blocks, bold, lists, and inline code
-function parseMarkdown(content = '') {
-  const parts = [];
-  const regex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+function parseMarkdownSegments(text = '') {
+  if (!text) return [];
+  const segments = [];
+  const codeBlockRegex = /```([\w-]*)\n([\s\S]*?)```/g;
   let lastIndex = 0;
   let match;
 
-  while ((match = regex.exec(content)) !== null) {
+  while ((match = codeBlockRegex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push({ type: 'text', text: content.slice(lastIndex, match.index) });
+      segments.push({ type: 'text', content: text.slice(lastIndex, match.index) });
     }
-    parts.push({
+    segments.push({
       type: 'code',
-      language: match[1] || 'code',
-      code: match[2].trimEnd(),
+      language: match[1] || 'text',
+      content: match[2].replace(/\n$/, ''),
     });
-    lastIndex = regex.lastIndex;
+    lastIndex = match.index + match[0].length;
   }
 
-  if (lastIndex < content.length) {
-    parts.push({ type: 'text', text: content.slice(lastIndex) });
+  if (lastIndex < text.length) {
+    segments.push({ type: 'text', content: text.slice(lastIndex) });
   }
-
-  return parts;
+  return segments;
 }
 
-function FormattedText({ text = '', isStreaming = false }) {
+function renderInlineFormatting(line) {
+  const parts = line.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return (
+        <code
+          key={i}
+          className="rounded-md bg-[var(--bg-surface)] border border-[var(--border-color)] px-1.5 py-0.5 font-mono text-[0.875em] text-indigo-400"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
+      return (
+        <strong key={i} className="font-semibold text-[var(--text-primary)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={i}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+function FormattedText({ text }) {
   const lines = text.split('\n');
   return (
-    <>
-      {lines.map((line, lIdx) => {
-        const isBullet = line.trim().startsWith('- ') || line.trim().startsWith('* ');
-        const cleanLine = isBullet ? line.trim().substring(2) : line;
-        const tokens = cleanLine.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
-
-        const renderedTokens = tokens.map((token, tIdx) => {
-          if (token.startsWith('`') && token.endsWith('`')) {
-            return (
-              <code
-                key={tIdx}
-                className="bg-slate-800/80 text-emerald-300 px-1.5 py-0.5 rounded text-[0.88em] font-mono border border-slate-700/60"
-              >
-                {token.slice(1, -1)}
-              </code>
-            );
-          }
-          if (token.startsWith('**') && token.endsWith('**')) {
-            return (
-              <strong key={tIdx} className="font-semibold text-white">
-                {token.slice(2, -2)}
-              </strong>
-            );
-          }
-          return token;
-        });
-
-        if (isBullet) {
+    <div className="space-y-2 text-[15px] leading-[1.7] text-[var(--text-primary)] break-words">
+      {lines.map((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return <div key={idx} className="h-1" />;
+        if (trimmed.startsWith('### ')) {
           return (
-            <li key={lIdx} className="ml-5 list-disc my-1 text-slate-200">
-              {renderedTokens}
-            </li>
+            <h3 key={idx} className="pt-2 text-base font-semibold text-[var(--text-primary)]">
+              {renderInlineFormatting(trimmed.slice(4))}
+            </h3>
           );
         }
-
-        if (!line.trim()) {
-          return <div key={lIdx} className="h-2" />;
+        if (trimmed.startsWith('## ')) {
+          return (
+            <h2 key={idx} className="pt-2 text-lg font-semibold text-[var(--text-primary)]">
+              {renderInlineFormatting(trimmed.slice(3))}
+            </h2>
+          );
         }
-
-        return (
-          <p key={lIdx} className="my-1.5 leading-relaxed text-[var(--text-primary)]">
-            {renderedTokens}
-            {isStreaming && lIdx === lines.length - 1 && (
-              <span className="streaming-cursor" aria-hidden="true" />
-            )}
-          </p>
-        );
+        if (trimmed.startsWith('# ')) {
+          return (
+            <h1 key={idx} className="pt-2 text-xl font-bold text-[var(--text-primary)]">
+              {renderInlineFormatting(trimmed.slice(2))}
+            </h1>
+          );
+        }
+        if (/^[-*•]\s+/.test(trimmed)) {
+          return (
+            <div key={idx} className="flex items-start gap-2.5 pl-1">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-muted)]" />
+              <span className="flex-1">{renderInlineFormatting(trimmed.replace(/^[-*•]\s+/, ''))}</span>
+            </div>
+          );
+        }
+        if (/^\d+\.\s+/.test(trimmed)) {
+          const numMatch = trimmed.match(/^(\d+\.)\s+(.*)$/);
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-1">
+              <span className="shrink-0 font-medium text-[var(--text-secondary)]">
+                {numMatch?.[1]}
+              </span>
+              <span className="flex-1">{renderInlineFormatting(numMatch?.[2] || trimmed)}</span>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineFormatting(line)}</p>;
       })}
-    </>
+    </div>
   );
 }
+
+const PREVIEWABLE_LANGS = new Set(['html', 'htm', 'svg', 'xml']);
 
 export default function MessageBubble({
   message,
+  isStreaming = false,
   onImageClick,
   onRegenerate,
-  isStreaming = false,
-  userEmail,
+  onPreviewCode,
 }) {
   const [copied, setCopied] = useState(false);
+
   const isUser = message.role === 'user';
-  const isError = message.isError || message.status === 'failed';
+  const isError = message.status === 'error';
+  const isImage = message.message_type === 'image' || Boolean(message.image_url);
 
-  const { reasoning, content: actualContent } = extractThinking(
-    message.content,
-    message.reasoning
-  );
+  const { reasoning, content } = isUser
+    ? { reasoning: null, content: message.content }
+    : extractThinking(message.content, message.reasoning);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(actualContent || message.content);
+  const segments = isUser ? [] : parseMarkdownSegments(content);
+
+  const handleCopy = async () => {
+    if (!content) return;
+    await navigator.clipboard.writeText(content);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 1800);
   };
 
-  const formattedTime = message.created_at
-    ? new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : null;
+  const handleExportMd = () => {
+    const blob = new Blob([content || ''], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `guruai-response-${Date.now()}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (isUser) {
+    return (
+      <div className="flex w-full justify-end">
+        <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-br-md border border-[var(--bubble-border)] bg-[var(--bubble-user)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap break-words">
+          {message.content}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div
-      className={`group flex gap-3 md:gap-4 transition-all duration-200 ${
-        isUser ? 'justify-end' : 'justify-start'
-      }`}
-    >
-      {/* Assistant Avatar */}
-      {!isUser && (
-        <div className="flex-shrink-0 mt-0.5">
-          <GuruLogo size={32} />
-        </div>
-      )}
-
-      {/* Bubble Container */}
-      <div className="max-w-[92%] md:max-w-[85%] flex flex-col space-y-1">
-        <div
-          className={`relative text-sm ${
-            isUser
-              ? 'bg-[var(--bubble-user)] text-[var(--text-primary)] border border-indigo-500/20 rounded-3xl px-5 py-3 shadow-sm'
-              : isError
-              ? 'bg-rose-950/40 border border-rose-800/60 text-rose-200 rounded-2xl px-4 py-3'
-              : 'bg-transparent border-0 text-[var(--text-primary)] px-1 py-1 shadow-none'
-          }`}
-        >
-          {/* Image Message */}
-          {message.messageType === 'image' && message.imageUrl ? (
-            <div className="space-y-3">
-              <p className="text-xs text-slate-300 font-medium">{message.content}</p>
-              <div className="relative group/img rounded-xl overflow-hidden border border-slate-700 bg-black max-w-sm">
-                <img
-                  src={message.imageUrl}
-                  alt={message.content || 'Generated by GuruAI'}
-                  className="w-full h-auto object-cover cursor-pointer hover:opacity-95 transition"
-                  onClick={() => onImageClick?.(message.imageUrl, message.content)}
-                />
-                <button
-                  onClick={() => onImageClick?.(message.imageUrl, message.content)}
-                  className="absolute bottom-2 right-2 bg-black/80 hover:bg-black text-white px-2.5 py-1 rounded-lg text-xs font-semibold backdrop-blur-sm opacity-0 group-hover/img:opacity-100 transition flex items-center gap-1.5"
-                >
-                  <Maximize2 className="w-3 h-3" />
-                  <span>Expand</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            /* Text Message Markdown with Thinking Section */
-            <div className="leading-relaxed">
-              {reasoning && (
-                <ThinkingSection
-                  reasoning={reasoning}
-                  isStreaming={isStreaming && !actualContent}
-                />
-              )}
-              {actualContent ? (
-                parseMarkdown(actualContent).map((part, pIdx) => {
-                  if (part.type === 'code') {
-                    return <CodeBlock key={pIdx} language={part.language} code={part.code} />;
-                  }
-                  return (
-                    <FormattedText
-                      key={pIdx}
-                      text={part.text}
-                      isStreaming={isStreaming && pIdx === parseMarkdown(actualContent).length - 1}
-                    />
-                  );
-                })
-              ) : isStreaming && reasoning ? null : (
-                <p className="text-slate-400 italic">Thinking...</p>
-              )}
-            </div>
-          )}
-
-          {/* Action Buttons for Assistant Message */}
-          {!isUser && !isError && message.content && !isStreaming && (
-            <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button
-                onClick={handleCopy}
-                className="p-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition shadow-sm"
-                title="Copy response"
-                aria-label="Copy response text"
-              >
-                {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-              </button>
-              {onRegenerate && (
-                <button
-                  onClick={onRegenerate}
-                  className="p-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-cyan-300 transition shadow-sm"
-                  title="Regenerate response"
-                  aria-label="Regenerate response"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Timestamp */}
-        {formattedTime && (
-          <span
-            className={`text-[10px] text-slate-400 px-1 ${
-              isUser ? 'text-right' : 'text-left'
-            }`}
-          >
-            {formattedTime}
-          </span>
-        )}
+    <div className="group flex w-full items-start gap-3 sm:gap-4">
+      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)]">
+        <GuruLogo size={18} />
       </div>
 
-      {/* User Avatar */}
-      {isUser && (
-        <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 font-bold text-xs flex-shrink-0 mt-0.5">
-          {userEmail ? userEmail.charAt(0).toUpperCase() : 'U'}
-        </div>
-      )}
+      <div className="min-w-0 flex-1 space-y-2">
+        {reasoning && <ThinkingSection reasoning={reasoning} isStreaming={isStreaming} />}
+
+        {isError ? (
+          <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-400">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{content || 'Something went wrong. Please try again.'}</span>
+          </div>
+        ) : isImage && message.image_url ? (
+          <div className="space-y-2">
+            <div className="relative inline-block overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
+              <img
+                src={message.image_url}
+                alt={content || 'Generated image'}
+                onClick={() => onImageClick?.(message.image_url, content)}
+                className="max-h-[420px] w-auto cursor-zoom-in object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => onImageClick?.(message.image_url, content)}
+                aria-label="Expand image"
+                className="absolute right-2.5 top-2.5 rounded-lg bg-black/60 p-2 text-white hover:bg-black/80"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            </div>
+            {content && <p className="text-xs text-[var(--text-muted)]">{content}</p>}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {segments.map((seg, i) =>
+              seg.type === 'code' ? (
+                <div key={i} className="space-y-1.5">
+                  <CodeBlock code={seg.content} language={seg.language} />
+                  {onPreviewCode && PREVIEWABLE_LANGS.has(seg.language.toLowerCase()) && (
+                    <button
+                      type="button"
+                      onClick={() => onPreviewCode({ code: seg.content, language: seg.language })}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-400 hover:bg-indigo-500/20 transition-colors"
+                    >
+                      <Play className="h-3 w-3" />
+                      Preview in Canvas
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <FormattedText key={i} text={seg.content} />
+              )
+            )}
+            {isStreaming && !content && !reasoning && (
+              <span className="inline-block h-4 w-2 animate-pulse rounded-sm bg-indigo-400" />
+            )}
+          </div>
+        )}
+
+        {/* Action Bar */}
+        {!isStreaming && content && !isError && (
+          <div className="flex flex-wrap items-center gap-1 pt-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+            <button
+              type="button"
+              onClick={handleCopy}
+              title="Copy response"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportMd}
+              title="Download Markdown"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>Export .md</span>
+            </button>
+
+            {onRegenerate && (
+              <button
+                type="button"
+                onClick={onRegenerate}
+                title="Regenerate response"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>Regenerate</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
