@@ -789,7 +789,7 @@ export default function GuruAiApp() {
         }}
       />
 
-      {/* 7. Upgrade Modal (Ali baba ₹399 & Signature ₹999 via UPI 7525912141@fam) */}
+      {/* 7. Upgrade Modal (Ali baba ₹399 & Signature ₹999 via UPI 9839780675@fam) */}
       <UpgradeModal
         isOpen={upgradeModalOpen}
         onClose={() => setUpgradeModalOpen(false)}

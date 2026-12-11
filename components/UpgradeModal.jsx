@@ -96,7 +96,7 @@ export default function UpgradeModal({
         throw new Error(data.error || 'Could not create UPI order.');
       }
 
-      const upiId = '7525912141@fam';
+      const upiId = '9839780675@fam';
       const upiUri =
         data.upiIntent && data.upiIntent.includes(upiId)
           ? data.upiIntent
@@ -118,7 +118,7 @@ export default function UpgradeModal({
   };
 
   const handleCopyUpi = async () => {
-    await navigator.clipboard.writeText('7525912141@fam');
+    await navigator.clipboard.writeText('9839780675@fam');
     setCopiedUpi(true);
     setTimeout(() => setCopiedUpi(false), 1800);
   };
@@ -217,7 +217,7 @@ export default function UpgradeModal({
           <div className="mt-5 space-y-5">
             <div className="flex flex-col sm:flex-row items-center gap-6 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:p-5">
               <div className="shrink-0">
-                <QrCode value={order.upiUri} size={184} alt="Pay via UPI 7525912141@fam" />
+                <QrCode value={order.upiUri} size={184} alt="Pay via UPI 9839780675@fam" />
               </div>
 
               <div className="flex-1 space-y-3 text-center sm:text-left min-w-0">
@@ -233,7 +233,7 @@ export default function UpgradeModal({
 
                 <div className="flex items-center justify-center sm:justify-start gap-2">
                   <code className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-xs font-mono text-[var(--text-primary)]">
-                    {UPI_MERCHANT_VPA || '7525912141@fam'}
+                    {UPI_MERCHANT_VPA || '9839780675@fam'}
                   </code>
                   <button
                     type="button"
@@ -363,7 +363,7 @@ export default function UpgradeModal({
 
             <div className="flex items-center justify-between gap-3 pt-1">
               <span className="text-xs text-[var(--text-muted)]">
-                UPI ID: <strong className="text-[var(--text-secondary)]">7525912141@fam</strong>
+                UPI ID: <strong className="text-[var(--text-secondary)]">9839780675@fam</strong>
               </span>
               <button
                 type="button"

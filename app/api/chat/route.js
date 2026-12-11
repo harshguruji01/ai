@@ -92,7 +92,7 @@ export async function POST(request) {
             error: 'Payment Required',
             requiresPayment: true,
             model: targetModel,
-            message: `${displayName} requires an active verified UPI subscription. Upgrade via UPI (7525912141@fam) to unlock instant access.`,
+            message: `${displayName} requires an active verified UPI subscription. Upgrade via UPI (9839780675@fam) to unlock instant access.`,
             upgradeUrl: `/buy_plans?plan=${encodeURIComponent(targetModel)}`,
           },
           { status: 402 }

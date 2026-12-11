@@ -90,7 +90,7 @@ export default function BuyPlansPage() {
         throw new Error(data.error || 'Could not initialize payment order.');
       }
 
-      const upiId = '7525912141@fam';
+      const upiId = '9839780675@fam';
       const upiUri =
         data.upiIntent && data.upiIntent.includes(upiId)
           ? data.upiIntent
@@ -158,7 +158,7 @@ export default function BuyPlansPage() {
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-400">
             <Sparkles className="h-3.5 w-3.5" />
-            UPI: {UPI_MERCHANT_VPA || '7525912141@fam'} • Auto-Verification
+            UPI: {UPI_MERCHANT_VPA || '9839780675@fam'} • Auto-Verification
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
             Simple, Transparent AI Plans
@@ -186,18 +186,18 @@ export default function BuyPlansPage() {
         ) : order ? (
           <div className="mx-auto max-w-xl rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 space-y-5">
             <div className="flex flex-col sm:flex-row items-center gap-6">
-              <QrCode value={order.upiUri} size={196} alt="Pay via UPI 7525912141@fam" />
+              <QrCode value={order.upiUri} size={196} alt="Pay via UPI 9839780675@fam" />
               <div className="flex-1 space-y-3 text-center sm:text-left">
                 <div className="text-xs text-[var(--text-muted)]">{order.planName}</div>
                 <div className="text-3xl font-bold">₹{order.amount}</div>
                 <div className="flex items-center justify-center sm:justify-start gap-2">
                   <code className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-mono">
-                    7525912141@fam
+                    9839780675@fam
                   </code>
                   <button
                     type="button"
                     onClick={async () => {
-                      await navigator.clipboard.writeText('7525912141@fam');
+                      await navigator.clipboard.writeText('9839780675@fam');
                       setCopiedUpi(true);
                       setTimeout(() => setCopiedUpi(false), 1800);
                     }}

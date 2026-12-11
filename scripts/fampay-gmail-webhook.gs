@@ -16,7 +16,7 @@ const WEBHOOK_SECRET = 'GuruAI_FamPay_2026_Secret_98765';
 
 function checkFamPayReceipts() {
   // Search unread emails from FamPay / FamApp mentioning received or credited money
-  const query = 'is:unread (from:fampay OR from:famapp OR subject:FamPay OR "7525912141@fam") (received OR credited OR ₹ OR Rs)';
+  const query = 'is:unread (from:fampay OR from:famapp OR subject:FamPay OR "9839780675@fam") (received OR credited OR ₹ OR Rs)';
   const threads = GmailApp.search(query, 0, 10);
 
   for (const thread of threads) {
