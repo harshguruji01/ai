@@ -11,6 +11,7 @@ import ImagePreview from '@/components/ImagePreview';
 import AuthModal from '@/components/AuthModal';
 import UpgradeModal from '@/components/UpgradeModal';
 import LiveCanvas from '@/components/LiveCanvas';
+import { isImageIntent } from '@/lib/ai/intents';
 
 export default function GuruAiApp() {
   const [supabase] = useState(() => createClient());
@@ -28,7 +29,7 @@ export default function GuruAiApp() {
   const [upgradeTargetPlan, setUpgradeTargetPlan] = useState('ali-baba');
   const [previewImageData, setPreviewImageData] = useState(null);
   const [canvasArtifact, setCanvasArtifact] = useState(null);
-  const [unlockedModels, setUnlockedModels] = useState(['guru-flash-1']);
+  const [unlockedModels, setUnlockedModels] = useState(['guru-flash-1.1']);
 
   // Conversation & Chat State
   const [conversations, setConversations] = useState([]);
@@ -39,7 +40,7 @@ export default function GuruAiApp() {
   const [inputPrompt, setInputPrompt] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [isImageMode, setIsImageMode] = useState(false);
-  const [activeModel, setActiveModel] = useState('guru-flash-1');
+  const [activeModel, setActiveModel] = useState('guru-flash-1.1');
 
   // AbortController Ref for Cancel/Stop Generation
   const abortControllerRef = useRef(null);
@@ -342,8 +343,13 @@ export default function GuruAiApp() {
   };
 
   // Execute Send Message Flow (Streaming text or Image Gen)
-  const executeSend = async (promptToSend, modeIsImage = isImageMode, history = messages) => {
+  const executeSend = async (promptToSend, modeIsImage = isImageMode, history = messages, imageBase64 = null) => {
     if (!promptToSend || isGenerating) return;
+    const shouldGenerateImage = modeIsImage || isImageIntent(promptToSend);
+    if (shouldGenerateImage && !user) {
+      handleOpenAuth('login');
+      return;
+    }
 
     setInputPrompt('');
     setIsGenerating(true);
@@ -361,7 +367,7 @@ export default function GuruAiApp() {
     setMessages(currentHistory);
 
     // FLOW 1: AI Image Generation
-    if (modeIsImage) {
+    if (shouldGenerateImage) {
       try {
         const res = await fetch('/api/images/generate', {
           method: 'POST',
@@ -455,6 +461,7 @@ export default function GuruAiApp() {
             isImageMode: false,
             language: preferences.ai_language || 'english',
             model: activeModel || 'guru-flash-1',
+            imageBase64,
           }),
         });
       } catch (e) {
@@ -724,7 +731,7 @@ export default function GuruAiApp() {
           <ChatInput
             inputPrompt={inputPrompt}
             setInputPrompt={setInputPrompt}
-            onSendMessage={(imgBase64) => executeSend(inputPrompt.trim(), imgBase64)}
+            onSendMessage={(imgBase64) => executeSend(inputPrompt.trim(), isImageMode, messages, imgBase64)}
             onStopGeneration={handleStopGeneration}
             isGenerating={isGenerating}
             isImageMode={isImageMode}

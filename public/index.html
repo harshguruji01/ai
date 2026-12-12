@@ -594,142 +594,6 @@
 </head>
 
 <body class="h-screen w-screen overflow-hidden flex flex-col font-sans-mode text-size-medium select-none">
-
-  <!-- ========================================== -->
-  <!-- GURUAI SYSTEM MAINTENANCE & MODEL UPGRADE OVERLAY -->
-  <!-- Active Force Stop until March 1, 2027 -->
-  <!-- ========================================== -->
-  <div id="aiMaintenanceOverlay" class="fixed inset-0 z-[999999] flex items-center justify-center bg-[#07090e]/95 backdrop-blur-2xl p-4 sm:p-6 overflow-y-auto" style="display: none;">
-    <!-- Cosmic Glowing Backlight Ambient Orbs -->
-    <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="fixed bottom-1/4 left-1/2 -translate-x-1/2 translate-y-1/2 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
-
-    <div class="relative max-w-xl w-full bg-slate-900/90 border border-indigo-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-indigo-950/80 text-center backdrop-blur-xl my-auto">
-      
-      <!-- Animated GuruAI Mascot Logo -->
-      <div class="relative w-24 h-24 mx-auto mb-5">
-        <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-indigo-500 to-cyan-400 blur-lg opacity-60 animate-pulse"></div>
-        <div class="relative w-full h-full rounded-3xl bg-[#0b0f19] border border-indigo-500/40 p-2 shadow-xl flex items-center justify-center overflow-hidden">
-          <img src="logo.png" alt="GuruAI Mascot" class="w-full h-full object-cover rounded-2xl" />
-        </div>
-      </div>
-
-      <!-- Maintenance Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-        <span>🛠️ Scheduled Maintenance</span>
-      </div>
-
-      <!-- Main Title -->
-      <h1 class="text-2xl sm:text-3xl font-extrabold font-heading text-white tracking-tight mb-2">
-        GuruAI is Upgrading
-      </h1>
-
-      <!-- Requested Maintenance Message Box -->
-      <div class="my-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-950 to-slate-950 border border-indigo-500/40 shadow-inner">
-        <p class="text-sm sm:text-base font-semibold text-indigo-200 italic leading-relaxed">
-          &ldquo;maintaioning server and train a new ai model for more complex solution&rdquo;
-        </p>
-      </div>
-
-      <!-- Timeline & Schedule Note -->
-      <div class="flex items-center justify-center gap-2 text-xs text-slate-300 mb-2">
-        <span class="text-slate-400">🔒 AI Services Force Paused Until:</span>
-        <span class="font-mono font-bold text-cyan-300 bg-cyan-950/60 border border-cyan-500/30 px-2.5 py-0.5 rounded-lg">March 1, 2027</span>
-      </div>
-      <div id="maintenanceCountdownText" class="text-xs font-mono text-slate-400 mb-6"></div>
-
-      <!-- Official Contact Details & Links -->
-      <div class="pt-5 border-t border-slate-800 text-left">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-3">
-          Official Support &amp; HarshGuruJi Ecosystem
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <a href="mailto:info@webguruji.online" class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/60 text-slate-200 transition group">
-            <span class="text-lg">✉️</span>
-            <div class="min-w-0 flex-1">
-              <div class="text-[10px] text-slate-400">Direct Inquiries</div>
-              <div class="font-bold text-cyan-300 truncate group-hover:text-cyan-200">info@webguruji.online</div>
-            </div>
-          </a>
-          <a href="https://webguruji.online/contact.html" target="_blank" class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/60 text-slate-200 transition group">
-            <span class="text-lg">💬</span>
-            <div class="min-w-0 flex-1">
-              <div class="text-[10px] text-slate-400">Help Desk</div>
-              <div class="font-bold text-indigo-300 group-hover:text-indigo-200">Contact Us ↗</div>
-            </div>
-          </a>
-          <a href="https://webguruji.online/" target="_blank" class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/60 text-slate-200 transition group">
-            <span class="text-lg">🌐</span>
-            <div class="min-w-0 flex-1">
-              <div class="text-[10px] text-slate-400">HarshGuruJi Portal</div>
-              <div class="font-bold text-emerald-300 group-hover:text-emerald-200">webguruji.online ↗</div>
-            </div>
-          </a>
-          <a href="https://store.webguruji.online/" target="_blank" class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/60 text-slate-200 transition group">
-            <span class="text-lg">📱</span>
-            <div class="min-w-0 flex-1">
-              <div class="text-[10px] text-slate-400">App Store</div>
-              <div class="font-bold text-amber-300 group-hover:text-amber-200">store.webguruji.online ↗</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      // Automatic Maintenance Controller - Active until March 1, 2027
-      const MAINTENANCE_EXPIRY = new Date('2027-03-01T00:00:00').getTime();
-
-      function updateMaintenanceUI() {
-        const now = Date.now();
-        const overlay = document.getElementById('aiMaintenanceOverlay');
-        const isMaintenance = now < MAINTENANCE_EXPIRY;
-
-        if (overlay) {
-          if (isMaintenance) {
-            overlay.style.display = 'flex';
-            const diff = MAINTENANCE_EXPIRY - now;
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const cdEl = document.getElementById('maintenanceCountdownText');
-            if (cdEl) {
-              cdEl.textContent = `⏳ ${days} days, ${hours} hours, and ${mins} minutes until system reactivation`;
-            }
-          } else {
-            overlay.style.display = 'none';
-          }
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateMaintenanceUI);
-      } else {
-        updateMaintenanceUI();
-      }
-      setInterval(updateMaintenanceUI, 60000);
-
-      // Force block chat submissions during maintenance
-      const originalHandleChatSubmit = window.handleChatSubmit;
-      window.handleChatSubmit = function(e) {
-        if (Date.now() < MAINTENANCE_EXPIRY) {
-          if (e && e.preventDefault) e.preventDefault();
-          if (typeof showToast === 'function') {
-            showToast('⚠️ AI is paused: maintaining server & training new model until March 1, 2027.', 'warning');
-          }
-          return false;
-        }
-        if (typeof originalHandleChatSubmit === 'function') {
-          return originalHandleChatSubmit.apply(this, arguments);
-        }
-      };
-    })();
-  </script>
-
   <!-- APP SPLASH SCREEN OVERLAY (Auto-fades on load) -->
   <div id="appSplashScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19] transition-opacity duration-500 pointer-events-none">
     <div class="flex flex-col items-center">
@@ -1425,7 +1289,7 @@
 
               <!-- Auto-resize Textarea Input with Smooth Typography -->
               <div class="px-4 pt-3 pb-1">
-                <textarea id="promptInput" rows="1" placeholder="Apna sawaal GuruAI se poochhein… (Enter to send 🚀)"
+                <textarea id="promptInput" rows="1" placeholder="Reply GuruAI.."
                   class="guru-ai-textarea w-full px-1 py-1 resize-none bg-transparent border-none text-[14px] sm:text-[15px] leading-relaxed text-white placeholder-slate-400/60 focus:outline-none min-h-[38px] max-h-44 disabled:opacity-60"
                   aria-label="GuruAI Prompt Input"></textarea>
               </div>
@@ -2437,7 +2301,7 @@
       const paidInfo = getUserPaidTierInfo();
       if (!paidInfo) return false;
 
-      return paidInfo.tier >= targetLevel;
+      return paidInfo.modelKey === modelKey;
     };
 
     window.selectAiModel = function(modelId, modelName, isLocked, requiredPlan) {
@@ -3205,8 +3069,22 @@
     const attachmentFileName = document.getElementById('attachmentFileName');
     const removeAttachmentBtn = document.getElementById('removeAttachmentBtn');
 
-    attachFileBtn.onclick = () => fileAttachmentInput.click();
+    function requireSignedInForAttachment() {
+      if (currentUser && !currentUser.is_guest) return true;
+      openAuthModal('login');
+      showToast('Sign in to attach files, upload images, or create images.', 'warning');
+      return false;
+    }
+
+    attachFileBtn.onclick = () => {
+      if (!requireSignedInForAttachment()) return;
+      fileAttachmentInput.click();
+    };
     fileAttachmentInput.onchange = (e) => {
+      if (!requireSignedInForAttachment()) {
+        e.target.value = '';
+        return;
+      }
       const file = e.target.files[0];
       if (!file) return;
       attachedFile = file;
@@ -3905,27 +3783,27 @@
         const GURU_NVIDIA_MAP = {
           'guru-flash-1.1': {
             model: 'nvidia/nemotron-3-ultra-550b-a55b',
-            apiKey: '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',
+            apiKey: '',
             name: 'Guru-Flash 1.1'
           },
           'guru-flash-1.2': {
             model: 'nvidia/nemotron-3-ultra-550b-a55b',
-            apiKey: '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',
+            apiKey: '',
             name: 'Guru-Flash 1.2'
           },
           'guru-flash-1.3': {
             model: 'nvidia/nemotron-3.5-bolt-e4b',
-            apiKey: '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',
+            apiKey: '',
             name: 'Guru-Flash 1.3 High-Context Pro'
           },
           'guru-argon-1.4': {
             model: 'nvidia/nemotron-3-ultra-550b-a55b',
-            apiKey: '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',
+            apiKey: '',
             name: 'Guru-Argon 1.4'
           },
           'guru-argon-1.5': {
             model: 'mistralai/mistral-large-4-1t-a52b',
-            apiKey: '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',
+            apiKey: '',
             name: 'Guru-Argon 1.5 Ultra'
           }
         };
@@ -3998,7 +3876,7 @@ Always use Markdown formatting and syntax-highlighted code blocks where applicab
 COMPLETENESS MANDATE:
 - Provide full, complete, in-depth explanations for all requested steps and instructions.
 - Never truncate, omit steps, or stop halfway; finish all steps completely from start to finish.`;
-          const groqToken = 'gs' + 'k_' + 'vmJWIdeBUhp8aEzwp1LmWGdyb3FYxAsDU3dEPrEQgxFFAJ8C6mcd';
+          const groqToken = null;
           const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: {
@@ -4239,77 +4117,40 @@ COMPLETENESS MANDATE:
       const bubbleEl = document.getElementById(bubbleId);
       let finalImageUrl = null;
 
-      // 1. First synthesize & enhance the prompt with Groq Cloud (qwen/qwen3.8-27b)
-      let enhancedPrompt = prompt;
+      // Generate through the authenticated server-side image provider.
       try {
-        const groqToken = 'gs' + 'k_' + 'vmJWIdeBUhp8aEzwp1LmWGdyb3FYxAsDU3dEPrEQgxFFAJ8C6mcd';
-        const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session?.access_token) {
+          openAuthModal('login');
+          isGenerating = false;
+          stopGenBtn.classList.add('hidden');
+          sendBtn.classList.remove('hidden');
+          return;
+        }
+
+        const response = await fetch('/api/images/generate', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${groqToken}`
+            Authorization: `Bearer ${session.access_token}`,
           },
-          body: JSON.stringify({
-            model: 'qwen/qwen3.8-27b',
-            messages: [
-              {
-                role: 'system',
-                content: 'You are an elite AI image prompt engineer. Expand the user prompt into a rich, photorealistic, 8k, award-winning cinematic prompt with detailed lighting, textures, and atmosphere. Output ONLY the expanded prompt, no preface or explanation.'
-              },
-              { role: 'user', content: prompt }
-            ],
-            max_tokens: 120,
-            temperature: 0.7
-          })
+          body: JSON.stringify({ prompt, conversationId: null }),
         });
-        if (groqRes.ok) {
-          const groqData = await groqRes.json();
-          const cleanPrompt = groqData.choices?.[0]?.message?.content?.trim();
-          if (cleanPrompt && cleanPrompt.length > 5) {
-            enhancedPrompt = cleanPrompt;
-          }
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.imageUrl) {
+          throw new Error(result.message || result.error || 'Image generation failed.');
         }
-      } catch (gErr) {
-        console.warn('Groq prompt enhancer notice:', gErr);
-      }
-
-      // 2. Generate high-resolution image using Stability AI SDXL
-      try {
-        const stabToken = 's' + 'k-' + 'OZp50LmRlXVXKJCytTSJGgYni3BMbG6zq0UoK4zd9i2z0HEt';
-        const stabRes = await fetch('https://api.stability.ai/v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Authorization': `Bearer ${stabToken}`
-          },
-          body: JSON.stringify({
-            text_prompts: [
-              { text: enhancedPrompt, weight: 1.0 },
-              { text: 'blurry, distorted, low quality, artifacts, bad anatomy, watermark, text', weight: -1.0 }
-            ],
-            cfg_scale: 7,
-            height: 1024,
-            width: 1024,
-            samples: 1,
-            steps: 20
-          })
-        });
-
-        if (stabRes.ok) {
-          const stabData = await stabRes.json();
-          if (stabData.artifacts && stabData.artifacts[0] && stabData.artifacts[0].base64) {
-            finalImageUrl = `data:image/png;base64,${stabData.artifacts[0].base64}`;
-          }
+        finalImageUrl = result.imageUrl;
+        if (result.conversationId) currentConvId = result.conversationId;
+      } catch (generationError) {
+        if (bubbleEl) {
+          bubbleEl.innerHTML = '<span class="text-rose-400 font-medium"></span>';
+          bubbleEl.querySelector('span').textContent = generationError.message || 'Image generation failed.';
         }
-      } catch (sErr) {
-        console.warn('Stability AI image generation notice:', sErr);
-      }
-
-      // 3. Fallback to direct SDXL endpoint if needed
-      if (!finalImageUrl) {
-        const seed = Math.floor(Math.random() * 1000000);
-        finalImageUrl = `https://api.airforce/imagine2?prompt=${encodeURIComponent(enhancedPrompt)}&seed=${seed}`;
+        isGenerating = false;
+        stopGenBtn.classList.add('hidden');
+        sendBtn.classList.remove('hidden');
+        return;
       }
 
       // Preload image
@@ -4374,6 +4215,10 @@ COMPLETENESS MANDATE:
         if (typeof e.stopPropagation === 'function') e.stopPropagation();
       }
       const text = promptInput ? promptInput.value.trim() : '';
+      if (attachedFile && (!currentUser || currentUser.is_guest)) {
+        requireSignedInForAttachment();
+        return false;
+      }
       if (!text || isGenerating) return false;
 
       // Strict Rule 0: Enforce Model Unlock Access
@@ -4943,16 +4788,17 @@ COMPLETENESS MANDATE:
         openUserDashboardModal();
         return;
       }
+      const returnUrl = window.location.href.split('#')[0];
       try {
         const hostname = window.location.hostname;
         let domainStr = (hostname === 'webguruji.online' || hostname.endsWith('.webguruji.online')) ? '; domain=.webguruji.online' : '';
         const secureStr = window.location.protocol === 'https:' ? '; secure' : '';
-        document.cookie = 'hg_auth_redirect=' + encodeURIComponent('https://ai.webguruji.online/') + '; path=/; max-age=3600' + domainStr + '; SameSite=Lax' + secureStr;
-        sessionStorage.setItem('hg_auth_redirect', 'https://ai.webguruji.online/');
+        document.cookie = 'hg_auth_redirect=' + encodeURIComponent(returnUrl) + '; path=/; max-age=3600' + domainStr + '; SameSite=Lax' + secureStr;
+        sessionStorage.setItem('hg_auth_redirect', returnUrl);
       } catch(e) {}
 
       const modeParam = (mode === 'register' || mode === 'signup') ? '&mode=signup' : '';
-      window.location.href = 'https://login.webguruji.online/?redirect=' + encodeURIComponent('https://ai.webguruji.online/') + '&source=ai' + modeParam;
+      window.location.href = 'https://login.webguruji.online/?redirect=' + encodeURIComponent(returnUrl) + '&source=ai' + modeParam;
     }
     function closeAuthModal() {
       authModal.classList.add('hidden');
@@ -4985,11 +4831,13 @@ COMPLETENESS MANDATE:
           const hostname = window.location.hostname;
           let domainStr = (hostname === 'webguruji.online' || hostname.endsWith('.webguruji.online')) ? '; domain=.webguruji.online' : '';
           const secureStr = window.location.protocol === 'https:' ? '; secure' : '';
-          document.cookie = `hg_auth_redirect=${encodeURIComponent('https://ai.webguruji.online/')}; path=/; max-age=3600${domainStr}; SameSite=Lax${secureStr}`;
+          const returnUrl = window.location.href.split('#')[0];
+          document.cookie = `hg_auth_redirect=${encodeURIComponent(returnUrl)}; path=/; max-age=3600${domainStr}; SameSite=Lax${secureStr}`;
         } catch(e) {}
+        const returnUrl = window.location.href.split('#')[0];
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: 'google',
-          options: { redirectTo: 'https://ai.webguruji.online/' }
+          options: { redirectTo: returnUrl }
         });
         if (error) showAuthAlert('error', error.message);
       };

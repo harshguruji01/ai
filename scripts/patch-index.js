@@ -80,7 +80,7 @@ CRITICAL IDENTITY:
 Language: \${currentLang === 'hindi' ? 'Pure Hindi in Devanagari script.' : currentLang === 'hinglish' ? 'Fluent, natural Hinglish (conversational Hindi words in Latin/English script).' : 'Clear, structured English.'}
 Always use Markdown formatting and syntax-highlighted code blocks where applicable.\`;
 
-          const groqToken = 'gs' + 'k_' + 'vmJWIdeBUhp8aEzwp1LmWGdyb3FYxAsDU3dEPrEQgxFFAJ8C6mcd';
+          const groqToken = null;
           const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: {

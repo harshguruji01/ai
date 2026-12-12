@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAuthenticatedUser } from '@/lib/auth';
-import { getPlanDetails, GURU_PLANS } from '@/lib/payment/pricing';
+import { getPlanDetails, GURU_PLANS, normalizeModelId } from '@/lib/payment/pricing';
 import { PaymentRepository } from '@/lib/payment/repository';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
@@ -69,10 +69,16 @@ export async function GET() {
       };
     });
 
-    const unlockedModels = new Set(['guru-flash-1.1', 'guru-flash-1.2']);
+    const unlockedModels = new Set(['guru-flash-1.1']);
+    if (process.env.GROQ_API_KEY) unlockedModels.add('guru-flash-1.2');
     for (const ent of entRes) {
       if (Array.isArray(ent.allowed_models)) {
-        ent.allowed_models.forEach((m) => unlockedModels.add(m));
+        ent.allowed_models.forEach((model) => {
+          const normalizedModel = normalizeModelId(model);
+          if (normalizedModel !== 'guru-flash-1.2' || process.env.GROQ_API_KEY) {
+            unlockedModels.add(normalizedModel);
+          }
+        });
       }
     }
 

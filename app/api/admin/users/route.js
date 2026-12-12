@@ -4,11 +4,11 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const MASTER_ADMIN_KEY = process.env.ADMIN_GATE_KEY || 'HarshGuruJi@2547277654';
+const MASTER_ADMIN_KEY = process.env.ADMIN_GATE_KEY;
 
 function checkAdminAuth(request) {
   const key = request.headers.get('x-admin-key');
-  return key === MASTER_ADMIN_KEY;
+  return Boolean(MASTER_ADMIN_KEY && key && key === MASTER_ADMIN_KEY);
 }
 
 export async function GET(request) {

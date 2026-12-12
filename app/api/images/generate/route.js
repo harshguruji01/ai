@@ -19,7 +19,7 @@ export async function POST(request) {
     }
 
     // 2. Authenticated Session Check (Strictly Required: Guests cannot create images)
-    const authState = await getAuthenticatedUser();
+    const authState = await getAuthenticatedUser(request);
     if (!authState.isLoggedIn || !authState.userId) {
       return NextResponse.json(
         {
@@ -57,6 +57,8 @@ export async function POST(request) {
       .eq('user_id', userId)
       .eq('message_type', 'image')
       .gte('created_at', twentyFourHoursAgo);
+
+    if (countErr) throw countErr;
 
     const currentImageCount = imageCount || 0;
 
@@ -102,6 +104,17 @@ export async function POST(request) {
         .select()
         .single();
       if (convData) activeConversationId = convData.id;
+    } else {
+      const { data: ownedConversation, error: ownershipError } = await supabaseAdmin
+        .from('conversations')
+        .select('id')
+        .eq('id', activeConversationId)
+        .eq('user_id', userId)
+        .maybeSingle();
+
+      if (ownershipError || !ownedConversation) {
+        return NextResponse.json({ error: 'Conversation not found.' }, { status: 404 });
+      }
     }
 
     // Record User Image Prompt in Chat Messages
@@ -122,8 +135,6 @@ export async function POST(request) {
       imageBuffer = await generateNvidiaImage({ prompt });
     } catch (imgError) {
       console.error('NVIDIA Image Generation Failure:', imgError);
-      await refundUsageAllowance({ userId });
-      reserved = false;
       return NextResponse.json(
         { error: imgError.message || 'Image generation provider failed.' },
         { status: 502 }

@@ -17,15 +17,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { sanitizeReturnPath } from '@/lib/auth-redirect';
 import GuruLogo from '@/components/GuruLogo';
 
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawNext = searchParams.get('next') || '/';
-  const nextUrl = (rawNext.includes('webguruji.online') && !rawNext.includes('ai.webguruji.online'))
-    ? '/'
-    : (!rawNext.startsWith('/') && !rawNext.includes('ai.webguruji.online') && !rawNext.includes('localhost') ? '/' : rawNext);
+  const nextUrl = sanitizeReturnPath(rawNext);
   const initialReset = searchParams.get('reset_password') === 'true';
 
   const [supabase] = useState(() => createClient());
@@ -226,7 +225,10 @@ function LoginContent() {
             full_name: displayName,
             name: displayName,
           },
-          emailRedirectTo: typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined,
+          emailRedirectTo:
+            typeof window !== 'undefined'
+              ? `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextUrl)}`
+              : undefined,
         },
       });
 

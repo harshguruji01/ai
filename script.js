@@ -865,7 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Firebase Phone Auth (optional) ---
   // Firebase config provided by user
   const firebaseConfig = {
-    apiKey: "YOUR_FIREBASE_API_KEY",
+    apiKey: '',
     authDomain: "harsh-guru-ji-93963.firebaseapp.com",
     projectId: "harsh-guru-ji-93963",
     storageBucket: "harsh-guru-ji-93963.firebasestorage.app",

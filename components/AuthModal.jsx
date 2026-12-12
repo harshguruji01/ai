@@ -88,7 +88,7 @@ export default function AuthModal({
         typeof window !== 'undefined'
           ? (window.location.protocol === 'file:' || !window.location.origin || window.location.origin === 'null'
               ? 'https://ai.webguruji.online/'
-              : `${window.location.origin}${window.location.pathname}`)
+              : window.location.href.split('#')[0])
           : undefined;
 
       const { error } = await supabase.auth.signInWithOAuth({

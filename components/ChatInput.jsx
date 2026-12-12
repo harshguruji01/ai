@@ -36,9 +36,9 @@ export default function ChatInput({
   setIsImageMode,
   isLoggedIn,
   onOpenLoginPrompt,
-  activeModel = 'guru-flash-1',
+  activeModel = 'guru-flash-1.1',
   setActiveModel,
-  unlockedModels = ['guru-flash-1'],
+  unlockedModels = ['guru-flash-1.1'],
   onOpenUpgrade,
 }) {
   const textareaRef = useRef(null);
@@ -56,7 +56,8 @@ export default function ChatInput({
   const activeModelMeta = GURU_MODELS.find((m) => m.id === currentModelId) || GURU_MODELS[0];
 
   const isModelUnlocked = (id) => {
-    if (id === 'guru-flash-1') return true;
+    if (id === 'guru-flash-1.1') return true;
+    if (id === 'guru-flash-1.2' && !isLoggedIn) return false;
     return Array.isArray(unlockedModels) && unlockedModels.includes(id);
   };
 
@@ -132,6 +133,12 @@ export default function ChatInput({
   };
 
   const handleFileChange = (e) => {
+    if (!isLoggedIn) {
+      e.target.value = '';
+      onOpenLoginPrompt?.();
+      return;
+    }
+
     const files = Array.from(e.target.files || []);
     files.forEach((file) => {
       if (file.size > 5 * 1024 * 1024) return;
@@ -145,6 +152,17 @@ export default function ChatInput({
       reader.readAsDataURL(file);
     });
     e.target.value = '';
+  };
+
+  const submitMessage = () => {
+    if (!inputPrompt.trim() && attachedFiles.length === 0) return;
+    if (attachedFiles.length > 0 && !isLoggedIn) {
+      onOpenLoginPrompt?.();
+      return;
+    }
+
+    onSendMessage?.(attachedFiles[0]?.dataUrl || null);
+    setAttachedFiles([]);
   };
 
   const applySlashCommand = (item) => {
@@ -178,8 +196,7 @@ export default function ChatInput({
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (!isGenerating && (inputPrompt.trim() || attachedFiles.length > 0)) {
-        onSendMessage?.(attachedFiles[0]?.dataUrl || null);
-        setAttachedFiles([]);
+        submitMessage();
       }
     }
   };
@@ -189,9 +206,7 @@ export default function ChatInput({
       onStopGeneration?.();
       return;
     }
-    if (!inputPrompt.trim() && attachedFiles.length === 0) return;
-    onSendMessage?.(attachedFiles[0]?.dataUrl || null);
-    setAttachedFiles([]);
+    submitMessage();
   };
 
   return (
@@ -250,11 +265,7 @@ export default function ChatInput({
           value={inputPrompt}
           onChange={(e) => setInputPrompt(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={
-            isImageMode
-              ? 'Describe the image you want GuruAI to create...'
-              : 'Ask GuruAI anything... (type / for commands)'
-          }
+          placeholder="Reply GuruAI.."
           className="w-full resize-none bg-transparent px-2 py-1 text-base sm:text-[15px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none max-h-[180px]"
         />
 
@@ -271,7 +282,13 @@ export default function ChatInput({
             />
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                if (!isLoggedIn) {
+                  onOpenLoginPrompt?.();
+                  return;
+                }
+                fileInputRef.current?.click();
+              }}
               title="Attach image or file"
               className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
             >
@@ -326,6 +343,10 @@ export default function ChatInput({
                         onClick={() => {
                           setModelMenuOpen(false);
                           if (!unlocked) {
+                            if (m.id === 'guru-flash-1.2') {
+                              if (!isLoggedIn) onOpenLoginPrompt?.();
+                              return;
+                            }
                             onOpenUpgrade?.(m.id);
                             return;
                           }

@@ -203,19 +203,18 @@ export default function ChatWindow({
         className="flex-1 overflow-y-auto overscroll-y-contain px-3 sm:px-6 py-6"
       >
         {!hasConversation ? (
-          <div className="mx-auto flex h-full max-w-3xl flex-col items-center justify-center py-6">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
+          <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center py-8 sm:py-12">
+            <div className="mb-5 flex h-10 w-10 items-center justify-center">
               <GuruLogo size={30} />
             </div>
-            <h1 className="text-center text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-              How can I help you today?
+            <h1 className="text-center text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+              How can I help?
             </h1>
             <p className="mt-2 max-w-md text-center text-sm text-[var(--text-secondary)]">
-              Simple, fast answers for study, coding, writing, and daily productivity — by HarshGuruJi.
+              Ask anything, or start with an idea.
             </p>
 
-            {/* 6 Clean Category Cards */}
-            <div className="mt-8 grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid w-full grid-cols-1 gap-x-8 px-1 sm:grid-cols-2 sm:px-4">
               {WELCOME_CARDS.map((card) => {
                 const Icon = card.icon;
                 return (
@@ -223,15 +222,17 @@ export default function ChatWindow({
                     key={card.title}
                     type="button"
                     onClick={() => onPromptSelect?.(card.prompt)}
-                    className="group flex flex-col items-start rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-3.5 text-left hover:border-indigo-500/40 hover:bg-[var(--bg-hover)] transition-colors"
+                    className="group flex min-w-0 items-start gap-3 border-b border-[var(--border-color)] px-2 py-3.5 text-left transition-colors hover:bg-[var(--bg-hover)] sm:px-3"
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                      <Icon className="h-4 w-4 text-indigo-400" />
-                      <span>{card.title}</span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-[var(--text-muted)] line-clamp-2">
-                      {card.subtitle}
-                    </p>
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-primary)]" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium text-[var(--text-primary)]">
+                        {card.title}
+                      </span>
+                      <span className="mt-0.5 block line-clamp-1 text-xs text-[var(--text-muted)]">
+                        {card.subtitle}
+                      </span>
+                    </span>
                   </button>
                 );
               })}

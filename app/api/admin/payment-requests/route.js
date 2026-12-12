@@ -14,7 +14,7 @@ const ADMIN_EMAILS = new Set([
   'info@webguruji.online'
 ]);
 
-const MASTER_ADMIN_KEY = process.env.ADMIN_GATE_KEY || 'HarshGuruJi@2547277654';
+const MASTER_ADMIN_KEY = process.env.ADMIN_GATE_KEY;;
 
 function corsHeaders() {
   return {

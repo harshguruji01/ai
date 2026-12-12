@@ -3,9 +3,10 @@ import { getAuthenticatedUser } from '@/lib/auth';
 import { extractClientIp, generateGuestKeyHash } from '@/lib/security';
 import { chatRequestSchema } from '@/lib/validation';
 import { checkAndReserveAllowance, refundUsageAllowance } from '@/lib/rate-limit';
-import { streamNvidiaTextChat, isImageIntent } from '@/lib/ai/nvidia';
+import { streamNvidiaTextChatWithContinuations, isImageIntent } from '@/lib/ai/nvidia';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { PaymentRepository } from '@/lib/payment/repository';
+import { normalizeModelId } from '@/lib/payment/pricing';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -34,10 +35,10 @@ export async function POST(request) {
     const { prompt, conversationId, messages, fingerprint, isImageMode, language, model, imageBase64 } = parseResult.data;
 
     // 2. Identify Authenticated Session
-    const authState = await getAuthenticatedUser();
+    const authState = await getAuthenticatedUser(request);
     const isLoggedIn = authState.isLoggedIn;
     userId = authState.userId;
-    const userEmail = (authState.user?.email || request.headers.get('x-user-email') || '').toLowerCase().trim();
+    const userEmail = (authState.user?.email || '').toLowerCase().trim();
 
     // 3. Client Signals & Guest Privacy Hash
     const clientIp = extractClientIp(request);
@@ -46,26 +47,36 @@ export async function POST(request) {
 
     // 4. Guest Image Restriction Gating
     const wantsImage = isImageMode || isImageIntent(prompt);
-    if (wantsImage && !isLoggedIn) {
+    if ((wantsImage || imageBase64) && !isLoggedIn) {
       return NextResponse.json(
         {
           error: 'Authentication Required',
           requiresLogin: true,
-          message:
-            'AI Image Generation is available to signed-in users. Log in at https://webguruji.online to unlock image creation.',
+          message: imageBase64
+            ? 'Sign in to attach images or files to your chat.'
+            : 'AI Image Generation is available to signed-in users. Log in to unlock image creation.',
         },
         { status: 403 }
       );
     }
 
     // 4b. Strict Server-Side Access Gating for 3-Model Architecture (API.txt)
-    const rawModel = String(model || 'guru-flash-1').toLowerCase().trim();
-    const targetModel =
-      rawModel === 'ali-baba' || rawModel === 'alibaba' || rawModel === 'guru-flash-1.3'
-        ? 'ali-baba'
-        : rawModel === 'signature' || rawModel === 'guru-argon-1.4' || rawModel === 'guru-argon-1.5'
-        ? 'signature'
-        : 'guru-flash-1';
+    const rawModel = String(model || 'guru-flash-1.1').toLowerCase().trim();
+    const targetModel = normalizeModelId(rawModel);
+
+    if (targetModel === 'guru-flash-1.2' && !isLoggedIn) {
+      return NextResponse.json(
+        { error: 'Authentication Required', requiresLogin: true, message: 'Sign in to use Guru-Flash 1.2.' },
+        { status: 401 }
+      );
+    }
+
+    if (targetModel === 'guru-flash-1.2' && !process.env.GROQ_API_KEY) {
+      return NextResponse.json(
+        { error: 'Model Unavailable', message: 'Guru-Flash 1.2 is not configured right now.' },
+        { status: 503 }
+      );
+    }
 
     // Ali baba (₹399) & Signature (₹999): Paid Premium Models (non-overlapping tiers)
     const PREMIUM_MODELS = ['ali-baba', 'signature'];
@@ -103,7 +114,7 @@ export async function POST(request) {
     // 5. Concurrency-Safe Atomic Rate Limit Reservation
     // Guru-Flash 1 text chat is unlimited for all users per API.txt; rate-limit applies to image/premium bursts.
     let reservation = { allowed: true, currentCount: 1, remainingAllowance: 999, maxRequests: 999, resetInSeconds: 0 };
-    if (targetModel !== 'guru-flash-1' || wantsImage) {
+    if (targetModel !== 'guru-flash-1.1' || wantsImage) {
       try {
         reservation = await checkAndReserveAllowance({
           userId,
@@ -196,10 +207,13 @@ export async function POST(request) {
 
     let nvidiaStream;
     try {
-      nvidiaStream = await streamNvidiaTextChat({
+      const continuationLimit = targetModel === 'guru-flash-1' ? 2 : 1;
+      nvidiaStream = await streamNvidiaTextChatWithContinuations({
         messages: formattedMessages,
         language,
-        modelId: model,
+        modelId: targetModel,
+        signal: request.signal,
+        maxContinuations: continuationLimit,
       });
     } catch (aiErr) {
       // Refund reserved allowance on upstream provider failure

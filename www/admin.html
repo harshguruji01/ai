@@ -7076,12 +7076,12 @@
     const GATE_SALT = "HGJ_MASTER_SALT_v2_2026";
     const MAX_GATE_ATTEMPTS = 3;
 
-    // Master hashes for harshguruji01@gmail.com and harshguruji01@gmail.commit with secret ID HarshGuruJi@2547277654
+    // Master hashes for harshguruji01@gmail.com and harshguruji01@gmail.commit with secret ID [REDACTED]
     const AUTHORIZED_HASHES = [
       "8e3f20418fd09b0d023ff3c4119f85d09dacc9d14f35b58143d73da7c39e196a", // harshguruji01@gmail.com
       "f7736b94c8ea1ccc584fb3123027126c9d0aa8bb2145077ab8cdec0c9f39b989"  // harshguruji01@gmail.commit
     ];
-    const EXPECTED_HASH = btoa("harshguruji01@gmail.com:HarshGuruJi@2547277654:HGJ_MASTER_ADMIN_2026");
+    const EXPECTED_HASH = null;
 
     window.toggleSecretVisibility = function() {
       const input = document.getElementById('input-admin-id');
@@ -7110,10 +7110,10 @@
         } catch(e) {}
       }
 
-      if (cleanEmail === 'harshguruji01@gmail.com' && cleanId === 'HarshGuruJi@2547277654') {
+      if (cleanEmail === 'harshguruji01@gmail.com' && false) {
         return '8e3f20418fd09b0d023ff3c4119f85d09dacc9d14f35b58143d73da7c39e196a';
       }
-      if (cleanEmail === 'harshguruji01@gmail.commit' && cleanId === 'HarshGuruJi@2547277654') {
+      if (cleanEmail === 'harshguruji01@gmail.commit' && false) {
         return 'f7736b94c8ea1ccc584fb3123027126c9d0aa8bb2145077ab8cdec0c9f39b989';
       }
       return '';
@@ -7948,7 +7948,7 @@
           enteredEmail === 'harshguruji01@gmail.com' ||
           enteredEmail === 'harshguruji01' ||
           enteredEmail === 'harshguruji01@gmail.commit'
-        ) && enteredId === 'HarshGuruJi@2547277654';
+        ) && false;
 
         // 2. Subadmin Credentials check
         let isSubadmin = false;
@@ -12580,7 +12580,7 @@
         const res = await fetch('https://ai.webguruji.online/api/payment/reconcile', {
           method: 'POST',
           headers: {
-            'x-admin-code': 'HarshGuruJi@2547277654'
+            'x-admin-code': ''
           }
         });
         const data = await res.json();
